@@ -63,12 +63,17 @@ jobs:
           COPILOT_COST_TOKEN: ${{ github.event_name != 'pull_request' && secrets.COPILOT_COST_TOKEN || '' }}
           COPILOT_COST_APP_ID: ${{ github.event_name != 'pull_request' && vars.COPILOT_COST_APP_ID || '' }}
           COPILOT_COST_APP_PRIVATE_KEY: ${{ github.event_name != 'pull_request' && secrets.COPILOT_COST_APP_PRIVATE_KEY || '' }}
-          # The workflow token allows 1,000 API calls an hour, so pull requests use a small sample.
           COPILOT_COST_REPOS: ${{ github.event_name == 'pull_request' && 'rajbos/Jarvis' || inputs.repos || vars.COPILOT_COST_REPOS }}
           COPILOT_COST_WORKFLOWS: ${{ vars.COPILOT_COST_WORKFLOWS }}
           ALLOW_PRIVATE: ${{ vars.COPILOT_COST_ALLOW_PRIVATE }}
-          DAYS: ${{ github.event_name == 'pull_request' && '3' || inputs.days || '90' }}
+          DAYS: ${{ inputs.days || '90' }}
         run: |
+          # The workflow token has 1,000 API calls an hour for the whole repository, other workflows
+          # included. Keep the scan small when there is nothing else to use.
+          if [ -z "$COPILOT_COST_TOKEN$COPILOT_COST_APP_ID" ] && [ "$DAYS" -gt 3 ]; then
+            echo "::notice::No App or token configured: scanning 3 days instead of $DAYS."
+            DAYS=3
+          fi
           args=(--config config.json --days "$DAYS")
           if [ "$ALLOW_PRIVATE" != "true" ]; then args+=(--public-only); fi
           node .github/skills/copilot-cost-discovery/discover.mjs "${args[@]}"

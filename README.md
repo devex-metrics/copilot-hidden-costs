@@ -63,8 +63,8 @@ and a token for the review cost.
 
 The first scan of a busy repository is slow: about 14 minutes and up to 5,000 API calls for 35 days
 and 2,000 AI runs. That is a user token's limit for an hour, and it is shared with everything else that uses
-your account, so prefer an App for busy repositories. Later scans only read what is new. Without an App or token the workflow is limited to 1,000 API calls
-an hour and waits when it runs out, so a first scan can then take hours.
+your account, so prefer an App for busy repositories. Later scans only read what is new. Without an App or token the workflow scans only 3 days: its own token
+has 1,000 API calls an hour, shared with all other workflows in the repository.
 
 ### Private repositories
 
