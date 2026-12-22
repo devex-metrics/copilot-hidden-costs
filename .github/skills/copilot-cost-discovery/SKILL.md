@@ -1,0 +1,53 @@
+---
+name: copilot-cost-discovery
+description: Discover what GitHub Copilot spends on repositories outside the editor - Copilot code review, agentic workflows (gh-aw), AI security scans, agents and your own AI workflows - with model, AI Credits, cost, pull request and review rounds, as JSON and an HTML report. Use when asked what Copilot code review or agentic workflows cost, per repository, pull request, week, month or model.
+---
+
+# Copilot cost discovery
+
+Two scripts, no dependencies, Node 22 or later. Both only read from GitHub.
+
+```bash
+node .github/skills/copilot-cost-discovery/discover.mjs --repo owner/name --days 30
+node .github/skills/copilot-cost-discovery/report.mjs --in data/cost-data.json --out site
+```
+
+`discover.mjs --help` lists all options. Without credentials in the options or environment it uses
+the token of the `gh` CLI. Progress goes to stderr. Run it again with the same `--out` file to add
+to the history: costs that were already found are not read again.
+
+## Where the cost comes from
+
+| Kind | Source |
+|---|---|
+| `code-review`, `cloud-agent`, `other-agent`, `security-agent` | Agent sessions per pull request (`api.githubcopilot.com/agents/sessions/resource/pull/{id}`), then `usage` of the task (`api.githubcopilot.com/agents/tasks/{id}`). User tokens only |
+| `agentic-workflow` | `usage` artifact of runs of `*.lock.yml`: `agent/token_usage.jsonl` and `detection/token_usage.jsonl` |
+| `ai-security-scan`, `custom-workflow` | The `Copilot usage:` block in the job log |
+| `code-quality` | Runs and Actions minutes; AI Credits only when a log has the block |
+
+`api.githubcopilot.com` is not a documented API and can change. The documented task endpoint on
+`api.github.com` returns the same cost, but allows only 60 calls per window and cannot list the sessions of
+a pull request.
+
+## Answering questions with the output
+
+- `site/rollups.json` has the totals per month, week, repository, source, model and pull request, and
+  the forecast. `data/cost-data.json` has one record per run or review.
+- `aic: null` means the cost is unknown, and `reason` says why. Say so. Never present it as zero.
+- `usd` uses list prices, before any credits or minutes included in a plan.
+- The forecast is spent so far + weeks left x (cost per PR x PRs per week + other cost per week).
+
+## Your own AI workflows
+
+Pass them with `--workflows owner/repo/.github/workflows/review.yml,...`. The job log must contain:
+
+```
+Copilot usage:
+  total: 812345 input, 4321 output, 790000 cache-read, 22000 cache-write, 12.345678 AI credits
+  claude-opus-5.5:high: 812345 input, 4321 output, 790000 cache-read, 22000 cache-write, 12.345678 AI credits
+```
+
+One line per `<model>:<effort>` follows the total.
+[copilot-usage-block.mjs](https://github.com/rajbos/ai-engineering-fluency/blob/main/.github/workflows/scripts/copilot-usage-block.mjs)
+prints this from the session log of the Copilot CLI. A workflow that echoes untrusted text to its log
+could be made to print a false block.

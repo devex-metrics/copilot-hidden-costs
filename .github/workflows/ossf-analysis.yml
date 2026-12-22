@@ -1,0 +1,24 @@
+name: Scorecards supply-chain security scan
+on:
+  # Only the default branch is supported.
+  branch_protection_rule:
+  schedule:
+    # Weekly on Saturdays.
+    - cron: '33 1 * * 6'
+  push:
+    branches: [main]
+  workflow_dispatch:
+    
+# Declare default GITHUB_TOKEN permissions as read only.
+permissions:
+  contents: read
+
+jobs:
+  analysis:
+    uses: devops-actions/.github/.github/workflows/rw-ossf-scorecard.yml@7173ecb27a93c3d22f87ff0dc735dddb189a20b3 # v1.3.0
+    permissions:
+      # Needed to upload the results to code-scanning dashboard.
+      security-events: write
+      id-token: write
+      actions: read
+      contents: read

@@ -1,0 +1,126 @@
+import assert from 'node:assert/strict';
+import { createVerify, generateKeyPairSync } from 'node:crypto';
+import test from 'node:test';
+import { mergeRecords, options, parseWorkflows } from '../.github/skills/copilot-cost-discovery/discover.mjs';
+import { appJwt, resolveAuth } from '../.github/skills/copilot-cost-discovery/lib/auth.mjs';
+import { attributePullRequest, classifyPath, collectRepo, isSettled } from '../.github/skills/copilot-cost-discovery/lib/collect.mjs';
+import { createClient } from '../.github/skills/copilot-cost-discovery/lib/github.mjs';
+import { renderHtml } from '../.github/skills/copilot-cost-discovery/report.mjs';
+
+test('classifyPath knows the GitHub and gh-aw workflows', () => {
+	assert.equal(classifyPath('dynamic/agents/copilot-pull-request-reviewer'), 'code-review');
+	assert.equal(classifyPath('dynamic/github-code-scanning/ai-scan'), 'ai-security-scan');
+	assert.equal(classifyPath('.github/workflows/quality.lock.yml'), 'agentic-workflow');
+	assert.equal(classifyPath('.github/workflows/ci.yml'), null);
+	assert.equal(classifyPath('dynamic/dependabot/dependabot-updates'), null);
+});
+
+test('attributePullRequest falls back to commit, then branch', () => {
+	const pulls = [{ number: 5, created_at: '2026-12-01', head: { sha: 'x', ref: 'b', repo: { full_name: 'o/r' } } }];
+	const run = { event: 'dynamic', head_sha: 'y', head_branch: 'b', created_at: '2026-12-02', head_repository: { full_name: 'o/r' } };
+	assert.equal(attributePullRequest(run, pulls), 5);
+	assert.equal(attributePullRequest({ ...run, event: 'schedule' }, pulls), null);
+	assert.equal(attributePullRequest({ ...run, event: 'schedule', head_sha: 'x' }, pulls), 5);
+});
+
+test('parseWorkflows groups the CSV entries per repository', () => {
+	const parsed = parseWorkflows(['o/r/.github/workflows/a.yml', 'O/R/b.yaml']);
+	assert.deepEqual(parsed.get('o/r').paths, ['.github/workflows/a.yml', 'b.yaml']);
+	assert.throws(() => parseWorkflows(['o/r']));
+});
+
+test('options reads the CSV and repositories from the environment', () => {
+	const opts = options([], { COPILOT_COST_REPOS: 'o/a, o/*', COPILOT_COST_WORKFLOWS: 'o/r/.github/workflows/a b.yml,\no/r/c.yml' });
+	assert.deepEqual(opts.repos, ['o/a', 'o/*']);
+	assert.deepEqual(opts.workflows.get('o/r').paths, ['.github/workflows/a b.yml', 'c.yml']);
+	assert.throws(() => options(['--repo', 'nope'], {}));
+});
+
+test('mergeRecords never replaces a known cost with unknown', () => {
+	const base = { createdAt: '2026-12-01', models: [], costSource: 'usage-log' };
+	const merged = mergeRecords(
+		[{ ...base, id: 'run:1', aic: 5, reason: null }, { ...base, id: 'run:2', aic: null }],
+		[{ ...base, id: 'run:1', aic: null, reason: 'expired' }, { ...base, id: 'session:s', runId: 2, aic: 9 }],
+	);
+	assert.deepEqual(merged.map(r => [r.id, r.aic]), [['run:1', 5], ['session:s', 9]]);
+});
+
+test('records missing a token are retried, reported ones are not', () => {
+	const old = '2026-01-01T00:00:00Z';
+	assert.equal(isSettled({ aic: 1, createdAt: old }), true);
+	assert.equal(isSettled({ aic: null, reason: 'no-user-token', createdAt: old }), false);
+	assert.equal(isSettled({ aic: null, reason: 'expired', createdAt: old }), true);
+	assert.equal(isSettled(undefined), false);
+});
+
+test('appJwt is signed with the App key', () => {
+	const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+	const [header, payload, signature] = appJwt('123', privateKey, 1000).split('.');
+	assert.deepEqual(JSON.parse(Buffer.from(payload, 'base64url')), { iat: 940, exp: 1540, iss: '123' });
+	assert.ok(createVerify('RSA-SHA256').update(`${header}.${payload}`).verify(publicKey, signature, 'base64url'));
+});
+
+test('an installation token gives no access to agent sessions', () => {
+	assert.equal(resolveAuth({}, { GITHUB_TOKEN: 'ghs_x' }).userClient, null);
+	assert.ok(resolveAuth({}, { COPILOT_COST_TOKEN: 'ghp_x', GITHUB_TOKEN: 'ghs_x' }).userClient);
+	assert.throws(() => resolveAuth({ 'app-id': '1' }, {}));
+	assert.throws(() => resolveAuth({}, {}, { ghFallback: () => '' }));
+});
+
+/** A fake GitHub with one PR, one Copilot review and its run. */
+const fakeGitHub = (task, isPrivate = false) => async url => {
+	const { pathname } = new URL(url);
+	const run = { id: 7, status: 'completed', conclusion: 'success', event: 'dynamic', created_at: '2026-12-10T10:00:00Z', head_branch: 'b', head_sha: 's', head_repository: { full_name: 'o/r' }, html_url: 'https://github.com/o/r/actions/runs/7' };
+	const routes = {
+		'/repos/o/r': { private: isPrivate },
+		'/repos/o/r/pulls': [{ id: 1, number: 3, title: 'T', updated_at: '2026-12-11', created_at: '2026-12-09', html_url: 'https://github.com/o/r/pull/3', head: { sha: 's', ref: 'b', repo: { full_name: 'o/r' } } }],
+		'/agents/sessions/resource/pull/1': { sessions: [{ id: 's1', task_id: 't1', agent_slug: 'copilot-pr-reviews', state: 'completed', created_at: '2026-12-10T10:00:00Z', workflow_run_id: 7 }] },
+		'/agents/tasks/t1': task,
+		'/repos/o/r/actions/workflows': { workflows: [{ id: 9, name: 'Copilot code review', path: 'dynamic/agents/copilot-pull-request-reviewer', state: 'active' }] },
+		'/repos/o/r/actions/workflows/9/runs': { workflow_runs: [run] },
+		'/repos/o/r/actions/runs/7/jobs': { jobs: [{ id: 70, name: 'review', conclusion: 'success', started_at: '2026-12-10T10:00:00Z', completed_at: '2026-12-10T10:04:30Z', labels: ['ubuntu-latest'] }] },
+	};
+	if (pathname.endsWith('/logs')) return new Response('no usage here');
+	return routes[pathname] ? Response.json(routes[pathname]) : new Response('', { status: 404 });
+};
+const collect = (fetchFn, withUser, extra) => {
+	const client = createClient(async () => 't', { fetchFn, sleep: async () => {} });
+	return collectRepo({ rest: client, userClient: withUser ? client : null, repo: 'o/r', since: '2026-12-08T00:00:00Z', now: Date.parse('2026-12-12T00:00:00Z'), ...extra });
+};
+
+test('a review is one record with cost from its task and minutes from its run', async () => {
+	const { records } = await collect(fakeGitHub({ sessions: [{ id: 's1', model: 'x:gpt[ReasoningEffort=high]', usage: { type: 'ai_credits', amount: 2e9 } }] }), true);
+	assert.equal(records.length, 1);
+	const [r] = records;
+	assert.deepEqual([r.kind, r.pr, r.aic, r.actionsMinutes, r.models[0].model], ['code-review', 3, 2, 5, 'gpt']);
+});
+
+test('without a user token the review is still listed, with the reason its cost is missing', async () => {
+	const { records, repo } = await collect(fakeGitHub({}), false);
+	assert.deepEqual([records[0].id, records[0].pr, records[0].aic, records[0].reason], ['run:7', 3, null, 'no-user-token']);
+	assert.match(repo.warnings[0], /user token/);
+});
+
+test('a throttled Copilot API is retried until it answers', async () => {
+	let calls = 0;
+	const fetchFn = async () => (++calls < 10 ? new Response('', { status: 429, headers: { 'retry-after': '1' } }) : Response.json({ ok: true }));
+	const client = createClient(async () => 't', { fetchFn, sleep: async () => {} });
+	assert.deepEqual(await client.json('https://api.githubcopilot.com/x'), { ok: true });
+	calls = 0;
+	await assert.rejects(client.json('/x'), { status: 429 });
+});
+
+test('publicOnly refuses a private repository', async () => {
+	await assert.rejects(collect(fakeGitHub({}, true), true, { publicOnly: true }), /private/);
+});
+
+test('renderHtml keeps repository text out of the markup', () => {
+	const html = renderHtml({
+		generatedAt: '2026-12-17T00:00:00Z', since: '2026-12-01T00:00:00Z', creditUsd: 0.01, actionsMinuteUsd: {},
+		repos: [{ name: 'o/r', private: false, coverageSince: '2026-12-01', blindSpots: [], warnings: ['<img src=x>'] }],
+		records: [{ prTitle: '</script><script>alert(1)</script>' }],
+	});
+	assert.ok(!html.includes('alert(1)</script>'));
+	assert.ok(!html.includes('<img'));
+	assert.ok(!/^(import|export) /m.test(html), 'inlined script must be free of module syntax');
+});

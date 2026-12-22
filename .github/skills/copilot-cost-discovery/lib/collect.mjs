@@ -1,0 +1,368 @@
+/** Discovers the AI spend of one repository as a flat list of records. */
+import { COPILOT, mapLimited } from './github.mjs';
+import { mergeModels, parseModel, parseUsageArtifact, parseUsageLog, round, sessionCredits, unzip } from './usage.mjs';
+
+const CONCURRENCY = 6;
+/** Runs sampled to see whether an auto-detected workflow reports its cost at all. */
+const SAMPLE = 10;
+const DAY_MS = 86_400_000;
+
+const DYNAMIC_KINDS = [
+	[/^dynamic\/agents\/copilot-pull-request-reviewer$/, 'code-review'],
+	[/^dynamic\/copilot-pull-request-reviewer\//, 'code-review'],
+	[/^dynamic\/agents\/github-advanced-security$/, 'security-agent'],
+	[/^dynamic\/github-code-scanning\/ai-scan$/, 'ai-security-scan'],
+	[/^dynamic\/github-code-quality\//, 'code-quality'],
+	[/^dynamic\/copilot-swe-agent\//, 'cloud-agent'],
+	[/^dynamic\/agents\//, 'other-agent'],
+];
+
+/** Kind of AI workflow by its path, or null when the path alone does not say. */
+export function classifyPath(path) {
+	const dynamic = DYNAMIC_KINDS.find(([pattern]) => pattern.test(path));
+	if (dynamic) return dynamic[1];
+	// GitHub Agentic Workflows (gh-aw) compile `name.md` to `name.lock.yml`.
+	return /^\.github\/workflows\/.+\.lock\.ya?ml$/.test(path) ? 'agentic-workflow' : null;
+}
+
+/**
+ * Whether a stored record can be reused instead of read again. Reasons that can still change
+ * (missing token, failed read, cost not published yet) are retried.
+ */
+export function isSettled(record, now = Date.now()) {
+	if (!record || (record.status === 'in_progress' || record.status === 'queued')) return false;
+	if (record.aic !== null) return true;
+	if (record.reason === 'no-user-token' || record.reason === 'read-failed') return false;
+	return now - Date.parse(record.createdAt) > 3 * DAY_MS;
+}
+
+export const spendsCopilotCredits = source => /\bCOPILOT_GITHUB_TOKEN\b|@github\/copilot(?:@|\s|"|'|$)/m.test(source);
+
+export function sessionKind(session) {
+	if (session.agent_slug === 'copilot-pr-reviews' || session.event_type === 'review-request') return 'code-review';
+	if (String(session.event_type).startsWith('code_scanning')) return 'security-agent';
+	if (session.agent_slug === 'copilot-swe-agent') return 'cloud-agent';
+	return 'other-agent';
+}
+
+/**
+ * Pull request of a run. GitHub drops the link for dynamic runs and closed pull requests, so fall
+ * back to the head commit and then, for PR-bound runs, to the newest PR on that branch.
+ */
+export function attributePullRequest(run, pulls) {
+	const linked = run.pull_requests?.[0]?.number;
+	if (linked) return linked;
+	const bySha = pulls.find(p => p.head?.sha === run.head_sha);
+	if (bySha) return bySha.number;
+	if (run.event !== 'dynamic' && !run.event?.startsWith('pull_request')) return null;
+	const repo = run.head_repository?.full_name;
+	const onBranch = pulls
+		.filter(p => p.head?.ref === run.head_branch && p.head?.repo?.full_name === repo && p.created_at <= run.created_at)
+		.sort((a, b) => b.created_at.localeCompare(a.created_at));
+	return onBranch[0]?.number ?? null;
+}
+
+function jobMinutes(jobs) {
+	let minutes = 0;
+	const labels = new Set();
+	const seen = new Set();
+	for (const job of jobs) {
+		if (job.conclusion === 'skipped' || !job.started_at || !job.completed_at) continue;
+		// "Re-run failed jobs" lists untouched jobs again with their original times.
+		const key = `${job.name} ${job.started_at}`;
+		if (seen.has(key)) continue;
+		seen.add(key);
+		if (job.labels?.includes('self-hosted')) continue;
+		const ms = Date.parse(job.completed_at) - Date.parse(job.started_at);
+		const factor = job.labels?.some(l => l.startsWith('macos')) ? 'macos'
+			: job.labels?.some(l => l.startsWith('windows')) ? 'windows' : 'linux';
+		labels.add(factor);
+		minutes += Math.max(1, Math.ceil(ms / 60_000));
+	}
+	return { minutes, os: labels.has('macos') ? 'macos' : labels.has('windows') ? 'windows' : 'linux' };
+}
+
+async function listPulls(rest, repo, since) {
+	const pulls = [];
+	for await (const page of rest.pages(`/repos/${repo}/pulls?state=all&sort=updated&direction=desc`)) {
+		for (const pr of page) {
+			if (pr.updated_at < since) return pulls;
+			pulls.push(pr);
+		}
+	}
+	return pulls;
+}
+
+/** Runs created since `since`, listed per week to stay under GitHub's 1,000 results per filter. */
+async function listRuns(rest, repo, workflowId, since, now) {
+	const runs = new Map();
+	for (let from = Date.parse(since); from <= now; from += 7 * DAY_MS) {
+		const day = t => new Date(t).toISOString().slice(0, 10);
+		const range = `${day(from)}..${day(Math.min(from + 6 * DAY_MS, now))}`;
+		for (const run of await rest.all(`/repos/${repo}/actions/workflows/${workflowId}/runs?created=${range}`, 'workflow_runs', 10)) {
+			runs.set(run.id, run);
+		}
+	}
+	return [...runs.values()];
+}
+
+async function sessionsOfPull(userClient, pullId) {
+	const sessions = new Map();
+	for (let page = 1; page <= 20; page++) {
+		const body = await userClient.json(`${COPILOT}/agents/sessions/resource/pull/${pullId}?page_size=100&page_number=${page}`);
+		const before = sessions.size;
+		for (const s of body.sessions ?? []) sessions.set(s.id, s);
+		if ((body.sessions?.length ?? 0) < 20 || sessions.size === before) break;
+	}
+	return [...sessions.values()];
+}
+
+async function collectSessions({ repo, userClient, pulls, since, now, previous, warn }) {
+	if (!userClient) {
+		warn('No user token: cost per code review and agent session is unavailable. Add a PAT (a GitHub App token cannot read Copilot sessions).');
+		return [];
+	}
+	let denied = false;
+	let failed = 0;
+	const found = [];
+	await mapLimited(pulls, CONCURRENCY, async pr => {
+		if (denied) return;
+		try {
+			for (const session of await sessionsOfPull(userClient, pr.id)) {
+				if (session.created_at >= since) found.push({ session, pr });
+			}
+		} catch (error) {
+			if (error.status === 401 || error.status === 403) denied = true;
+			else failed++;
+		}
+	});
+	if (denied) {
+		warn('This token may not read Copilot agent sessions: cost per code review is unavailable.');
+		return [];
+	}
+	if (failed) warn(`Agent sessions of ${failed} pull request(s) could not be read.`);
+
+	const tasks = new Map();
+	const needed = found.filter(f => !isSettled(previous.get(`session:${f.session.id}`), now) && f.session.task_id);
+	const unread = new Set();
+	await mapLimited([...new Set(needed.map(f => f.session.task_id))], CONCURRENCY, async id => {
+		try {
+			// Same data as GET /agents/repos/{owner}/{repo}/tasks/{id}, which allows only 60 calls per window.
+			const task = await userClient.json(`${COPILOT}/agents/tasks/${encodeURIComponent(id)}`);
+			for (const s of task.sessions ?? []) tasks.set(s.id, s);
+		} catch {
+			unread.add(id);
+		}
+	});
+	if (unread.size) warn(`${unread.size} agent task(s) could not be read, so their cost is missing.`);
+
+	return found.map(({ session, pr }) => {
+		const id = `session:${session.id}`;
+		const old = previous.get(id);
+		if (isSettled(old, now)) return { ...old };
+		const detail = tasks.get(session.id);
+		const aic = sessionCredits(detail);
+		const { model, effort } = parseModel(detail?.model ?? session.model);
+		const kind = sessionKind(session);
+		return {
+			id,
+			repo,
+			kind,
+			workflow: null,
+			runId: session.workflow_run_id || null,
+			pr: pr.number,
+			prTitle: pr.title,
+			createdAt: session.created_at,
+			status: session.state ?? null,
+			aic,
+			costSource: aic === null ? 'none' : 'agent-task',
+			reason: aic !== null ? null : unread.has(session.task_id) ? 'read-failed' : 'not-in-api',
+			models: model === 'unknown' ? [] : [{ model, effort, aic: aic ?? 0 }],
+			actionsMinutes: old?.actionsMinutes ?? 0,
+			runnerOs: old?.runnerOs ?? 'linux',
+			url: pr.html_url,
+		};
+	});
+}
+
+async function usageFromArtifact(rest, repo, runId) {
+	const artifacts = await rest.all(`/repos/${repo}/actions/runs/${runId}/artifacts`, 'artifacts', 3);
+	const artifact = artifacts.find(a => a.name === 'usage' || a.name.endsWith('-usage'));
+	if (!artifact) return { models: null, expired: false };
+	if (artifact.expired) return { models: null, expired: true };
+	const files = unzip(await rest.buffer(`/repos/${repo}/actions/artifacts/${artifact.id}/zip`));
+	return { models: parseUsageArtifact(files), expired: false };
+}
+
+async function usageFromLogs(rest, repo, jobs) {
+	let log = '';
+	let expired = false;
+	for (const job of jobs) {
+		if (job.conclusion === 'skipped') continue;
+		try {
+			log += `${await rest.text(`/repos/${repo}/actions/jobs/${job.id}/logs`)}\n`;
+		} catch (error) {
+			// Logs expire; anything else is a real failure.
+			if (error.status !== 404 && error.status !== 410) throw error;
+			expired = true;
+		}
+	}
+	return { usage: parseUsageLog(log), expired };
+}
+
+/** AI Credits, models, where they were read and, when missing, why. */
+async function runUsage(rest, repo, kind, run, jobs) {
+	let expired = false;
+	if (kind === 'agentic-workflow') {
+		const modelJobs = jobs.filter(j => j.name === 'agent' || j.name === 'detection');
+		if (modelJobs.every(j => j.conclusion === 'skipped')) {
+			return { aic: 0, models: [], costSource: 'no-model-call', reason: null };
+		}
+		const artifact = await usageFromArtifact(rest, repo, run.id);
+		if (artifact.models) {
+			const aic = round(artifact.models.reduce((sum, m) => sum + m.aic, 0));
+			return { aic, models: artifact.models, costSource: 'usage-artifact', reason: null };
+		}
+		expired = artifact.expired;
+	}
+	const logs = await usageFromLogs(rest, repo, jobs);
+	if (logs.usage) return { ...logs.usage, costSource: 'usage-log', reason: null };
+	return { aic: null, models: [], costSource: 'none', reason: expired || logs.expired ? 'expired' : 'no-usage-reported' };
+}
+
+/** AI workflows of the repository. `configured` ones were named by the user, `detected` ones hold a Copilot token. */
+async function findWorkflows(rest, repo, configured, onlyConfigured, warn) {
+	const workflows = await rest.all(`/repos/${repo}/actions/workflows`, 'workflows');
+	const wanted = new Set(configured.map(path => path.split('/').pop()));
+	const targets = [];
+	for (const w of workflows) {
+		const own = w.path.startsWith('.github/workflows/');
+		if (own && wanted.delete(w.path.split('/').pop())) {
+			targets.push({ ...w, kind: classifyPath(w.path) ?? 'custom-workflow' });
+			continue;
+		}
+		if (onlyConfigured) continue;
+		const kind = classifyPath(w.path);
+		if (kind) { targets.push({ ...w, kind }); continue; }
+		if (!own || w.state !== 'active') continue;
+		try {
+			const source = await rest.text(`/repos/${repo}/contents/${w.path.split('/').map(encodeURIComponent).join('/')}`,
+				{ Accept: 'application/vnd.github.raw' });
+			if (spendsCopilotCredits(source)) targets.push({ ...w, kind: 'custom-workflow', detected: true });
+		} catch { /* removed or renamed: nothing to count */ }
+	}
+	for (const file of wanted) warn(`Configured workflow ${file} was not found.`);
+	return targets;
+}
+
+async function collectRuns({ rest, repo, pulls, since, now, previous, sessionRecords, configured, onlyConfigured, hasUserToken, warn }) {
+	const sessionsByRun = new Map();
+	for (const record of sessionRecords) {
+		if (record.runId && !sessionsByRun.has(record.runId)) sessionsByRun.set(record.runId, record);
+	}
+	const records = [];
+	const blindSpots = [];
+	let failed = 0;
+
+	/** Reads one run; returns its record, or null when a session record covers it. */
+	async function readRun(workflow, run) {
+		const id = `run:${run.id}`;
+		const session = sessionsByRun.get(run.id);
+		const attempt = run.run_attempt ?? 1;
+		const cached = previous.get(session?.id ?? id);
+		if (cached?.attempt === attempt && isSettled(cached, now)) return session ? null : cached;
+
+		const jobs = await rest.all(`/repos/${repo}/actions/runs/${run.id}/jobs?filter=all`, 'jobs', 3);
+		const { minutes, os } = jobMinutes(jobs);
+		const shared = { workflow: workflow.name, event: run.event, attempt, actionsMinutes: minutes, runnerOs: os, url: run.html_url };
+		if (session) {
+			Object.assign(session, shared);
+			if (session.aic === null) {
+				const usage = await runUsage(rest, repo, workflow.kind, run, jobs);
+				if (usage.aic !== null) Object.assign(session, usage);
+			}
+			return null;
+		}
+		const usage = await runUsage(rest, repo, workflow.kind, run, jobs);
+		// Reviews and agents report their cost through sessions, which need a user token.
+		if (usage.aic === null && !hasUserToken && ['code-review', 'cloud-agent', 'other-agent'].includes(workflow.kind)) {
+			usage.reason = 'no-user-token';
+		}
+		const pr = attributePullRequest(run, pulls);
+		return {
+			id,
+			repo,
+			kind: workflow.kind,
+			runId: run.id,
+			pr,
+			prTitle: pulls.find(p => p.number === pr)?.title ?? null,
+			createdAt: run.created_at,
+			status: run.conclusion,
+			...usage,
+			models: mergeModels(usage.models),
+			...shared,
+		};
+	}
+
+	async function readRuns(workflow, runs) {
+		const out = await mapLimited(runs, CONCURRENCY, async run => {
+			try {
+				return await readRun(workflow, run);
+			} catch {
+				failed++;
+				return null;
+			}
+		});
+		return out.filter(Boolean);
+	}
+
+	for (const workflow of await findWorkflows(rest, repo, configured, onlyConfigured, warn)) {
+		const runs = (await listRuns(rest, repo, workflow.id, since, now))
+			.filter(run => run.status === 'completed' && run.conclusion !== 'skipped')
+			.sort((a, b) => b.created_at.localeCompare(a.created_at));
+		if (!workflow.detected) { records.push(...await readRuns(workflow, runs)); continue; }
+		const sample = await readRuns(workflow, runs.slice(0, SAMPLE));
+		if (sample.some(r => r.aic !== null)) {
+			records.push(...sample, ...await readRuns(workflow, runs.slice(SAMPLE)));
+		} else if (runs.length > 0) {
+			blindSpots.push({ workflow: workflow.name, path: workflow.path, runs: runs.length });
+		}
+	}
+	if (failed) warn(`${failed} workflow run(s) could not be read.`);
+	return { records, blindSpots };
+}
+
+/** Days this repository keeps logs and artifacts; null when the token may not read the setting. */
+async function retentionDays(rest, repo) {
+	try {
+		return (await rest.json(`/repos/${repo}/actions/permissions/artifact-and-log-retention`)).days ?? null;
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * @param configured workflow paths or file names the user listed for this repository
+ * @param onlyConfigured read just those workflows (the repository itself is not in the repo list)
+ */
+export async function collectRepo({
+	rest, userClient, repo, since, now = Date.now(), previous = new Map(), configured = [], onlyConfigured = false, publicOnly = false, log = () => {},
+}) {
+	const warnings = [];
+	const warn = message => { warnings.push(message); log(`  ! ${message}`); };
+	const info = await rest.json(`/repos/${repo}`);
+	if (publicOnly && info.private) throw new Error('private repository skipped');
+	log(`${repo}:`);
+	const pulls = await listPulls(rest, repo, since);
+	log(`  ${pulls.length} pull request(s) updated since ${since.slice(0, 10)}`);
+	const sessions = onlyConfigured ? [] : await collectSessions({ repo, userClient, pulls, since, now, previous, warn });
+	log(`  ${sessions.length} agent session(s)`);
+	const { records, blindSpots } = await collectRuns({
+		rest, repo, pulls, since, now, previous, sessionRecords: sessions, configured, onlyConfigured, hasUserToken: Boolean(userClient), warn,
+	});
+	log(`  ${records.length} workflow run(s) without a session`);
+	return {
+		repo: { name: repo, private: info.private, coverageSince: since, retentionDays: await retentionDays(rest, repo), onlyConfigured, blindSpots, warnings },
+		records: [...sessions, ...records],
+	};
+}

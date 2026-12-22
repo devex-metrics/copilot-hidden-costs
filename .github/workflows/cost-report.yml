@@ -1,0 +1,120 @@
+name: Copilot cost report
+
+# Discovers the Copilot spend of the configured repositories, renders the HTML report and
+# publishes both to the gh-pages branch. Pull requests only build the report as an artifact.
+#
+# Settings (all optional, see README.md):
+#   variables  COPILOT_COST_REPOS, COPILOT_COST_WORKFLOWS, COPILOT_COST_APP_ID, COPILOT_COST_ALLOW_PRIVATE
+#   secrets    COPILOT_COST_APP_PRIVATE_KEY, COPILOT_COST_TOKEN
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+    inputs:
+      repos:
+        description: 'Repositories, comma separated (owner/name or owner/*). Empty: the configured ones'
+        type: string
+      days:
+        description: 'Days to look back'
+        default: '90'
+        type: string
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cost-report-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Restore the history from gh-pages
+        run: |
+          mkdir -p data
+          # Fail on a network error: starting without history would overwrite it.
+          if [ -n "$(git ls-remote --heads origin gh-pages)" ]; then
+            git fetch --depth 1 origin gh-pages
+            if git cat-file -e FETCH_HEAD:cost-data.json; then
+              git show FETCH_HEAD:cost-data.json > data/cost-data.json
+            fi
+          fi
+
+      - name: Discover costs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # Pull requests run changed code, so they never get the configured credentials.
+          COPILOT_COST_TOKEN: ${{ github.event_name != 'pull_request' && secrets.COPILOT_COST_TOKEN || '' }}
+          COPILOT_COST_APP_ID: ${{ github.event_name != 'pull_request' && vars.COPILOT_COST_APP_ID || '' }}
+          COPILOT_COST_APP_PRIVATE_KEY: ${{ github.event_name != 'pull_request' && secrets.COPILOT_COST_APP_PRIVATE_KEY || '' }}
+          COPILOT_COST_REPOS: ${{ inputs.repos || vars.COPILOT_COST_REPOS }}
+          COPILOT_COST_WORKFLOWS: ${{ vars.COPILOT_COST_WORKFLOWS }}
+          ALLOW_PRIVATE: ${{ vars.COPILOT_COST_ALLOW_PRIVATE }}
+          DAYS: ${{ github.event_name == 'pull_request' && '7' || inputs.days || '90' }}
+        run: |
+          args=(--config config.json --days "$DAYS")
+          if [ "$ALLOW_PRIVATE" != "true" ]; then args+=(--public-only); fi
+          node .github/skills/copilot-cost-discovery/discover.mjs "${args[@]}"
+
+      - name: Render the report
+        run: node .github/skills/copilot-cost-discovery/report.mjs --in data/cost-data.json --out site
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cost-report
+          path: site
+          include-hidden-files: true
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push to gh-pages
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: cost-report
+          path: ${{ runner.temp }}/site
+
+      - name: Push to gh-pages
+        env:
+          SITE: ${{ runner.temp }}/site
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ -n "$(git ls-remote --heads origin gh-pages)" ]; then
+            git fetch --depth 1 origin gh-pages
+            git checkout -B gh-pages FETCH_HEAD
+          else
+            git checkout --orphan gh-pages
+          fi
+          git rm -rfq --ignore-unmatch .
+          cp -a "$SITE/." .
+          git add -A
+          git diff --cached --quiet || git commit -qm "Update cost report"
+          git push origin gh-pages

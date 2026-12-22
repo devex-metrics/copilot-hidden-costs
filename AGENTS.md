@@ -1,0 +1,9 @@
+# Agent instructions
+
+- Node 22+, ES modules, no runtime dependencies. Run `npm test` after every change.
+- Everything lives in `.github/skills/copilot-cost-discovery/`: `discover.mjs` writes the JSON,
+  `report.mjs` renders it. `lib/rollup.mjs` is also inlined into the page, so it cannot import anything.
+- Never estimate a cost. Unknown stays `aic: null` with a `reason`.
+- Text from repositories reaches the page through `textContent` only.
+- Keep private repository names out of logs and output in `--public-only` mode.
+- Pin actions to a commit SHA with the version as a comment.

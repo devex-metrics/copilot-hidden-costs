@@ -1,0 +1,31 @@
+name: Secure Input Scan
+
+# Scans pull requests, issues, and comments for known attack vectors:
+# - Hidden Unicode characters incl. Unicode Tag Characters (AI instruction embedding)
+# - Bidirectional text overrides (Trojan Source)
+# - Shell / template / script injection
+# - Prompt injection targeting AI agents in CI/CD pipelines
+# See: devops-actions/.github/.github/workflows/secure-inputs.yml
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+
+  issues:
+    types: [opened, edited]
+
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  scan-inputs:
+    uses: devops-actions/.github/.github/workflows/secure-inputs.yml@7173ecb27a93c3d22f87ff0dc735dddb189a20b3 # v1.3.0
+    # The called workflow declares top-level `issues: write` and `pull-requests: write`.
+    # GitHub refuses to start a reusable workflow that requests more than the caller
+    # grants (startup_failure), so these must be granted here as well.
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write

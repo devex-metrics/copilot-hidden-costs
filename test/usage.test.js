@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import zlib from 'node:zlib';
+import { parseModel, parseUsageArtifact, parseUsageLog, sessionCredits, unzip } from '../.github/skills/copilot-cost-discovery/lib/usage.mjs';
+
+test('parseModel splits model and reasoning effort', () => {
+	assert.deepEqual(parseModel('sweagent-capi:gpt-6.1-sol[ReasoningEffort=xhigh]'), { model: 'gpt-6.1-sol', effort: 'xhigh' });
+	assert.deepEqual(parseModel('claude-sonnet-5'), { model: 'claude-sonnet-5', effort: null });
+	assert.equal(parseModel(undefined).model, 'unknown');
+});
+
+test('sessionCredits converts nano credits and keeps missing usage unknown', () => {
+	assert.equal(sessionCredits({ usage: { type: 'ai_credits', amount: 505759188900 } }), 505.759189);
+	assert.equal(sessionCredits({ usage: null }), null);
+	assert.equal(sessionCredits({ usage: { type: 'premium_requests', amount: 3 } }), null);
+});
+
+const call = (model, aic) => JSON.stringify({ model, ai_credits_this_response: aic, input_tokens: 1, output_tokens: 2 });
+
+test('parseUsageArtifact sums agent and detection calls', () => {
+	const models = parseUsageArtifact(new Map([
+		['agent/token_usage.jsonl', Buffer.from(`${call('a', 1.5)}\n${call('a', 2)}\nnot json\n`)],
+		['detection/token_usage.jsonl', Buffer.from(call('b', 4))],
+		['agent_usage.json', Buffer.from('{"ai_credits":99,"primary_model":"a"}')],
+	]));
+	assert.deepEqual(models.map(m => [m.model, m.aic]), [['b', 4], ['a', 3.5]]);
+});
+
+test('parseUsageArtifact falls back to the summary, and is null without either', () => {
+	assert.equal(parseUsageArtifact(new Map([['agent_usage.json', Buffer.from('{"ai_credits":7,"primary_model":"a"}')]]))[0].aic, 7);
+	assert.equal(parseUsageArtifact(new Map()), null);
+});
+
+test('parseUsageLog reads the usage block', () => {
+	const line = (name, aic) => `2026-12-18T12:58:24Z   ${name}: 10 input, 2 output, 3 cache-read, 4 cache-write, ${aic} AI credits`;
+	const usage = parseUsageLog(['x Copilot usage:', line('total', '12.5'), line('claude-opus-5.5:high', '10'), line('llm-scan:sol-6.1-high', '2.5'), 'Done'].join('\n'));
+	assert.equal(usage.aic, 12.5);
+	assert.deepEqual(usage.models.map(m => [m.model, m.effort]), [['claude-opus-5.5', 'high'], ['sol-6.1', 'high']]);
+	assert.equal(parseUsageLog('nothing here'), null);
+});
+
+test('unzip reads deflated entries', () => {
+	const name = Buffer.from('agent/a.txt');
+	const body = zlib.deflateRawSync(Buffer.from('hello'));
+	const local = Buffer.alloc(30);
+	local.writeUInt32LE(0x04034b50, 0);
+	local.writeUInt16LE(name.length, 26);
+	const central = Buffer.alloc(46);
+	central.writeUInt32LE(0x02014b50, 0);
+	central.writeUInt16LE(8, 10);
+	central.writeUInt32LE(body.length, 20);
+	central.writeUInt16LE(name.length, 28);
+	const end = Buffer.alloc(22);
+	end.writeUInt32LE(0x06054b50, 0);
+	end.writeUInt16LE(1, 10);
+	end.writeUInt32LE(30 + name.length + body.length, 16);
+	assert.equal(unzip(Buffer.concat([local, name, body, central, name, end])).get('agent/a.txt').toString(), 'hello');
+	assert.throws(() => unzip(Buffer.from('nope')));
+});

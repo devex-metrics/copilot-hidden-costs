@@ -1,0 +1,98 @@
+# Copilot hidden costs
+
+Find out what GitHub Copilot spends on your repositories outside the editor. Copilot code review,
+agentic workflows and AI security scans all use AI Credits and Actions minutes, and GitHub's billing
+pages do not show that per pull request.
+
+Point this at one or more repositories and you get a JSON file and an HTML report with:
+
+- cost per repository, pull request, week, month, model and source
+- the number of review rounds per pull request
+- average and trend lines, and the expected cost at the end of the month
+- Copilot code review next to agentic workflows and your own AI review workflows
+- what the data does not cover, and why
+
+## Run it on your machine
+
+You need Node 22 or later and the [GitHub CLI](https://cli.github.com/), signed in.
+
+```bash
+node .github/skills/copilot-cost-discovery/discover.mjs --repo owner/name --days 30
+node .github/skills/copilot-cost-discovery/report.mjs
+```
+
+Open `site/index.html`. Repeat `--repo` for more repositories, or use `owner/*` for all of them.
+
+## Run it in GitHub Actions
+
+[cost-report.yml](.github/workflows/cost-report.yml) runs every night and on demand. It publishes the
+report to the `gh-pages` branch, which also stores the history.
+
+1. Set the repositories in [config.json](config.json), or in the variable `COPILOT_COST_REPOS`.
+2. Configure access, see below.
+3. Run the workflow **Copilot cost report** once. It creates the `gh-pages` branch.
+4. Under **Settings > Pages**, choose **Deploy from a branch** and `gh-pages`.
+
+| Setting | Type | Use |
+|---|---|---|
+| `COPILOT_COST_REPOS` | variable | Repositories, comma separated: `owner/name` or `owner/*`. Overrides `config.json` |
+| `COPILOT_COST_WORKFLOWS` | variable | Your own AI workflows, comma separated: `owner/repo/.github/workflows/review.yml` |
+| `COPILOT_COST_APP_ID` | variable | GitHub App ID or client ID |
+| `COPILOT_COST_APP_PRIVATE_KEY` | secret | Private key of the App |
+| `COPILOT_COST_TOKEN` | secret | Personal access token |
+| `COPILOT_COST_ALLOW_PRIVATE` | variable | `true` to include private repositories |
+
+### Which access do I need?
+
+| | GitHub App | Token (PAT) | Both |
+|---|---|---|---|
+| Agentic workflows, own AI workflows, AI security scan | yes | yes | yes |
+| Reviews: count, rounds and Actions minutes | yes | yes | yes |
+| Reviews: **AI Credits and model** | **no** | yes | yes |
+
+GitHub does not accept App installation tokens for the
+[agent tasks API](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-via-the-api),
+which has the cost of each review. For the complete picture, configure an App for the repository data
+and a token for the review cost.
+
+- **App permissions** (read-only): Actions, Contents, Metadata and Pull requests. Add Administration to
+  show the log retention period. Install the App on every owner you want to scan. The workflow falls
+  back to its own token for public repositories where the App is not installed.
+- **Token**: has to belong to a user who can see the repositories and their Copilot sessions. This was
+  tested with the OAuth token of the GitHub CLI (`repo` scope), not yet with a PAT.
+
+### Private repositories
+
+A GitHub Pages site is public unless your plan supports access control, and so are the logs and
+artifacts of a public repository. The workflow therefore skips private repositories. To include them,
+run this from a private copy, check who can see its Pages site, and then set
+`COPILOT_COST_ALLOW_PRIVATE` to `true`.
+
+## Compare with your own AI review workflow
+
+A workflow that runs the Copilot CLI can print its usage in the log, in the format described in
+[SKILL.md](.github/skills/copilot-cost-discovery/SKILL.md#your-own-ai-workflows). List it in
+`COPILOT_COST_WORKFLOWS` and it shows up next to Copilot code review. Workflows in scanned repositories
+that use a Copilot token are found without listing them. If they report no cost, the report names them.
+
+## What to know about the numbers
+
+- AI Credits are exact values from GitHub or the run. Only the forecast is an estimate.
+- Runs without a reported cost are counted separately, so totals are a minimum.
+- GitHub deletes logs and artifacts after the retention period, 90 days by default. The first scan cannot
+  look back further for costs that are stored there. Later scans keep what was already found.
+- Prices are list prices: $0.01 per AI Credit, and Actions minutes at the rate for standard hosted
+  runners in private repositories. Credits and minutes included in your plan are not subtracted. Set
+  `creditUsd` and `actionsMinuteUsd` in `config.json` to use other prices.
+- Copilot in the IDE, chat and the CLI on a developer's machine is not included. GitHub does not link
+  that to a repository.
+
+## Use it as a skill
+
+The scripts are an agent skill in
+[.github/skills/copilot-cost-discovery](.github/skills/copilot-cost-discovery/SKILL.md). Copy that folder
+into another repository to ask Copilot about costs there.
+
+## Development
+
+`npm test` runs the tests. There are no dependencies to install.
