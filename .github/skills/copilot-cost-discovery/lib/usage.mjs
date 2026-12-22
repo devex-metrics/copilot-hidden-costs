@@ -94,6 +94,7 @@ export function parseUsageLog(log) {
 	const entries = [];
 	let total = null;
 	let inBlock = false;
+	const securityScan = /llm-scan:[^\s]+: \d+ input/.test(log);
 	for (const line of log.split('\n')) {
 		if (line.includes('Copilot usage:')) { inBlock = true; continue; }
 		if (!inBlock) continue;
@@ -106,8 +107,9 @@ export function parseUsageLog(log) {
 		const [head, tail] = name.split(':');
 		const scan = head === 'llm-scan' ? /^(?:pqc-)?(.*)-(low|medium|high|xhigh)$/.exec(tail ?? '') : null;
 		entries.push({
-			model: scan ? scan[1] : head,
-			effort: scan ? scan[2] : tail ?? null,
+			// Other stages of a security scan are named after the step, not the model.
+			model: scan ? scan[1] : securityScan ? 'other scan steps' : head,
+			effort: scan ? scan[2] : securityScan ? null : tail ?? null,
 			...numbers,
 		});
 	}

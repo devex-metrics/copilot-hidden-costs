@@ -47,6 +47,7 @@ test('forecast adds cost per PR x PRs per week and other weekly cost', () => {
 	const f = forecast([
 		record({ createdAt: '2026-12-03T00:00:00Z', pr: 1, aic: 200 }),
 		record({ pr: 2, aic: 200 }),
+		record({ pr: 3, aic: null, actionsMinutes: 0 }),
 		record({ pr: null, kind: 'agentic-workflow', aic: 100 }),
 	], data);
 	const [repo] = f.repos;

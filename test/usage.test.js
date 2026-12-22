@@ -33,9 +33,11 @@ test('parseUsageArtifact falls back to the summary, and is null without either',
 
 test('parseUsageLog reads the usage block', () => {
 	const line = (name, aic) => `2026-12-18T12:58:24Z   ${name}: 10 input, 2 output, 3 cache-read, 4 cache-write, ${aic} AI credits`;
-	const usage = parseUsageLog(['x Copilot usage:', line('total', '12.5'), line('claude-opus-5.5:high', '10'), line('llm-scan:sol-6.1-high', '2.5'), 'Done'].join('\n'));
+	const usage = parseUsageLog(['x Copilot usage:', line('total', '12.5'), line('claude-opus-5.5:high', '12.5'), 'Done'].join('\n'));
 	assert.equal(usage.aic, 12.5);
-	assert.deepEqual(usage.models.map(m => [m.model, m.effort]), [['claude-opus-5.5', 'high'], ['sol-6.1', 'high']]);
+	assert.deepEqual(usage.models.map(m => [m.model, m.effort]), [['claude-opus-5.5', 'high']]);
+	const scan = parseUsageLog(['Copilot usage:', line('total', '3'), line('deduplicate', '1'), line('llm-scan:pqc-opus-5.5-high', '2')].join('\n'));
+	assert.deepEqual(scan.models.map(m => [m.model, m.effort]), [['opus-5.5', 'high'], ['other scan steps', null]]);
 	assert.equal(parseUsageLog('nothing here'), null);
 });
 

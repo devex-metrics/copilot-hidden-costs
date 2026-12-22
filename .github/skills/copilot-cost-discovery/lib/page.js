@@ -1,6 +1,6 @@
 /* Browser code of the report. Inlined after rollup.mjs, whose functions it uses.
    Names and titles come from repositories, so they only reach the page through textContent. */
-/* global average, byModel, forecast, group, linearTrend, modelLabel, prKey, recordCost, weekStart, weekly */
+/* global average, byModel, forecast, group, linearTrend, modelLabel, pricedPrs, prKey, recordCost, weekStart, weekly */
 const data = JSON.parse(document.getElementById('data').textContent);
 const now = Date.parse(data.generatedAt);
 const DAY_MS = 86_400_000;
@@ -217,8 +217,10 @@ function table(cols, rows, limit = 10) {
 }
 const n = (title, get, format = num) => ({ title, sort: get, value: row => (get(row) === null || get(row) === undefined ? '' : format(get(row))) });
 const credits = v => num(v, 1);
+/** A group in which no run reported a cost is unknown, not free. */
+const cost = { title: 'Cost', sort: g => (g.known || g.usd ? g.usd : -1), value: g => (g.known || g.usd ? usd(g.usd) : 'not reported') };
 const usage = [
-	n('Cost', g => g.usd, usd),
+	cost,
 	n('AI Credits', g => g.aic, credits),
 	n('Actions minutes', g => g.actionsMinutes),
 	n('Runs', g => g.runs),
@@ -292,12 +294,13 @@ function render() {
 	const pulls = group(records, data, prKey).sort((a, b) => b.usd - a.usd);
 	const outlook = forecast(all, data);
 	const reviewed = pulls.filter(p => p.reviews > 0);
+	const priced = pricedPrs(records);
 	const prCost = pulls.reduce((sum, p) => sum + p.usd, 0);
 
 	output.append(el('div', { className: 'tiles' },
-		tile('Total cost', usd(total.usd), `${usd(total.aicUsd)} AI Credits + ${usd(total.actionsUsd)} Actions minutes`, true),
-		tile(`Expected for ${monthName(outlook.month)}`, `≈ ${usd(outlook.projected)}`, `${usd(outlook.spent)} so far${outlook.lowConfidence ? '. Rough: under 3 weeks of data' : ''}`),
-		tile('Average per pull request', pulls.length ? usd(prCost / pulls.length) : 'n/a', `${num(pulls.length)} pull requests with AI activity`),
+		tile('Total cost', total.known || total.usd ? usd(total.usd) : 'not reported', `${usd(total.aicUsd)} AI Credits + ${usd(total.actionsUsd)} Actions minutes`, true),
+		tile(`Expected for ${monthName(outlook.month)}`, outlook.projected ? `≈ ${usd(outlook.projected)}` : 'n/a', `${usd(outlook.spent)} so far${outlook.lowConfidence ? '. Rough: under 3 weeks of data' : ''}`),
+		tile('Average per pull request', priced ? usd(prCost / priced) : 'n/a', `${num(priced)} of ${num(pulls.length)} pull requests with AI activity have cost data`),
 		tile('Copilot review rounds per PR', reviewed.length ? num(total.reviews / reviewed.length, 1) : 'n/a', `${num(total.reviews)} reviews on ${num(reviewed.length)} pull requests`),
 		tile('Runs with cost data', `${num(100 * total.known / total.runs)}%`, total.unknown ? `${num(total.unknown)} of ${num(total.runs)} runs report no cost, so totals are a minimum` : `All ${num(total.runs)} runs`),
 	));
@@ -311,19 +314,22 @@ function render() {
 	const avg = average(full.map(w => w.usd));
 	const trend = linearTrend(full.map(w => w.usd));
 	const kinds = Object.keys(KINDS).filter(k => weeks.some(w => w.kinds[k] > 0));
+	const peak = full.reduce((a, b) => (b.usd > (a?.usd ?? 0) ? b : a), null);
+	const share = peak ? peak.usd / full.reduce((sum, w) => sum + w.usd, 0) : 0;
+	const spike = full.length > 1 && share > 0.6 ? ` ${num(100 * share)}% of the cost in those weeks is from the week of ${day(peak.start)}, so read the average, trend and forecast with care.` : '';
 	const slope = !trend ? 'A trend line needs four full weeks.'
 		: Math.abs(trend.slope) < 0.05 * avg ? 'Trend: roughly flat.'
 			: `Trend: ${trend.slope > 0 ? 'up' : 'down'} about ${usd(Math.abs(trend.slope))} per week, over ${full.length} full weeks.`;
-	const prAverage = pulls.length ? prCost / pulls.length : null;
+	const prAverage = priced ? prCost / priced : null;
 	output.append(el('div', { className: 'charts' },
-		card('Cost per week', `${slope} Faded weeks are incomplete and not used for the average or trend.`, [
+		card('Cost per week', `${slope}${spike} Faded weeks are incomplete and not used for the average or trend.`, [
 			legend([...kinds.map(k => [kindName(k), KINDS[k][1]]), ['Average', 'var(--ink-2)', 'line dashed'], ...(trend ? [['Trend', 'var(--ink)', 'line']] : [])]),
 			columns(weeks, {
 				wide: true, avg, trend,
 				parts: w => kinds.map(k => ({ value: w.kinds[k] ?? 0, color: KINDS[k][1] })),
 				tipRows: w => [...kinds.filter(k => w.kinds[k] > 0).map(k => [KINDS[k][1], kindName(k), usd(w.kinds[k])]), ['transparent', 'Total', usd(w.usd)]],
 			})], true),
-		card('Average cost per pull request, by week', 'All AI activity on a pull request, divided by the pull requests active that week. The line is the average over the whole period.', [
+		card('Average cost per pull request, by week', 'All AI activity on a pull request, divided by the pull requests with cost data that week. The line is the average over the whole period.', [
 			columns(weeks, {
 				avg: prAverage, trend: null,
 				parts: w => [{ value: w.perPr ?? 0, color: 'var(--accent)' }],
@@ -332,7 +338,7 @@ function render() {
 		card(`${monthName(outlook.month)}: spent and expected`, 'The dashed part is the forecast below. The period filter does not apply here.', [monthLine(all, outlook)]),
 	));
 
-	add('Forecast to the end of the month', `Spent so far + ${num(outlook.weeksLeft, 1)} weeks left × (average cost per PR × PRs per week + other cost per week). Averages use up to the last 8 weeks. "Other" is work without a pull request, such as scheduled agentic workflows. It is a straight-line estimate and does not know about holidays, releases or changed settings.`,
+	add('Forecast to the end of the month', `Spent so far + ${num(outlook.weeksLeft, 1)} weeks left × (average cost per PR × PRs per week + other cost per week). Averages use up to the last 8 weeks and only count PRs with cost data. "Other" is work without a pull request, such as scheduled agentic workflows. It is a straight-line estimate and does not know about holidays, releases or changed settings.`,
 		table([
 			named('Repository', g => g.repo, g => g.repo),
 			n('Spent this month', g => g.spent, usd),
@@ -357,7 +363,7 @@ function render() {
 			named('Repository', g => g.key.split('|')[1] ?? 'all', g => g.key.split('|')[1] ?? ''),
 			n('Average per run', g => (g.avgAic === null ? null : g.avgAic * data.creditUsd), usd),
 			n('Highest run', g => (g.known ? g.maxAic * data.creditUsd : null), usd),
-			n('Cost', g => g.usd, usd),
+			cost,
 			n('Runs', g => g.runs),
 			n('Runs without cost data', g => g.unknown || null),
 			n('Pull requests', g => g.prs),
@@ -371,7 +377,7 @@ function render() {
 	const titles = new Map(records.filter(r => r.pr !== null).map(r => [prKey(r), r.prTitle]));
 	add('Per pull request', 'Most expensive first. A review round is one Copilot code review.', table([
 		named('Pull request', g => { const [repo, pr] = g.key.split('#'); return prLink(repo, pr, `${g.key} ${titles.get(g.key) ?? ''}`); }),
-		n('Cost', g => g.usd, usd), n('AI Credits', g => g.aic, credits), n('Review rounds', g => g.reviews), n('All AI runs', g => g.runs),
+		cost, n('AI Credits', g => g.aic, credits), n('Review rounds', g => g.reviews), n('All AI runs', g => g.runs),
 		n('Runs without cost data', g => g.unknown || null), named('Models', g => g.models.join(', '), g => g.models.join(', ')),
 	], pulls));
 
@@ -383,7 +389,7 @@ function render() {
 		named('Model', r => r.models.map(modelLabel).join(', '), r => r.models.map(modelLabel).join(', ')),
 		{ title: 'AI Credits', sort: r => r.aic ?? -1, value: r => (r.aic === null ? REASONS[r.reason] ?? 'unknown' : credits(r.aic)) },
 		n('Actions minutes', r => r.actionsMinutes),
-		n('Cost', r => recordCost(r, data).usd, usd),
+		{ title: 'Cost', sort: r => (r.aic === null ? -1 : recordCost(r, data).usd), value: r => (r.aic === null && !recordCost(r, data).usd ? '' : usd(recordCost(r, data).usd)) },
 	], records));
 
 	coverage(records, add);

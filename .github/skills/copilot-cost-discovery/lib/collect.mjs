@@ -117,11 +117,12 @@ async function sessionsOfPull(userClient, pullId) {
 	return [...sessions.values()];
 }
 
-async function collectSessions({ repo, userClient, pulls, since, now, previous, warn }) {
+async function collectSessions({ repo, userClient, pulls, since, now, previous, warn, log }) {
 	if (!userClient) {
 		warn('No user token: cost per code review and agent session is unavailable. Add a PAT (a GitHub App token cannot read Copilot sessions).');
 		return [];
 	}
+	log(`  reading the agent sessions of ${pulls.length} pull request(s)`);
 	let denied = false;
 	let failed = 0;
 	const found = [];
@@ -144,6 +145,7 @@ async function collectSessions({ repo, userClient, pulls, since, now, previous, 
 
 	const tasks = new Map();
 	const needed = found.filter(f => !isSettled(previous.get(`session:${f.session.id}`), now) && f.session.task_id);
+	log(`  reading the cost of ${needed.length} new session(s)`);
 	const unread = new Set();
 	await mapLimited([...new Set(needed.map(f => f.session.task_id))], CONCURRENCY, async id => {
 		try {
@@ -255,7 +257,7 @@ async function findWorkflows(rest, repo, configured, onlyConfigured, warn) {
 	return targets;
 }
 
-async function collectRuns({ rest, repo, pulls, since, now, previous, sessionRecords, configured, onlyConfigured, hasUserToken, warn }) {
+async function collectRuns({ rest, repo, pulls, since, now, previous, sessionRecords, configured, onlyConfigured, hasUserToken, warn, log }) {
 	const sessionsByRun = new Map();
 	for (const record of sessionRecords) {
 		if (record.runId && !sessionsByRun.has(record.runId)) sessionsByRun.set(record.runId, record);
@@ -320,6 +322,7 @@ async function collectRuns({ rest, repo, pulls, since, now, previous, sessionRec
 		const runs = (await listRuns(rest, repo, workflow.id, since, now))
 			.filter(run => run.status === 'completed' && run.conclusion !== 'skipped')
 			.sort((a, b) => b.created_at.localeCompare(a.created_at));
+		log(`  ${workflow.name} (${workflow.kind}): ${runs.length} run(s)`);
 		if (!workflow.detected) { records.push(...await readRuns(workflow, runs)); continue; }
 		const sample = await readRuns(workflow, runs.slice(0, SAMPLE));
 		if (sample.some(r => r.aic !== null)) {
@@ -355,10 +358,10 @@ export async function collectRepo({
 	log(`${repo}:`);
 	const pulls = await listPulls(rest, repo, since);
 	log(`  ${pulls.length} pull request(s) updated since ${since.slice(0, 10)}`);
-	const sessions = onlyConfigured ? [] : await collectSessions({ repo, userClient, pulls, since, now, previous, warn });
+	const sessions = onlyConfigured ? [] : await collectSessions({ repo, userClient, pulls, since, now, previous, warn, log });
 	log(`  ${sessions.length} agent session(s)`);
 	const { records, blindSpots } = await collectRuns({
-		rest, repo, pulls, since, now, previous, sessionRecords: sessions, configured, onlyConfigured, hasUserToken: Boolean(userClient), warn,
+		rest, repo, pulls, since, now, previous, sessionRecords: sessions, configured, onlyConfigured, hasUserToken: Boolean(userClient), warn, log,
 	});
 	log(`  ${records.length} workflow run(s) without a session`);
 	return {
