@@ -61,8 +61,9 @@ and a token for the review cost.
 - **Token**: has to belong to a user who can see the repositories and their Copilot sessions. This was
   tested with the OAuth token of the GitHub CLI (`repo` scope), not yet with a PAT.
 
-The first scan of a busy repository is slow: about 14 minutes for 35 days and 2,000 AI runs with a user
-token. Later scans only read what is new. Without an App or token the workflow is limited to 1,000 API calls
+The first scan of a busy repository is slow: about 14 minutes and up to 5,000 API calls for 35 days
+and 2,000 AI runs. That is a user token's limit for an hour, and it is shared with everything else that uses
+your account, so prefer an App for busy repositories. Later scans only read what is new. Without an App or token the workflow is limited to 1,000 API calls
 an hour and waits when it runs out, so a first scan can then take hours.
 
 ### Private repositories

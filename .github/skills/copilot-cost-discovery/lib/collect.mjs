@@ -278,11 +278,8 @@ async function collectRuns({ rest, repo, pulls, since, now, previous, sessionRec
 		const { minutes, os } = jobMinutes(jobs);
 		const shared = { workflow: workflow.name, event: run.event, attempt, actionsMinutes: minutes, runnerOs: os, url: run.html_url };
 		if (session) {
+			// Runs behind a session never print a usage block, so their logs are not worth a download.
 			Object.assign(session, shared);
-			if (session.aic === null) {
-				const usage = await runUsage(rest, repo, workflow.kind, run, jobs);
-				if (usage.aic !== null) Object.assign(session, usage);
-			}
 			return null;
 		}
 		const usage = await runUsage(rest, repo, workflow.kind, run, jobs);
