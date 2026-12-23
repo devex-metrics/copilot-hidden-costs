@@ -1,64 +1,64 @@
 {
- "generatedAt": "2026-12-22T23:13:17.426Z",
+ "generatedAt": "2026-12-23T07:50:24.621Z",
  "total": {
   "key": "all",
-  "runs": 566,
+  "runs": 569,
   "unknown": 528,
   "reviews": 34,
-  "aic": 1690.7308600000001,
-  "actionsMinutes": 1302,
-  "aicUsd": 16.9073086,
+  "aic": 1877.6386000000002,
+  "actionsMinutes": 1322,
+  "aicUsd": 18.776386000000002,
   "actionsUsd": 0,
-  "usd": 16.9073086,
+  "usd": 18.776386000000002,
   "maxAic": 257.57715,
-  "prs": 235,
+  "prs": 236,
   "models": [
    "claude-sonnet-5",
    "claude-sonnet-5.5 (medium)"
   ],
-  "known": 38,
-  "avgAic": 44.492917368421054
+  "known": 41,
+  "avgAic": 45.796063414634155
  },
  "months": [
   {
    "key": "2026-12",
-   "runs": 566,
+   "runs": 569,
    "unknown": 528,
    "reviews": 34,
-   "aic": 1690.7308600000001,
-   "actionsMinutes": 1302,
-   "aicUsd": 16.9073086,
+   "aic": 1877.6386000000002,
+   "actionsMinutes": 1322,
+   "aicUsd": 18.776386000000002,
    "actionsUsd": 0,
-   "usd": 16.9073086,
+   "usd": 18.776386000000002,
    "maxAic": 257.57715,
-   "prs": 235,
+   "prs": 236,
    "models": [
     "claude-sonnet-5",
     "claude-sonnet-5.5 (medium)"
    ],
-   "known": 38,
-   "avgAic": 44.492917368421054
+   "known": 41,
+   "avgAic": 45.796063414634155
   }
  ],
  "weeks": [
   {
    "key": "2026-12-21",
-   "runs": 70,
+   "runs": 73,
    "unknown": 37,
    "reviews": 0,
-   "aic": 856.94442,
-   "actionsMinutes": 166,
-   "aicUsd": 8.569444200000001,
+   "aic": 1043.8521600000001,
+   "actionsMinutes": 186,
+   "aicUsd": 10.438521600000003,
    "actionsUsd": 0,
-   "usd": 8.569444200000001,
+   "usd": 10.438521600000003,
    "maxAic": 257.57715,
-   "prs": 40,
+   "prs": 41,
    "models": [
     "claude-sonnet-5",
     "claude-sonnet-5.5 (medium)"
    ],
-   "known": 33,
-   "avgAic": 25.96801272727273
+   "known": 36,
+   "avgAic": 28.99589333333334
   },
   {
    "key": "2026-12-14",
@@ -98,77 +98,77 @@
  "repos": [
   {
    "key": "rajbos/Jarvis",
-   "runs": 42,
+   "runs": 43,
    "unknown": 34,
    "reviews": 34,
-   "aic": 1331.45204,
-   "actionsMinutes": 289,
-   "aicUsd": 13.3145204,
+   "aic": 1501.7159800000002,
+   "actionsMinutes": 305,
+   "aicUsd": 15.017159800000002,
    "actionsUsd": 0,
-   "usd": 13.3145204,
+   "usd": 15.017159800000002,
    "maxAic": 257.57715,
    "prs": 14,
    "models": [
     "claude-sonnet-5"
    ],
-   "known": 8,
-   "avgAic": 166.431505
+   "known": 9,
+   "avgAic": 166.85733111111114
   },
   {
    "key": "rajbos/ai-engineering-fluency",
-   "runs": 524,
+   "runs": 526,
    "unknown": 494,
    "reviews": 0,
-   "aic": 359.27882,
-   "actionsMinutes": 1013,
-   "aicUsd": 3.5927882,
+   "aic": 375.92262000000005,
+   "actionsMinutes": 1017,
+   "aicUsd": 3.7592262,
    "actionsUsd": 0,
-   "usd": 3.5927882,
+   "usd": 3.7592262,
    "maxAic": 18.60279,
-   "prs": 221,
+   "prs": 222,
    "models": [
     "claude-sonnet-5.5 (medium)"
    ],
-   "known": 30,
-   "avgAic": 11.975960666666667
+   "known": 32,
+   "avgAic": 11.747581875000002
   }
  ],
  "kinds": [
   {
    "key": "agentic-workflow",
-   "runs": 8,
+   "runs": 9,
    "unknown": 0,
    "reviews": 0,
-   "aic": 1331.45204,
-   "actionsMinutes": 114,
-   "aicUsd": 13.3145204,
+   "aic": 1501.7159800000002,
+   "actionsMinutes": 130,
+   "aicUsd": 15.017159800000002,
    "actionsUsd": 0,
-   "usd": 13.3145204,
+   "usd": 15.017159800000002,
    "maxAic": 257.57715,
    "prs": 0,
    "models": [
     "claude-sonnet-5"
    ],
-   "known": 8,
-   "avgAic": 166.431505
+   "known": 9,
+   "avgAic": 166.85733111111114
   },
   {
    "key": "custom-workflow",
-   "runs": 524,
+   "runs": 526,
    "unknown": 494,
    "reviews": 0,
-   "aic": 359.27882,
-   "actionsMinutes": 1013,
-   "aicUsd": 3.5927882,
+   "aic": 375.92262000000005,
+   "actionsMinutes": 1017,
+   "aicUsd": 3.7592262,
    "actionsUsd": 0,
-   "usd": 3.5927882,
+   "usd": 3.7592262,
    "maxAic": 18.60279,
-   "prs": 221,
+   "prs": 222,
    "models": [
     "claude-sonnet-5.5 (medium)"
    ],
-   "known": 30,
-   "avgAic": 11.975960666666667
+   "known": 32,
+   "avgAic": 11.747581875000002
   },
   {
    "key": "code-review",
@@ -190,15 +190,15 @@
  "models": [
   {
    "key": "claude-sonnet-5",
-   "runs": 8,
-   "aic": 1331.45204,
-   "usd": 13.3145204
+   "runs": 9,
+   "aic": 1501.7159800000002,
+   "usd": 15.017159800000002
   },
   {
    "key": "claude-sonnet-5.5 (medium)",
-   "runs": 30,
-   "aic": 359.27882,
-   "usd": 3.5927882
+   "runs": 32,
+   "aic": 375.92262000000005,
+   "usd": 3.7592262
   }
  ],
  "pulls": [
@@ -345,6 +345,24 @@
    ],
    "known": 2,
    "avgAic": 8.502725
+  },
+  {
+   "key": "rajbos/ai-engineering-fluency#3245",
+   "runs": 2,
+   "unknown": 0,
+   "reviews": 0,
+   "aic": 16.6438,
+   "actionsMinutes": 4,
+   "aicUsd": 0.16643799999999997,
+   "actionsUsd": 0,
+   "usd": 0.16643799999999997,
+   "maxAic": 8.81012,
+   "prs": 1,
+   "models": [
+    "claude-sonnet-5.5 (medium)"
+   ],
+   "known": 2,
+   "avgAic": 8.3219
   },
   {
    "key": "rajbos/ai-engineering-fluency#3225",
@@ -4003,31 +4021,31 @@
  ],
  "forecast": {
   "month": "2026-12",
-  "weeksLeft": 1.2903481712962963,
-  "spent": 16.9073086,
-  "projected": 33.53592797646618,
+  "weeksLeft": 1.2390465922619047,
+  "spent": 18.776386000000002,
+  "projected": 35.8734274169647,
   "lowConfidence": true,
   "repos": [
    {
     "repo": "rajbos/Jarvis",
-    "spent": 13.3145204,
+    "spent": 15.017159800000002,
     "costPerPr": 0,
-    "prsPerWeek": 11.059439411133127,
-    "otherPerWeek": 10.517937975149714,
-    "weeks": 1.2658869477513228,
-    "remaining": 13.571802032042303,
-    "projected": 26.886322432042302,
+    "prsPerWeek": 0,
+    "otherPerWeek": 11.400919074694505,
+    "weeks": 1.3171885267857142,
+    "remaining": 14.126269928153974,
+    "projected": 29.143429728153976,
     "lowConfidence": true
    },
    {
     "repo": "rajbos/ai-engineering-fluency",
-    "spent": 3.5927882,
-    "costPerPr": 0.016256960180995476,
-    "prsPerWeek": 145.7213668500414,
+    "spent": 3.7592262,
+    "costPerPr": 0.18796131,
+    "prsPerWeek": 12.755959933593122,
     "otherPerWeek": 0,
-    "weeks": 1.5165929662698412,
-    "remaining": 3.05681734442388,
-    "projected": 6.64960554442388,
+    "weeks": 1.5678945453042328,
+    "remaining": 2.9707714888107244,
+    "projected": 6.729997688810725,
     "lowConfidence": true
    }
   ]
