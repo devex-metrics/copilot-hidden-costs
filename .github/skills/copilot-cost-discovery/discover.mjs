@@ -151,6 +151,7 @@ export async function main(argv, log = message => process.stderr.write(`${messag
 				repo,
 				since: opts.since,
 				previous: previousById,
+				lastRead: previous.repos.find(r => r.name === repo)?.sessionsRead ?? null,
 				configured: opts.workflows.get(repo.toLowerCase())?.paths ?? [],
 				publicOnly,
 				onlyConfigured: !listed.has(repo.toLowerCase()),
@@ -165,6 +166,7 @@ export async function main(argv, log = message => process.stderr.write(`${messag
 			log(`${repo}: ${error.message}`);
 		}
 	}
+	log(`API calls: ${Object.entries(auth.calls).map(([label, n]) => `${n} with the ${label}`).join(', ')}`);
 	if (results.length === 0) throw new Error('No repository could be read.');
 
 	const repoInfo = new Map(previous.repos.map(r => [r.name, r]));

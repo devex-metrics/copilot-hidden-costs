@@ -25,6 +25,8 @@ to the history: costs that were already found are not read again.
 | `ai-security-scan`, `custom-workflow` | The `Copilot usage:` block in the job log |
 | `code-quality` | Runs and Actions minutes; AI Credits only when a log has the block |
 
+With a GitHub App configured, the PAT is only used for `api.githubcopilot.com`; the App reads the rest.
+
 `api.githubcopilot.com` is not a documented API and can change. The documented task endpoint on
 `api.github.com` returns the same cost, but allows only 60 calls per window and cannot list the sessions of
 a pull request.

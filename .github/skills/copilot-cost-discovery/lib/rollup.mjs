@@ -30,6 +30,9 @@ export function recordCost(record, data) {
 
 export const prKey = record => (record.pr === null ? null : `${record.repo}#${record.pr}`);
 
+/** Pull requests with at least one known cost: the others would drag averages towards zero. */
+export const pricedPrs = records => new Set(records.filter(r => r.pr !== null && r.aic !== null).map(prKey)).size;
+
 /** Totals of `records` per key; records whose key is null are left out. */
 export function group(records, data, keyOf) {
 	const groups = new Map();
@@ -98,7 +101,7 @@ export function weekly(records, data, from, to) {
 			if (record.pr !== null) prUsd += cost;
 			kinds[record.kind] = (kinds[record.kind] ?? 0) + cost;
 		}
-		const prs = new Set(list.map(prKey).filter(Boolean)).size;
+		const prs = pricedPrs(list);
 		weeks.push({ start, usd, kinds, prs, perPr: prs ? prUsd / prs : null, partial: t < Date.parse(from) || t + WEEK > Date.parse(to) });
 	}
 	return weeks;
@@ -140,7 +143,7 @@ export function forecast(records, data) {
 		const recent = own.filter(r => Date.parse(r.createdAt) >= from);
 		const sum = list => list.reduce((total, r) => total + recordCost(r, data).usd, 0);
 		const withPr = recent.filter(r => r.pr !== null);
-		const prs = new Set(withPr.map(prKey)).size;
+		const prs = pricedPrs(withPr);
 		const costPerPr = prs ? sum(withPr) / prs : 0;
 		const prsPerWeek = prs / weeks;
 		const otherPerWeek = sum(recent.filter(r => r.pr === null)) / weeks;
