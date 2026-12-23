@@ -81,11 +81,13 @@ test('with an App the user token only reaches the Copilot API', async () => {
 	const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 	const key = privateKey.export({ type: 'pkcs1', format: 'pem' });
 	const seen = [];
+	let installations = [{ id: 1 }];
 	const fetchFn = async (url, { headers }) => {
 		const { host, pathname } = new URL(url);
 		seen.push([host, pathname, headers.Authorization.replace('Bearer ', '')]);
 		if (pathname === '/repos/o/in/installation') return Response.json({ id: 1 });
 		if (pathname === '/app/installations/1/access_tokens') return Response.json({ token: 'ghs_app', expires_at: '2999-01-01T00:00:00Z' });
+		if (pathname === '/app/installations') return Response.json(installations);
 		if (pathname.endsWith('/installation')) return new Response('', { status: 404 });
 		return Response.json({});
 	};
@@ -97,12 +99,15 @@ test('with an App the user token only reaches the Copilot API', async () => {
 	await auth.userClient.json('https://api.githubcopilot.com/agents/tasks/1');
 	const tokenFor = path => seen.find(s => s[1] === path)[2];
 	assert.equal(tokenFor('/repos/o/in'), 'ghs_app');
-	assert.equal(tokenFor('/repos/o/out'), 'ghs_workflow');
+	assert.equal(tokenFor('/repos/o/out'), 'ghs_app', 'public repositories need no installation');
 	assert.deepEqual(seen.filter(s => s[2] === 'gho_user').map(s => s[0]), ['api.githubcopilot.com']);
 	assert.equal(auth.calls['user token, Copilot API'], 1);
 
 	await assert.rejects(auth.userClient.json('/repos/o/in'), /only for/);
 	await assert.rejects(rest.json('https://api.githubcopilot.com/x'), /only for/);
+	installations = [];
+	await (await resolveAuth({}, { ...env, GITHUB_TOKEN: 'ghs_workflow' }, { fetchFn }).clientFor('o/none')).json('/repos/o/none');
+	assert.equal(tokenFor('/repos/o/none'), 'ghs_workflow');
 	await assert.rejects(resolveAuth({}, env, { fetchFn }).clientFor('o/out'), /not installed/);
 });
 

@@ -82,6 +82,7 @@ export function resolveAuth(args, env = process.env, { ghFallback = ghCliToken, 
 	}
 
 	const clients = new Map();
+	let anyInstallation = null;
 	const installationClient = id => {
 		if (!clients.has(id)) clients.set(id, client('GitHub App', REST, () => installationToken(id)));
 		return clients.get(id);
@@ -96,9 +97,12 @@ export function resolveAuth(args, env = process.env, { ghFallback = ghCliToken, 
 				return installationClient((await appClient.json(`/repos/${repo}/installation`)).id);
 			} catch (error) {
 				if (error.status !== 404) throw error;
-				// The workflow's own token can read public repositories. The user token is kept for Copilot.
-				if (!ambient) throw new Error(`The GitHub App is not installed on ${repo}.`);
-				process.stderr.write(`The GitHub App is not installed on ${repo}: using the workflow token there.\n`);
+				// Any installation of the App can read public repositories, also of other owners.
+				anyInstallation ??= appClient.json('/app/installations?per_page=1').then(list => list[0]?.id ?? null);
+				const id = await anyInstallation;
+				if (id) return installationClient(id);
+				if (!ambient) throw new Error('The GitHub App is not installed anywhere, so it cannot read repositories.');
+				process.stderr.write(`The GitHub App is not installed anywhere: using the workflow token for ${repo}.\n`);
 				return client('workflow token, GitHub API', REST, async () => ambient);
 			}
 		},
