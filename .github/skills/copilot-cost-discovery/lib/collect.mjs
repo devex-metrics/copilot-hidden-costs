@@ -134,6 +134,7 @@ async function collectSessions({ repo, userClient, pulls: allPulls, since, now, 
 	log(`  reading the agent sessions of ${pulls.length} pull request(s), ${unchanged.size} unchanged since the last scan`);
 	let denied = false;
 	let failed = 0;
+	let firstError = null;
 	const found = [];
 	await mapLimited(pulls, CONCURRENCY, async pr => {
 		if (denied) return;
@@ -142,15 +143,17 @@ async function collectSessions({ repo, userClient, pulls: allPulls, since, now, 
 				if (session.created_at >= since) found.push({ session, pr });
 			}
 		} catch (error) {
+			firstError ??= error;
 			if (error.status === 401 || error.status === 403) denied = true;
 			else failed++;
 		}
 	});
+	if (firstError) log(`  first failed session call: ${firstError.message}`);
 	if (denied) {
-		warn('This token may not read Copilot agent sessions: cost per code review is unavailable.');
+		warn(`This token may not read Copilot agent sessions: cost per code review is unavailable (HTTP ${firstError.status}).`);
 		return { records: [], complete: false };
 	}
-	if (failed) warn(`Agent sessions of ${failed} pull request(s) could not be read.`);
+	if (failed) warn(`Agent sessions of ${failed} pull request(s) could not be read (HTTP ${firstError.status ?? 'error'}).`);
 
 	const tasks = new Map();
 	const needed = found.filter(f => !isSettled(previous.get(`session:${f.session.id}`), now) && f.session.task_id);
