@@ -1,9 +1,9 @@
 /**
  * Access configuration: a personal access token, a GitHub App, or both.
  *
- * With an App, the PAT is only used for the Copilot API (agent sessions and tasks), which does not
- * accept App tokens. Everything else (pull requests, runs, logs, artifacts) uses the App. Without an
- * App, the PAT is used for both.
+ * With an App, the user token is only used for the Copilot API (agent sessions and tasks). Everything
+ * else (pull requests, runs, logs, artifacts) uses the App. Without an App, the token is used for both.
+ * The Copilot API accepts neither App installation tokens nor personal access tokens.
  */
 import { createSign } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -27,8 +27,8 @@ function ghCliToken() {
 	}
 }
 
-/** App installation tokens (`ghs_`) cannot read Copilot agent sessions. */
-export const isUserToken = token => Boolean(token) && !token.startsWith('ghs_');
+/** Installation tokens and PATs are refused: "Personal Access Tokens are not supported for this endpoint". */
+export const readsSessions = token => Boolean(token) && !/^(ghs_|ghp_|github_pat_)/.test(token);
 
 export function resolveAuth(args, env = process.env, { ghFallback = ghCliToken, fetchFn = fetch } = {}) {
 	const appId = args['app-id'] || env.COPILOT_COST_APP_ID;
@@ -53,11 +53,11 @@ export function resolveAuth(args, env = process.env, { ghFallback = ghCliToken, 
 		return value;
 	}, { only, fetchFn });
 
-	const userToken = [token, ambient].find(isUserToken) ?? '';
+	const userToken = [token, ambient].find(readsSessions) ?? '';
 	const userClient = userToken ? client('user token, Copilot API', COPILOT, async () => userToken) : null;
 
 	if (!appId) {
-		const rest = client(`${isUserToken(token) ? 'user' : 'workflow'} token, GitHub API`, REST, async () => token);
+		const rest = client(`${token.startsWith('ghs_') ? 'workflow' : 'user'} token, GitHub API`, REST, async () => token);
 		return { mode: 'token', clientFor: async () => rest, userClient, calls, listInstallationRepos: null };
 	}
 
@@ -82,6 +82,7 @@ export function resolveAuth(args, env = process.env, { ghFallback = ghCliToken, 
 	}
 
 	const clients = new Map();
+	let anyInstallation = null;
 	const installationClient = id => {
 		if (!clients.has(id)) clients.set(id, client('GitHub App', REST, () => installationToken(id)));
 		return clients.get(id);
@@ -96,9 +97,12 @@ export function resolveAuth(args, env = process.env, { ghFallback = ghCliToken, 
 				return installationClient((await appClient.json(`/repos/${repo}/installation`)).id);
 			} catch (error) {
 				if (error.status !== 404) throw error;
-				// The workflow's own token can read public repositories. The PAT is kept for Copilot.
-				if (!ambient) throw new Error(`The GitHub App is not installed on ${repo}.`);
-				process.stderr.write(`The GitHub App is not installed on ${repo}: using the workflow token there.\n`);
+				// Any installation of the App can read public repositories, also of other owners.
+				anyInstallation ??= appClient.json('/app/installations?per_page=1').then(list => list[0]?.id ?? null);
+				const id = await anyInstallation;
+				if (id) return installationClient(id);
+				if (!ambient) throw new Error('The GitHub App is not installed anywhere, so it cannot read repositories.');
+				process.stderr.write(`The GitHub App is not installed anywhere: using the workflow token for ${repo}.\n`);
 				return client('workflow token, GitHub API', REST, async () => ambient);
 			}
 		},

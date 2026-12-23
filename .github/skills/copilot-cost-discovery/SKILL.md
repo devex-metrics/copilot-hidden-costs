@@ -20,12 +20,12 @@ to the history: costs that were already found are not read again.
 
 | Kind | Source |
 |---|---|
-| `code-review`, `cloud-agent`, `other-agent`, `security-agent` | Agent sessions per pull request (`api.githubcopilot.com/agents/sessions/resource/pull/{id}`), then `usage` of the task (`api.githubcopilot.com/agents/tasks/{id}`). User tokens only |
+| `code-review`, `cloud-agent`, `other-agent`, `security-agent` | Agent sessions per pull request (`api.githubcopilot.com/agents/sessions/resource/pull/{id}`), then `usage` of the task (`api.githubcopilot.com/agents/tasks/{id}`). OAuth user tokens only: no PAT, no App installation token |
 | `agentic-workflow` | `usage` artifact of runs of `*.lock.yml`: `agent/token_usage.jsonl` and `detection/token_usage.jsonl` |
 | `ai-security-scan`, `custom-workflow` | The `Copilot usage:` block in the job log |
 | `code-quality` | Runs and Actions minutes; AI Credits only when a log has the block |
 
-With a GitHub App configured, the PAT is only used for `api.githubcopilot.com`; the App reads the rest.
+With a GitHub App configured, the user token is only used for `api.githubcopilot.com`; the App reads the rest.
 
 `api.githubcopilot.com` is not a documented API and can change. The documented task endpoint on
 `api.github.com` returns the same cost, but allows only 60 calls per window and cannot list the sessions of

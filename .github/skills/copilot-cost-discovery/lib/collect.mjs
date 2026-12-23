@@ -119,11 +119,11 @@ async function sessionsOfPull(userClient, pullId) {
 
 /**
  * Agent sessions of the pull requests. `lastRead` ({ at, since }) is the last scan that read all of
- * them: pull requests without changes since then keep their stored sessions, which saves PAT calls.
+ * them: pull requests without changes since then keep their stored sessions, which saves calls with the user token.
  */
 async function collectSessions({ repo, userClient, pulls: allPulls, since, now, previous, lastRead, warn, log }) {
 	if (!userClient) {
-		warn('No user token: cost per code review and agent session is unavailable. Add a PAT (a GitHub App token cannot read Copilot sessions).');
+		warn('Cost per code review and agent session is unavailable: the Copilot API needs an OAuth user token and accepts no PAT or GitHub App installation token.');
 		return { records: [], complete: false };
 	}
 	// Three days of margin, because the cost of a session can appear later (see isSettled).
