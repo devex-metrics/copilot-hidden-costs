@@ -123,8 +123,10 @@ async function sessionsOfPull(userClient, pullId) {
  */
 async function collectSessions({ repo, userClient, pulls: allPulls, since, now, previous, lastRead, warn, log }) {
 	if (!userClient) {
-		warn('Cost per code review and agent session is unavailable: the Copilot API needs an OAuth user token and accepts no PAT or GitHub App installation token.');
-		return { records: [], complete: false };
+		if (!lastRead) warn('Cost per code review and agent session is unavailable: run publish-reviews.mjs on your own machine to add it (see the README).');
+		// Sessions that publish-reviews.mjs added earlier: their runs need no record of their own.
+		const known = [...previous.values()].filter(r => r.repo === repo && r.id.startsWith('session:') && r.createdAt >= since);
+		return { records: known.map(r => ({ ...r })), complete: false };
 	}
 	// Three days of margin, because the cost of a session can appear later (see isSettled).
 	const unchangedBefore = lastRead && lastRead.since <= since ? Date.parse(lastRead.at) - 3 * DAY_MS : -Infinity;
@@ -151,7 +153,7 @@ async function collectSessions({ repo, userClient, pulls: allPulls, since, now, 
 	if (firstError) log(`  first failed session call: ${firstError.message}`);
 	if (denied) {
 		warn(`This token may not read Copilot agent sessions: cost per code review is unavailable (HTTP ${firstError.status}).`);
-		return { records: [], complete: false };
+		return { records: [], complete: false, denied: true };
 	}
 	if (failed) warn(`Agent sessions of ${failed} pull request(s) could not be read (HTTP ${firstError.status ?? 'error'}).`);
 
@@ -295,11 +297,10 @@ async function collectRuns({ rest, repo, pulls, since, now, previous, sessionRec
 			Object.assign(session, shared);
 			return null;
 		}
-		const usage = await runUsage(rest, repo, workflow.kind, run, jobs);
-		// Reviews and agents report their cost through sessions, which need a user token.
-		if (usage.aic === null && !hasUserToken && ['code-review', 'cloud-agent', 'other-agent'].includes(workflow.kind)) {
-			usage.reason = 'no-user-token';
-		}
+		// Reviews and agents report their cost through sessions, which need a user token, not in their logs.
+		const usage = !hasUserToken && ['code-review', 'cloud-agent', 'other-agent'].includes(workflow.kind)
+			? { aic: null, models: [], costSource: 'none', reason: 'no-user-token' }
+			: await runUsage(rest, repo, workflow.kind, run, jobs);
 		const pr = attributePullRequest(run, pulls);
 		return {
 			id,
@@ -352,6 +353,19 @@ async function retentionDays(rest, repo) {
 	} catch {
 		return null;
 	}
+}
+
+/** Only the agent sessions of a repository, for publish-reviews.mjs. `info` is the repository from the API. */
+export async function collectReviews({ rest, userClient, info, since, now = Date.now(), previous = new Map(), lastRead = null, log = () => {} }) {
+	const repo = info.full_name;
+	const warnings = [];
+	const warn = message => { warnings.push(message); log(`  ! ${message}`); };
+	log(`${repo}:`);
+	const pulls = await listPulls(rest, repo, since);
+	const { records, complete, denied } = await collectSessions({ repo, userClient, pulls, since, now, previous, lastRead, warn, log });
+	if (denied) throw new Error('the Copilot API refused the token');
+	const sessionsRead = complete ? { at: new Date(now).toISOString(), since } : lastRead;
+	return { repo: { name: repo, private: info.private, coverageSince: since, sessionsRead, warnings }, records };
 }
 
 /**

@@ -37,7 +37,10 @@ export function renderHtml(data) {
 	const json = JSON.stringify(data).replace(/</g, '\\u003c');
 	const script = `${lib('rollup.mjs').replace(/^export /gm, '')}\n${lib('page.js')}`;
 	const warnings = data.repos.flatMap(r => r.warnings.map(w => `<li><b>${escapeHtml(r.name)}</b>: ${escapeHtml(w)}</li>`));
-	const time = data.generatedAt.slice(0, 16).replace('T', ' ');
+	const minute = iso => iso.slice(0, 16).replace('T', ' ');
+	const time = minute(data.generatedAt);
+	const read = data.repos.map(r => r.sessionsRead?.at).filter(Boolean).sort()[0];
+	const reviews = read ? ` Review costs read until ${escapeHtml(minute(read))} UTC: newer reviews may show without a cost.` : '';
 	return `<!doctype html>
 <html lang="en">
 <head>
@@ -52,7 +55,7 @@ ${lib('page.css')}</style>
 <body>
 <main>
 <h1>Copilot hidden costs</h1>
-<p class="sub">What GitHub Copilot spends on your repositories outside the editor. Updated ${escapeHtml(time)} UTC. Raw data: <a href="cost-data.json">records</a>, <a href="rollups.json">totals</a>.</p>
+<p class="sub">What GitHub Copilot spends on your repositories outside the editor. Updated ${escapeHtml(time)} UTC.${reviews} Raw data: <a href="cost-data.json">records</a>, <a href="rollups.json">totals</a>.</p>
 ${warnings.length ? `<div class="note"><b>⚠ Some data is missing</b><ul>${warnings.join('')}</ul></div>` : ''}
 <div id="app"><noscript>This report needs JavaScript. The raw data is linked above.</noscript></div>
 ${explanation(data)}

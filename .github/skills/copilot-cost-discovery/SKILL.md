@@ -16,6 +16,9 @@ node .github/skills/copilot-cost-discovery/report.mjs --in data/cost-data.json -
 the token of the `gh` CLI. Progress goes to stderr. Run it again with the same `--out` file to add
 to the history: costs that were already found are not read again.
 
+`publish-reviews.mjs` adds only the code review costs to a report that is already on `gh-pages`, with the
+login of the `gh` CLI. It pushes to that branch, so use `--dry-run` unless the user asked to publish.
+
 ## Where the cost comes from
 
 | Kind | Source |

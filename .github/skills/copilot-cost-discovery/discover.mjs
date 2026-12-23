@@ -137,7 +137,15 @@ export function mergeRecords(previous, current) {
 			: record);
 	}
 	// A run first stored on its own may now be covered by its session.
-	const covered = new Set([...byId.values()].filter(r => r.id.startsWith('session:') && r.runId).map(r => `run:${r.runId}`));
+	const covered = new Set();
+	for (const session of [...byId.values()].filter(r => r.id.startsWith('session:') && r.runId)) {
+		const run = byId.get(`run:${session.runId}`);
+		if (run && !covered.has(run.id) && session.attempt === undefined) {
+			const { workflow, event, attempt, actionsMinutes, runnerOs, url } = run;
+			byId.set(session.id, { ...session, workflow, event, attempt, actionsMinutes, runnerOs, url });
+		}
+		covered.add(`run:${session.runId}`);
+	}
 	return [...byId.values()].filter(r => !covered.has(r.id)).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 

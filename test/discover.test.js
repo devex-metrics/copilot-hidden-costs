@@ -169,7 +169,19 @@ test('unchanged pull requests are not read from the Copilot API again', async ()
 test('without a user token the review is still listed, with the reason its cost is missing', async () => {
 	const { records, repo } = await collect(fakeGitHub({}), false);
 	assert.deepEqual([records[0].id, records[0].pr, records[0].aic, records[0].reason], ['run:7', 3, null, 'no-user-token']);
-	assert.match(repo.warnings[0], /OAuth user token/);
+	assert.match(repo.warnings[0], /publish-reviews/);
+});
+
+test('the nightly scan keeps reviews that were added from a machine, without reading them again', async () => {
+	const task = { sessions: [{ id: 's1', model: 'gpt', usage: { type: 'ai_credits', amount: 2e9 } }] };
+	const { records } = await collect(fakeGitHub(task), true);
+	const lastRead = { at: '2026-12-11T00:00:00Z', since: '2026-12-01T00:00:00Z' };
+	let jobCalls = 0;
+	const fake = fakeGitHub({});
+	const counting = async url => { if (url.includes('/jobs')) jobCalls++; return fake(url); };
+	const nightly = await collect(counting, false, { previous: new Map(records.map(r => [r.id, r])), lastRead });
+	assert.deepEqual(nightly.records.map(r => [r.id, r.aic, r.actionsMinutes]), [['session:s1', 2, 5]]);
+	assert.deepEqual([nightly.repo.sessionsRead, nightly.repo.warnings, jobCalls], [lastRead, [], 0]);
 });
 
 test('a throttled Copilot API is retried until it answers', async () => {
