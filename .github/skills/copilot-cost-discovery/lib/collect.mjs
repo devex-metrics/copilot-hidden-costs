@@ -123,7 +123,7 @@ async function sessionsOfPull(userClient, pullId) {
  */
 async function collectSessions({ repo, userClient, pulls: allPulls, since, now, previous, lastRead, warn, log }) {
 	if (!userClient) {
-		warn('No user token: cost per code review and agent session is unavailable. Add a PAT (a GitHub App token cannot read Copilot sessions).');
+		warn('Cost per code review and agent session is unavailable: the Copilot API needs an OAuth user token and accepts no PAT or GitHub App installation token.');
 		return { records: [], complete: false };
 	}
 	// Three days of margin, because the cost of a session can appear later (see isSettled).

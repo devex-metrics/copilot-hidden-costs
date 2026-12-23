@@ -69,14 +69,15 @@ test('appJwt is signed with the App key', () => {
 	assert.ok(createVerify('RSA-SHA256').update(`${header}.${payload}`).verify(publicKey, signature, 'base64url'));
 });
 
-test('an installation token gives no access to agent sessions', () => {
+test('installation tokens and PATs give no access to agent sessions', () => {
 	assert.equal(resolveAuth({}, { GITHUB_TOKEN: 'ghs_x' }).userClient, null);
-	assert.ok(resolveAuth({}, { COPILOT_COST_TOKEN: 'ghp_x', GITHUB_TOKEN: 'ghs_x' }).userClient);
+	assert.ok(resolveAuth({}, { COPILOT_COST_TOKEN: 'gho_x', GITHUB_TOKEN: 'ghs_x' }).userClient);
+	for (const pat of ['ghp_x', 'github_pat_x']) assert.equal(resolveAuth({}, { COPILOT_COST_TOKEN: pat }).userClient, null);
 	assert.throws(() => resolveAuth({ 'app-id': '1' }, {}));
 	assert.throws(() => resolveAuth({}, {}, { ghFallback: () => '' }));
 });
 
-test('with an App the PAT only reaches the Copilot API', async () => {
+test('with an App the user token only reaches the Copilot API', async () => {
 	const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 	const key = privateKey.export({ type: 'pkcs1', format: 'pem' });
 	const seen = [];
@@ -88,7 +89,7 @@ test('with an App the PAT only reaches the Copilot API', async () => {
 		if (pathname.endsWith('/installation')) return new Response('', { status: 404 });
 		return Response.json({});
 	};
-	const env = { COPILOT_COST_APP_ID: '1', COPILOT_COST_APP_PRIVATE_KEY: key, COPILOT_COST_TOKEN: 'ghp_pat' };
+	const env = { COPILOT_COST_APP_ID: '1', COPILOT_COST_APP_PRIVATE_KEY: key, COPILOT_COST_TOKEN: 'gho_user' };
 	const auth = resolveAuth({}, { ...env, GITHUB_TOKEN: 'ghs_workflow' }, { fetchFn });
 	const rest = await auth.clientFor('o/in');
 	await rest.json('/repos/o/in');
@@ -97,7 +98,7 @@ test('with an App the PAT only reaches the Copilot API', async () => {
 	const tokenFor = path => seen.find(s => s[1] === path)[2];
 	assert.equal(tokenFor('/repos/o/in'), 'ghs_app');
 	assert.equal(tokenFor('/repos/o/out'), 'ghs_workflow');
-	assert.deepEqual(seen.filter(s => s[2] === 'ghp_pat').map(s => s[0]), ['api.githubcopilot.com']);
+	assert.deepEqual(seen.filter(s => s[2] === 'gho_user').map(s => s[0]), ['api.githubcopilot.com']);
 	assert.equal(auth.calls['user token, Copilot API'], 1);
 
 	await assert.rejects(auth.userClient.json('/repos/o/in'), /only for/);
@@ -105,13 +106,13 @@ test('with an App the PAT only reaches the Copilot API', async () => {
 	await assert.rejects(resolveAuth({}, env, { fetchFn }).clientFor('o/out'), /not installed/);
 });
 
-test('without an App the PAT is used for everything', async () => {
+test('without an App the user token is used for everything', async () => {
 	const seen = [];
 	const fetchFn = async (url, { headers }) => { seen.push(headers.Authorization); return Response.json({}); };
-	const auth = resolveAuth({}, { COPILOT_COST_TOKEN: 'ghp_pat', GITHUB_TOKEN: 'ghs_workflow' }, { fetchFn });
+	const auth = resolveAuth({}, { COPILOT_COST_TOKEN: 'gho_user', GITHUB_TOKEN: 'ghs_workflow' }, { fetchFn });
 	await (await auth.clientFor('o/r')).json('/repos/o/r');
 	await auth.userClient.json('https://api.githubcopilot.com/agents/tasks/1');
-	assert.deepEqual(seen, ['Bearer ghp_pat', 'Bearer ghp_pat']);
+	assert.deepEqual(seen, ['Bearer gho_user', 'Bearer gho_user']);
 });
 
 /** A fake GitHub with one PR, one Copilot review and its run. */
@@ -163,7 +164,7 @@ test('unchanged pull requests are not read from the Copilot API again', async ()
 test('without a user token the review is still listed, with the reason its cost is missing', async () => {
 	const { records, repo } = await collect(fakeGitHub({}), false);
 	assert.deepEqual([records[0].id, records[0].pr, records[0].aic, records[0].reason], ['run:7', 3, null, 'no-user-token']);
-	assert.match(repo.warnings[0], /user token/);
+	assert.match(repo.warnings[0], /OAuth user token/);
 });
 
 test('a throttled Copilot API is retried until it answers', async () => {

@@ -1,7 +1,7 @@
 /** Read-only GitHub HTTP client with rate-limit retries and pagination. No dependencies. */
 
 export const REST = 'https://api.github.com';
-/** Serves agent sessions by pull request. Accepts user tokens only, never App installation tokens. */
+/** Serves agent sessions by pull request. Accepts OAuth user tokens only, no PATs or App installation tokens. */
 export const COPILOT = 'https://api.githubcopilot.com';
 
 const MAX_RETRIES = 4;

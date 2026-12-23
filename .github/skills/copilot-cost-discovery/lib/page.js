@@ -20,7 +20,7 @@ const kindName = kind => KINDS[kind]?.[0] ?? kind;
 /** Repository workflows by their own name; GitHub's built-in ones are all just called "Copilot". */
 const sourceName = r => (['agentic-workflow', 'custom-workflow'].includes(r.kind) && r.workflow ? r.workflow : kindName(r.kind));
 const REASONS = {
-	'no-user-token': 'needs a user token (PAT)',
+	'no-user-token': 'needs an OAuth user token',
 	'not-in-api': 'GitHub reports no cost for this session',
 	'no-usage-reported': 'the run reported no usage',
 	'expired': 'logs or artifact expired',
