@@ -119,7 +119,7 @@ async function sessionsOfPull(userClient, pullId) {
 
 /**
  * Agent sessions of the pull requests. `lastRead` ({ at, since }) is the last scan that read all of
- * them: pull requests without changes since then keep their stored sessions, which saves PAT calls.
+ * them: pull requests without changes since then keep their stored sessions, which saves calls with the user token.
  */
 async function collectSessions({ repo, userClient, pulls: allPulls, since, now, previous, lastRead, warn, log }) {
 	if (!userClient) {

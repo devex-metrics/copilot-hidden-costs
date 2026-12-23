@@ -68,8 +68,8 @@ The user token is never sent to `api.github.com` when an App is configured. Pull
 since the last scan are not requested from the Copilot API again. Every scan logs the number of calls per credential.
 
 - **App permissions** (read-only): Actions, Contents, Metadata and Pull requests. Add Administration to
-  show the log retention period. Install the App on every owner you want to scan. Where it is not
-  installed, the workflow uses its own token, which can read public repositories but has a low API limit.
+  show the log retention period. One installation, on any owner, is enough to read public repositories.
+  Private repositories and `owner/*` need the App installed on that owner.
 - **OAuth user token**: tested with the token of the GitHub CLI (`gh auth token`). That token can do
   everything your `gh` login can, so think twice before you store it as a secret. Running the scan
   on your own machine uses it without storing it. A user token of your GitHub App (`ghu_`) may work too, but is not tested.
