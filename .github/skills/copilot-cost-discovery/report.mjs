@@ -12,11 +12,11 @@ const escapeHtml = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)}
 /** What the report can and cannot show; kept in the page so readers never need the README. */
 function explanation(data) {
 	const rows = [
-		['Copilot code review', 'Exact AI Credits and model per review', 'Copilot agent task API', 'Needs a user token (PAT). A GitHub App alone shows the reviews and their Actions minutes, not their cost'],
+		['Copilot code review', 'Exact AI Credits and model per review', 'Copilot agent task API', 'Needs an OAuth user token. A PAT or GitHub App shows the reviews and their Actions minutes, not their cost'],
 		['Agentic workflows (gh-aw)', 'Exact AI Credits per model call, agent plus threat detection', '"usage" artifact of the run', 'Until the artifact expires'],
 		['Your own AI workflows', 'Exact AI Credits per model', '"Copilot usage:" block in the job log', 'Only workflows that print the block, until the log expires'],
 		['AI security scan', 'Exact AI Credits per model', 'Job log', 'Until the log expires'],
-		['Security review on PRs, cloud agent, other agents', 'AI Credits when GitHub reports them', 'Copilot agent task API', 'Needs a user token. Some sessions have no cost in the API'],
+		['Security review on PRs, cloud agent, other agents', 'AI Credits when GitHub reports them', 'Copilot agent task API', 'Needs an OAuth user token. Some sessions have no cost in the API'],
 		['Code quality', 'Runs and Actions minutes', 'Actions API', 'CodeQL based runs report no AI Credits'],
 	];
 	return `<details open><summary>What this report can and cannot show</summary>

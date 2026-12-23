@@ -18,7 +18,7 @@ const HELP = `Usage: node discover.mjs --repo owner/name [--repo owner/*] [optio
   --out <file>                output JSON (default data/cost-data.json)
   --merge <file>              keep history from an earlier output (default: --out)
   --public-only               skip private repositories and keep their names out of all output
-  --token <t>                 PAT (or env COPILOT_COST_TOKEN, GITHUB_TOKEN, GH_TOKEN, \`gh auth token\`)
+  --token <t>                 token (or env COPILOT_COST_TOKEN, GITHUB_TOKEN, GH_TOKEN, \`gh auth token\`)
   --app-id <id>               GitHub App id or client id (or env COPILOT_COST_APP_ID)
   --app-private-key-file <f>  App private key (or env COPILOT_COST_APP_PRIVATE_KEY)
   --credit-usd <n>            price of one AI Credit (default 0.01)
