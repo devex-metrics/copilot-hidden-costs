@@ -56,7 +56,9 @@ the run. Copilot code review does not write its cost to the log: that only comes
 The documented [agent tasks API](https://docs.github.com/en/rest/agent-tasks/agent-tasks) has the
 same cost, but needs a task ID that we only found in the Copilot API, and does not accept App installation tokens.
 
-For the complete picture, configure an App and an OAuth user token. Each call then uses the credential
+For the complete picture, use an App for the workflow and
+[add the review costs from your machine](#add-the-review-costs-from-your-machine). You can also store an OAuth
+user token in `COPILOT_COST_TOKEN`, so the workflow does everything. Each call then uses the credential
 with the least access that works:
 
 | Calls | App and user token | Only a token |
@@ -71,18 +73,45 @@ since the last scan are not requested from the Copilot API again. Every scan log
   show the log retention period. One installation, on any owner, is enough to read public repositories.
   Private repositories and `owner/*` need the App installed on that owner.
 - **OAuth user token**: tested with the token of the GitHub CLI (`gh auth token`). That token can do
-  everything your `gh` login can, so think twice before you store it as a secret. Running the scan
-  on your own machine uses it without storing it. A user token of your GitHub App (`ghu_`) may work too, but is not tested.
+  everything your `gh` login can, so think twice before you store it as a secret. `publish-reviews`
+  uses it without storing it. A user token of your GitHub App (`ghu_`) may work too, but is not tested.
 
 The first scan of a busy repository is slow: about 14 minutes and up to 5,000 API calls for 35 days
 and 2,000 AI runs. That is a user token's limit for an hour, and it is shared with everything else that uses
 your account, so prefer an App for busy repositories. Later scans only read what is new. Without an App or token the workflow scans only 3 days: its own token
 has 1,000 API calls an hour, shared with all other workflows in the repository.
 
+### Add the review costs from your machine
+
+The workflow cannot read the cost of Copilot code reviews without a user token as a secret. You can add
+them from your own machine instead. In a clone of this repository, run:
+
+```bash
+npm run publish-reviews -- --dry-run   # writes the report to site/, pushes nothing
+npm run publish-reviews
+```
+
+This uses your `gh` login, only reads pull requests that changed since the last time, and pushes the result
+to `gh-pages`. The nightly workflow keeps these costs. Newer reviews show without a cost until you run it
+again, and the report says until when they were read. You need push access to this repository.
+
+To run it every day on Windows, run this once in PowerShell, in a clone that you keep. It catches up when
+the machine was off:
+
+```powershell
+$node = (Get-Command node).Source
+$action = New-ScheduledTaskAction -Execute $node -Argument '.github/skills/copilot-cost-discovery/publish-reviews.mjs' -WorkingDirectory $PWD.Path
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 1)
+Register-ScheduledTask -TaskName 'Copilot review costs' -Action $action -Trigger (New-ScheduledTaskTrigger -Daily -At 9:00) -Settings $settings
+```
+
+Remove it with `Unregister-ScheduledTask -TaskName 'Copilot review costs'`.
+
 ### Private repositories
 
 A GitHub Pages site is public unless your plan supports access control, and so are the logs and
-artifacts of a public repository. The workflow therefore skips private repositories. To include them,
+artifacts of a public repository. The workflow therefore skips private repositories, and `publish-reviews` skips
+those that are not in the published report. To include them,
 run this from a private copy, check who can see its Pages site, and then set
 `COPILOT_COST_ALLOW_PRIVATE` to `true`.
 
