@@ -79,7 +79,10 @@ export function createClient(getToken, { only = null, fetchFn = fetch, sleep = m
 				attempt--;
 				continue;
 			}
-			if (!retryable(res) || attempt >= MAX_RETRIES) throw new HttpError(`GET ${url}: HTTP ${res.status}`, res.status);
+			if (!retryable(res) || attempt >= MAX_RETRIES) {
+				const detail = paced ? (await res.text().catch(() => '')).replace(/\s+/g, ' ').trim().slice(0, 200) : '';
+				throw new HttpError(`GET ${url}: HTTP ${res.status}${detail && ` (${detail})`}`, res.status);
+			}
 			await sleep(waitMs(res, attempt));
 		}
 	}
