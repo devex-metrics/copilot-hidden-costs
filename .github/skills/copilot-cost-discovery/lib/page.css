@@ -16,6 +16,7 @@
 body { margin: 0; background: var(--plane); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; }
 h1 { font-size: 24px; margin: 0; }
+.title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; padding-right: clamp(0px, 80px - (100vw - 1240px) / 2, 72px); }
 h2 { font-size: 18px; margin: 40px 0 4px; }
 h3 { font-size: 14px; margin: 0; }
 p { margin: 4px 0 12px; max-width: 80ch; }
@@ -42,6 +43,11 @@ svg .grid { stroke: var(--grid); } svg .base { stroke: var(--axis); }
 svg .avg { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
 svg .trend { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 svg .hit { fill: transparent; } svg .hit:hover, svg .hit:focus { fill: var(--ink); fill-opacity: .06; outline: none; }
+.github-corner { position: absolute; top: 0; right: 0; color: var(--plane); }
+.github-corner svg { width: 80px; height: 80px; fill: var(--accent); overflow: hidden; }
+.github-corner .octo-arm { transform-origin: 130px 106px; }
+@media (prefers-reduced-motion: no-preference) { .github-corner:hover .octo-arm { animation: octo-wave 560ms ease-in-out; } }
+@keyframes octo-wave { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-25deg); } 40%, 80% { transform: rotate(10deg); } }
 .partial { opacity: .45; }
 .tip { position: fixed; z-index: 9; pointer-events: none; background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 8px 12px; font-size: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, .18); }
 .tip div { display: flex; gap: 8px; align-items: center; } .tip b { margin-left: auto; padding-left: 16px; }
