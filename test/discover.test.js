@@ -205,5 +205,6 @@ test('renderHtml keeps repository text out of the markup', () => {
 	});
 	assert.ok(!html.includes('alert(1)</script>'));
 	assert.ok(!html.includes('<img'));
+	assert.ok(html.includes('href="https://github.com/devops-actions/copilot-hidden-costs"'), 'links back to this repository');
 	assert.ok(!/^(import|export) /m.test(html), 'inlined script must be free of module syntax');
 });
