@@ -67,6 +67,44 @@ test('an installation token gives no access to agent sessions', () => {
 	assert.throws(() => resolveAuth({}, {}, { ghFallback: () => '' }));
 });
 
+test('with an App the PAT only reaches the Copilot API', async () => {
+	const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+	const key = privateKey.export({ type: 'pkcs1', format: 'pem' });
+	const seen = [];
+	const fetchFn = async (url, { headers }) => {
+		const { host, pathname } = new URL(url);
+		seen.push([host, pathname, headers.Authorization.replace('Bearer ', '')]);
+		if (pathname === '/repos/o/in/installation') return Response.json({ id: 1 });
+		if (pathname === '/app/installations/1/access_tokens') return Response.json({ token: 'ghs_app', expires_at: '2999-01-01T00:00:00Z' });
+		if (pathname.endsWith('/installation')) return new Response('', { status: 404 });
+		return Response.json({});
+	};
+	const env = { COPILOT_COST_APP_ID: '1', COPILOT_COST_APP_PRIVATE_KEY: key, COPILOT_COST_TOKEN: 'ghp_pat' };
+	const auth = resolveAuth({}, { ...env, GITHUB_TOKEN: 'ghs_workflow' }, { fetchFn });
+	const rest = await auth.clientFor('o/in');
+	await rest.json('/repos/o/in');
+	await (await auth.clientFor('o/out')).json('/repos/o/out');
+	await auth.userClient.json('https://api.githubcopilot.com/agents/tasks/1');
+	const tokenFor = path => seen.find(s => s[1] === path)[2];
+	assert.equal(tokenFor('/repos/o/in'), 'ghs_app');
+	assert.equal(tokenFor('/repos/o/out'), 'ghs_workflow');
+	assert.deepEqual(seen.filter(s => s[2] === 'ghp_pat').map(s => s[0]), ['api.githubcopilot.com']);
+	assert.equal(auth.calls['user token, Copilot API'], 1);
+
+	await assert.rejects(auth.userClient.json('/repos/o/in'), /only for/);
+	await assert.rejects(rest.json('https://api.githubcopilot.com/x'), /only for/);
+	await assert.rejects(resolveAuth({}, env, { fetchFn }).clientFor('o/out'), /not installed/);
+});
+
+test('without an App the PAT is used for everything', async () => {
+	const seen = [];
+	const fetchFn = async (url, { headers }) => { seen.push(headers.Authorization); return Response.json({}); };
+	const auth = resolveAuth({}, { COPILOT_COST_TOKEN: 'ghp_pat', GITHUB_TOKEN: 'ghs_workflow' }, { fetchFn });
+	await (await auth.clientFor('o/r')).json('/repos/o/r');
+	await auth.userClient.json('https://api.githubcopilot.com/agents/tasks/1');
+	assert.deepEqual(seen, ['Bearer ghp_pat', 'Bearer ghp_pat']);
+});
+
 /** A fake GitHub with one PR, one Copilot review and its run. */
 const fakeGitHub = (task, isPrivate = false) => async url => {
 	const { pathname } = new URL(url);
@@ -93,6 +131,24 @@ test('a review is one record with cost from its task and minutes from its run', 
 	assert.equal(records.length, 1);
 	const [r] = records;
 	assert.deepEqual([r.kind, r.pr, r.aic, r.actionsMinutes, r.models[0].model], ['code-review', 3, 2, 5, 'gpt']);
+});
+
+test('unchanged pull requests are not read from the Copilot API again', async () => {
+	const fake = fakeGitHub({ sessions: [{ id: 's1', model: 'gpt', usage: { type: 'ai_credits', amount: 2e9 } }] });
+	const first = await collect(fake, true);
+	assert.deepEqual(first.repo.sessionsRead, { at: '2026-12-12T00:00:00.000Z', since: '2026-12-08T00:00:00Z' });
+	const later = async lastRead => {
+		let copilotCalls = 0;
+		const counting = async url => { if (url.includes('githubcopilot')) copilotCalls++; return fake(url); };
+		const previous = new Map(first.records.map(r => [r.id, r]));
+		const { records } = await collect(counting, true, { previous, lastRead, now: Date.parse('2026-12-16T00:00:00Z') });
+		return [copilotCalls, records.map(r => [r.id, r.aic, r.actionsMinutes])];
+	};
+	const kept = [['session:s1', 2, 5]];
+	assert.deepEqual(await later({ at: '2026-12-15T00:00:00Z', since: '2026-12-08T00:00:00Z' }), [0, kept]);
+	// Changed within the margin, or an earlier scan that did not look back as far: read again.
+	assert.deepEqual(await later({ at: '2026-12-12T00:00:00Z', since: '2026-12-08T00:00:00Z' }), [1, kept]);
+	assert.deepEqual(await later({ at: '2026-12-15T00:00:00Z', since: '2026-12-10T00:00:00Z' }), [1, kept]);
 });
 
 test('without a user token the review is still listed, with the reason its cost is missing', async () => {

@@ -1,13 +1,14 @@
 /**
  * Access configuration: a personal access token, a GitHub App, or both.
  *
- * The App is used for repository data (pull requests, workflow runs, logs, artifacts). Copilot
- * agent sessions and tasks only accept user tokens, so per-review cost needs a PAT next to an App.
+ * With an App, the PAT is only used for the Copilot API (agent sessions and tasks), which does not
+ * accept App tokens. Everything else (pull requests, runs, logs, artifacts) uses the App. Without an
+ * App, the PAT is used for both.
  */
 import { createSign } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import { createClient, HttpError, REST } from './github.mjs';
+import { COPILOT, createClient, HttpError, REST } from './github.mjs';
 
 const b64url = value => Buffer.from(value).toString('base64url');
 
@@ -29,34 +30,44 @@ function ghCliToken() {
 /** App installation tokens (`ghs_`) cannot read Copilot agent sessions. */
 export const isUserToken = token => Boolean(token) && !token.startsWith('ghs_');
 
-export function resolveAuth(args, env = process.env, { ghFallback = ghCliToken } = {}) {
+export function resolveAuth(args, env = process.env, { ghFallback = ghCliToken, fetchFn = fetch } = {}) {
 	const appId = args['app-id'] || env.COPILOT_COST_APP_ID;
 	const keyFile = args['app-private-key-file'];
 	const privateKey = keyFile ? fs.readFileSync(keyFile, 'utf8') : env.COPILOT_COST_APP_PRIVATE_KEY;
 	if (Boolean(appId) !== Boolean(privateKey)) {
 		throw new Error('A GitHub App needs both an app id and a private key.');
 	}
-	let token = args.token || env.COPILOT_COST_TOKEN || env.GITHUB_TOKEN || env.GH_TOKEN || '';
+	const pat = args.token || env.COPILOT_COST_TOKEN || '';
+	const ambient = env.GITHUB_TOKEN || env.GH_TOKEN || '';
+	let token = pat || ambient;
 	if (!token && !appId) token = ghFallback();
 	if (!token && !appId) {
 		throw new Error('No credentials: pass --token / COPILOT_COST_TOKEN, or a GitHub App, or run `gh auth login`.');
 	}
 
-	const userToken = isUserToken(token) ? token : '';
-	const userClient = userToken ? createClient(async () => userToken) : null;
+	/** Requests per credential, retries included. */
+	const calls = {};
+	const client = (label, only, getToken) => createClient(async () => {
+		const value = await getToken();
+		calls[label] = (calls[label] ?? 0) + 1;
+		return value;
+	}, { only, fetchFn });
+
+	const userToken = [token, ambient].find(isUserToken) ?? '';
+	const userClient = userToken ? client('user token, Copilot API', COPILOT, async () => userToken) : null;
 
 	if (!appId) {
-		const client = createClient(async () => token);
-		return { mode: 'token', clientFor: async () => client, userClient, listInstallationRepos: null };
+		const rest = client(`${isUserToken(token) ? 'user' : 'workflow'} token, GitHub API`, REST, async () => token);
+		return { mode: 'token', clientFor: async () => rest, userClient, calls, listInstallationRepos: null };
 	}
 
-	const appClient = createClient(async () => appJwt(appId, privateKey));
+	const appClient = client('GitHub App', REST, async () => appJwt(appId, privateKey));
 	const tokens = new Map();
 
 	async function installationToken(installationId) {
 		const cached = tokens.get(installationId);
 		if (cached && cached.expires - Date.now() > 5 * 60_000) return cached.token;
-		const res = await fetch(`${REST}/app/installations/${installationId}/access_tokens`, {
+		const res = await fetchFn(`${REST}/app/installations/${installationId}/access_tokens`, {
 			method: 'POST',
 			headers: {
 				Authorization: `Bearer ${appJwt(appId, privateKey)}`,
@@ -72,20 +83,22 @@ export function resolveAuth(args, env = process.env, { ghFallback = ghCliToken }
 
 	const clients = new Map();
 	const installationClient = id => {
-		if (!clients.has(id)) clients.set(id, createClient(() => installationToken(id)));
+		if (!clients.has(id)) clients.set(id, client('GitHub App', REST, () => installationToken(id)));
 		return clients.get(id);
 	};
 
 	return {
 		mode: userToken ? 'app+token' : 'app',
 		userClient,
+		calls,
 		async clientFor(repo) {
 			try {
 				return installationClient((await appClient.json(`/repos/${repo}/installation`)).id);
 			} catch (error) {
-				// Not installed there: a token next to the App can still read public repositories.
-				if (error.status !== 404 || !token) throw error;
-				return createClient(async () => token);
+				if (error.status !== 404) throw error;
+				// The workflow's own token can read public repositories. The PAT is kept for Copilot.
+				if (!ambient) throw new Error(`The GitHub App is not installed on ${repo}.`);
+				return client('workflow token, GitHub API', REST, async () => ambient);
 			}
 		},
 		async listInstallationRepos(owner) {

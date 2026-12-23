@@ -39,7 +39,7 @@ report to the `gh-pages` branch, which also stores the history.
 | `COPILOT_COST_WORKFLOWS` | variable | Your own AI workflows, comma separated: `owner/repo/.github/workflows/review.yml` |
 | `COPILOT_COST_APP_ID` | variable | GitHub App ID or client ID |
 | `COPILOT_COST_APP_PRIVATE_KEY` | secret | Private key of the App |
-| `COPILOT_COST_TOKEN` | secret | Personal access token |
+| `COPILOT_COST_TOKEN` | secret | Personal access token (PAT). With an App it is only used for the Copilot API |
 | `COPILOT_COST_ALLOW_PRIVATE` | variable | `true` to include private repositories |
 
 ### Which access do I need?
@@ -50,14 +50,24 @@ report to the `gh-pages` branch, which also stores the history.
 | Reviews: count, rounds and Actions minutes | yes | yes | yes |
 | Reviews: **AI Credits and model** | **no** | yes | yes |
 
+The cost of your own workflows, agentic workflows and the AI security scan is in the log or artifacts of
+the run. Copilot code review does not write its cost to the log: that only comes from the Copilot API.
 GitHub does not accept App installation tokens for the
 [agent tasks API](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-via-the-api),
-which has the cost of each review. For the complete picture, configure an App for the repository data
-and a token for the review cost.
+which has the cost of each review. For the complete picture, configure both. Each call then uses the
+credential with the least access that works:
+
+| Calls | App and PAT | Only a PAT |
+|---|---|---|
+| `api.github.com`: pull requests, runs, logs, artifacts | App | PAT |
+| `api.githubcopilot.com`: agent sessions and their cost | PAT | PAT |
+
+The PAT is never sent to `api.github.com` when an App is configured. Pull requests without changes since
+the last scan are not requested from the Copilot API again. Every scan logs the number of calls per credential.
 
 - **App permissions** (read-only): Actions, Contents, Metadata and Pull requests. Add Administration to
-  show the log retention period. Install the App on every owner you want to scan. The workflow falls
-  back to its own token for public repositories where the App is not installed.
+  show the log retention period. Install the App on every owner you want to scan. Where it is not
+  installed, the workflow uses its own token, which can read public repositories but has a low API limit.
 - **Token**: has to belong to a user who can see the repositories and their Copilot sessions. This was
   tested with the OAuth token of the GitHub CLI (`repo` scope), not yet with a PAT.
 

@@ -117,12 +117,21 @@ async function sessionsOfPull(userClient, pullId) {
 	return [...sessions.values()];
 }
 
-async function collectSessions({ repo, userClient, pulls, since, now, previous, warn, log }) {
+/**
+ * Agent sessions of the pull requests. `lastRead` ({ at, since }) is the last scan that read all of
+ * them: pull requests without changes since then keep their stored sessions, which saves PAT calls.
+ */
+async function collectSessions({ repo, userClient, pulls: allPulls, since, now, previous, lastRead, warn, log }) {
 	if (!userClient) {
 		warn('No user token: cost per code review and agent session is unavailable. Add a PAT (a GitHub App token cannot read Copilot sessions).');
-		return [];
+		return { records: [], complete: false };
 	}
-	log(`  reading the agent sessions of ${pulls.length} pull request(s)`);
+	// Three days of margin, because the cost of a session can appear later (see isSettled).
+	const unchangedBefore = lastRead && lastRead.since <= since ? Date.parse(lastRead.at) - 3 * DAY_MS : -Infinity;
+	const pulls = allPulls.filter(pr => Date.parse(pr.updated_at) >= unchangedBefore);
+	const unchanged = new Set(allPulls.filter(pr => !pulls.includes(pr)).map(pr => pr.number));
+	const kept = [...previous.values()].filter(r => r.repo === repo && r.id.startsWith('session:') && unchanged.has(r.pr) && r.createdAt >= since);
+	log(`  reading the agent sessions of ${pulls.length} pull request(s), ${unchanged.size} unchanged since the last scan`);
 	let denied = false;
 	let failed = 0;
 	const found = [];
@@ -139,7 +148,7 @@ async function collectSessions({ repo, userClient, pulls, since, now, previous, 
 	});
 	if (denied) {
 		warn('This token may not read Copilot agent sessions: cost per code review is unavailable.');
-		return [];
+		return { records: [], complete: false };
 	}
 	if (failed) warn(`Agent sessions of ${failed} pull request(s) could not be read.`);
 
@@ -158,7 +167,7 @@ async function collectSessions({ repo, userClient, pulls, since, now, previous, 
 	});
 	if (unread.size) warn(`${unread.size} agent task(s) could not be read, so their cost is missing.`);
 
-	return found.map(({ session, pr }) => {
+	const records = found.map(({ session, pr }) => {
 		const id = `session:${session.id}`;
 		const old = previous.get(id);
 		if (isSettled(old, now)) return { ...old };
@@ -185,6 +194,7 @@ async function collectSessions({ repo, userClient, pulls, since, now, previous, 
 			url: pr.html_url,
 		};
 	});
+	return { records: [...kept.map(r => ({ ...r })), ...records], complete: !failed && !unread.size };
 }
 
 async function usageFromArtifact(rest, repo, runId) {
@@ -346,7 +356,7 @@ async function retentionDays(rest, repo) {
  * @param onlyConfigured read just those workflows (the repository itself is not in the repo list)
  */
 export async function collectRepo({
-	rest, userClient, repo, since, now = Date.now(), previous = new Map(), configured = [], onlyConfigured = false, publicOnly = false, log = () => {},
+	rest, userClient, repo, since, now = Date.now(), previous = new Map(), lastRead = null, configured = [], onlyConfigured = false, publicOnly = false, log = () => {},
 }) {
 	const warnings = [];
 	const warn = message => { warnings.push(message); log(`  ! ${message}`); };
@@ -355,14 +365,17 @@ export async function collectRepo({
 	log(`${repo}:`);
 	const pulls = await listPulls(rest, repo, since);
 	log(`  ${pulls.length} pull request(s) updated since ${since.slice(0, 10)}`);
-	const sessions = onlyConfigured ? [] : await collectSessions({ repo, userClient, pulls, since, now, previous, warn, log });
+	const { records: sessions, complete } = onlyConfigured
+		? { records: [], complete: false }
+		: await collectSessions({ repo, userClient, pulls, since, now, previous, lastRead, warn, log });
+	const sessionsRead = complete ? { at: new Date(now).toISOString(), since } : lastRead;
 	log(`  ${sessions.length} agent session(s)`);
 	const { records, blindSpots } = await collectRuns({
 		rest, repo, pulls, since, now, previous, sessionRecords: sessions, configured, onlyConfigured, hasUserToken: Boolean(userClient), warn, log,
 	});
 	log(`  ${records.length} workflow run(s) without a session`);
 	return {
-		repo: { name: repo, private: info.private, coverageSince: since, retentionDays: await retentionDays(rest, repo), onlyConfigured, blindSpots, warnings },
+		repo: { name: repo, private: info.private, coverageSince: since, retentionDays: await retentionDays(rest, repo), onlyConfigured, sessionsRead, blindSpots, warnings },
 		records: [...sessions, ...records],
 	};
 }
