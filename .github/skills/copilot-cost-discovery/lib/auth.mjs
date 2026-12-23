@@ -98,6 +98,7 @@ export function resolveAuth(args, env = process.env, { ghFallback = ghCliToken, 
 				if (error.status !== 404) throw error;
 				// The workflow's own token can read public repositories. The PAT is kept for Copilot.
 				if (!ambient) throw new Error(`The GitHub App is not installed on ${repo}.`);
+				process.stderr.write(`The GitHub App is not installed on ${repo}: using the workflow token there.\n`);
 				return client('workflow token, GitHub API', REST, async () => ambient);
 			}
 		},
