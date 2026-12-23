@@ -114,6 +114,19 @@ function readPrevious(file) {
 	return data;
 }
 
+const sameRepo = (a, b) => a.toLowerCase() === b.toLowerCase();
+
+/** Earlier data under the name as GitHub spells it, so "o/Repo" and "o/repo" stay one repository. */
+export function useRepoName(data, name) {
+	const rename = (item, key) => (sameRepo(item[key], name) ? { ...item, [key]: name } : item);
+	const repos = data.repos.map(r => rename(r, 'name'));
+	return {
+		...data,
+		repos: repos.filter((r, i) => r.name !== name || repos.findIndex(x => x.name === name) === i),
+		records: data.records.map(r => rename(r, 'repo')),
+	};
+}
+
 /** New records win, but a known cost is never replaced by "unknown" (logs and artifacts expire). */
 export function mergeRecords(previous, current) {
 	const byId = new Map(previous.map(r => [r.id, r]));
@@ -134,8 +147,7 @@ export async function main(argv, log = message => process.stderr.write(`${messag
 	if (opts.repos.length === 0 && opts.workflows.size === 0) throw new Error(`No repositories given.\n\n${HELP}`);
 	const auth = resolveAuth(opts);
 	log(`Authentication: ${auth.mode}`);
-	const previous = readPrevious(opts.merge);
-	const previousById = new Map(previous.records.map(r => [r.id, r]));
+	let previous = readPrevious(opts.merge);
 
 	const repos = await expandRepos(auth, opts.repos);
 	const listed = new Set(repos.map(r => r.toLowerCase()));
@@ -143,25 +155,30 @@ export async function main(argv, log = message => process.stderr.write(`${messag
 	const results = [];
 	const failed = [];
 	const publicOnly = opts['public-only'] ?? false;
-	for (const [index, repo] of repos.entries()) {
+	for (const [index, configuredName] of repos.entries()) {
+		let repo = configuredName;
 		try {
+			const rest = await auth.clientFor(repo);
+			repo = (await rest.json(`/repos/${repo}`)).full_name;
+			previous = useRepoName(previous, repo);
 			results.push(await collectRepo({
-				rest: await auth.clientFor(repo),
+				rest,
 				userClient: auth.userClient,
 				repo,
 				since: opts.since,
-				previous: previousById,
+				previous: new Map(previous.records.map(r => [r.id, r])),
 				lastRead: previous.repos.find(r => r.name === repo)?.sessionsRead ?? null,
-				configured: opts.workflows.get(repo.toLowerCase())?.paths ?? [],
+				configured: opts.workflows.get(configuredName.toLowerCase())?.paths ?? [],
 				publicOnly,
-				onlyConfigured: !listed.has(repo.toLowerCase()),
+				onlyConfigured: !listed.has(configuredName.toLowerCase()),
 				log,
 			}));
 		} catch (error) {
-			if (publicOnly && !previous.repos.some(r => r.name === repo && r.private === false)) {
+			if (publicOnly && !previous.repos.some(r => sameRepo(r.name, repo) && r.private === false)) {
 				log(`Repository ${index + 1} of ${repos.length} is private or unreadable: skipped.`);
 				continue;
 			}
+			repo = previous.repos.find(r => sameRepo(r.name, repo))?.name ?? repo;
 			failed.push({ name: repo, private: null, coverageSince: opts.since, retentionDays: null, blindSpots: [], warnings: [`Not readable: ${error.message}`] });
 			log(`${repo}: ${error.message}`);
 		}

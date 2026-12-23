@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createVerify, generateKeyPairSync } from 'node:crypto';
 import test from 'node:test';
-import { mergeRecords, options, parseWorkflows } from '../.github/skills/copilot-cost-discovery/discover.mjs';
+import { mergeRecords, options, parseWorkflows, useRepoName } from '../.github/skills/copilot-cost-discovery/discover.mjs';
 import { appJwt, resolveAuth } from '../.github/skills/copilot-cost-discovery/lib/auth.mjs';
 import { attributePullRequest, classifyPath, collectRepo, isSettled } from '../.github/skills/copilot-cost-discovery/lib/collect.mjs';
 import { createClient } from '../.github/skills/copilot-cost-discovery/lib/github.mjs';
@@ -34,6 +34,15 @@ test('options reads the CSV and repositories from the environment', () => {
 	assert.deepEqual(opts.repos, ['o/a', 'o/*']);
 	assert.deepEqual(opts.workflows.get('o/r').paths, ['.github/workflows/a b.yml', 'c.yml']);
 	assert.throws(() => options(['--repo', 'nope'], {}));
+});
+
+test('a repository keeps one name, however it is spelled in the settings', () => {
+	const data = useRepoName({
+		repos: [{ name: 'o/Repo', coverageSince: 'a' }, { name: 'o/repo', coverageSince: 'b' }, { name: 'o/other' }],
+		records: [{ id: '1', repo: 'o/repo' }, { id: '2', repo: 'o/Repo' }, { id: '3', repo: 'o/other' }],
+	}, 'o/Repo');
+	assert.deepEqual(data.repos.map(r => [r.name, r.coverageSince]), [['o/Repo', 'a'], ['o/other', undefined]]);
+	assert.deepEqual(data.records.map(r => r.repo), ['o/Repo', 'o/Repo', 'o/other']);
 });
 
 test('mergeRecords never replaces a known cost with unknown', () => {
