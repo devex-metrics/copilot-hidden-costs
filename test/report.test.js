@@ -26,7 +26,7 @@ test('without a known address there is no image, and no address of someone else'
 	const html = renderHtml(data());
 	assert.equal(meta(html)['og:image'], undefined);
 	assert.equal(meta(html)['twitter:card'], 'summary');
-	assert.ok(!html.includes('github.io'));
+	assert.equal(meta(html)['og:url'], undefined);
 });
 
 test('pagesUrl is only known in GitHub Actions on github.com', () => {
