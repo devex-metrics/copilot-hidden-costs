@@ -20,7 +20,7 @@ const GITHUB_CORNER = `<a class="github-corner" href="https://github.com/devops-
 /** What the report can and cannot show; kept in the page so readers never need the README. */
 function explanation(data) {
 	const rows = [
-		['Copilot code review', 'Exact AI Credits and model per review', 'Copilot agent task API', 'Needs an OAuth user token. A PAT or GitHub App shows the reviews and their Actions minutes, not their cost'],
+		['Copilot code review', 'Exact AI Credits, effort level and reviewer models per review', 'Copilot agent task API', 'Needs an OAuth user token. A PAT or GitHub App shows the reviews and their Actions minutes, not their cost'],
 		['Agentic workflows (gh-aw)', 'Exact AI Credits per model call, agent plus threat detection', '"usage" artifact of the run', 'Until the artifact expires'],
 		['Your own AI workflows', 'Exact AI Credits per model', '"Copilot usage:" block in the job log', 'Only runs that print the block, until the log expires. Runs from before the workflow printed it stay without a cost'],
 		['AI security scan', 'Exact AI Credits per model', 'Job log', 'Until the log expires'],

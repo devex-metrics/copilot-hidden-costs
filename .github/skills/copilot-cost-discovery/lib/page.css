@@ -6,6 +6,7 @@
 	--warn: #fbb315; --c1: light-dark(#257de0, #338ced); --c2: light-dark(#f47230, #e76624); --c3: light-dark(#00b894, #00a888);
 	--c4: light-dark(#f2a600, #d28e05); --c5: light-dark(#ee7fac, #e24d8b); --c6: light-dark(#008a17, #0aac23); --c7: light-dark(#6a4ce2, #9887ef);
 	--c8: light-dark(#ec4647, #eb6263);
+	--e1: light-dark(#86b6ef, #1d4f87); --e2: light-dark(#3a84dc, #338ced); --e3: light-dark(#104281, #a8cdf8);
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -58,6 +59,9 @@ svg .hit { fill: transparent; } svg .hit:hover, svg .hit:focus { fill: var(--ink
 .github-corner .octo-arm { transform-origin: 130px 106px; }
 @media (prefers-reduced-motion: no-preference) { .github-corner:hover .octo-arm { animation: octo-wave 560ms ease-in-out; } }
 @keyframes octo-wave { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(-25deg); } 40%, 80% { transform: rotate(10deg); } }
+.effort { margin-top: 12px; } .effort > div:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+.effort .bar { display: flex; gap: 2px; height: 28px; margin-top: 4px; } .effort .bar > div { flex: 0 1 0; min-width: 3px; }
+.effort .bar > :first-child { border-radius: 4px 0 0 4px; } .effort .bar > :last-child { border-radius: 0 4px 4px 0; } .effort .bar > :only-child { border-radius: 4px; }
 .partial { opacity: .45; }
 .tip { position: fixed; z-index: 9; pointer-events: none; background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 8px 12px; font-size: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, .18); }
 .tip div { display: flex; gap: 8px; align-items: center; } .tip b { margin-left: auto; padding-left: 16px; }

@@ -1,5 +1,6 @@
 /** Discovers the AI spend of one repository as a flat list of records. */
 import { COPILOT, mapLimited } from './github.mjs';
+import { reviewChoice } from './review.mjs';
 import { mergeModels, parseModel, parseUsageArtifact, parseUsageLog, round, sessionCredits, unzip } from './usage.mjs';
 import { calledNoModel, spendsCopilotCredits, stepsWithoutModel } from './workflow.mjs';
 
@@ -121,6 +122,7 @@ async function sessionsOfPull(userClient, pullId) {
 /**
  * Agent sessions of the pull requests. `lastRead` ({ at, since }) is the last scan that read all of
  * them: pull requests without changes since then keep their stored sessions, which saves calls with the user token.
+ * Reviews stored before `review` existed are read once more to add it.
  */
 async function collectSessions({ repo, userClient, pulls: allPulls, since, now, previous, lastRead, warn, log }) {
 	if (!userClient) {
@@ -131,7 +133,9 @@ async function collectSessions({ repo, userClient, pulls: allPulls, since, now, 
 	}
 	// Three days of margin, because the cost of a session can appear later (see isSettled).
 	const unchangedBefore = lastRead && lastRead.since <= since ? Date.parse(lastRead.at) - 3 * DAY_MS : -Infinity;
-	const pulls = allPulls.filter(pr => Date.parse(pr.updated_at) >= unchangedBefore);
+	const incomplete = new Set([...previous.values()]
+		.filter(r => r.repo === repo && r.id.startsWith('session:') && r.kind === 'code-review' && r.review === undefined && r.createdAt >= since).map(r => r.pr));
+	const pulls = allPulls.filter(pr => Date.parse(pr.updated_at) >= unchangedBefore || incomplete.has(pr.number));
 	const unchanged = new Set(allPulls.filter(pr => !pulls.includes(pr)).map(pr => pr.number));
 	const kept = [...previous.values()].filter(r => r.repo === repo && r.id.startsWith('session:') && unchanged.has(r.pr) && r.createdAt >= since);
 	log(`  reading the agent sessions of ${pulls.length} pull request(s), ${unchanged.size} unchanged since the last scan`);
@@ -176,7 +180,8 @@ async function collectSessions({ repo, userClient, pulls: allPulls, since, now, 
 	const records = found.map(({ session, pr }) => {
 		const id = `session:${session.id}`;
 		const old = previous.get(id);
-		if (isSettled(old, now)) return { ...old };
+		const choice = sessionKind(session) === 'code-review' ? { review: reviewChoice(session) ?? old?.review ?? null } : {};
+		if (isSettled(old, now)) return { ...old, ...choice };
 		const detail = tasks.get(session.id);
 		const aic = sessionCredits(detail);
 		const { model, effort } = parseModel(detail?.model ?? session.model);
@@ -195,6 +200,7 @@ async function collectSessions({ repo, userClient, pulls: allPulls, since, now, 
 			costSource: aic === null ? 'none' : 'agent-task',
 			reason: aic !== null ? null : unread.has(session.task_id) ? 'read-failed' : 'not-in-api',
 			models: model === 'unknown' ? [] : [{ model, effort, aic: aic ?? 0 }],
+			...choice,
 			actionsMinutes: old?.actionsMinutes ?? 0,
 			runnerOs: old?.runnerOs ?? 'linux',
 			url: pr.html_url,

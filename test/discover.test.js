@@ -172,6 +172,25 @@ test('unchanged pull requests are not read from the Copilot API again', async ()
 	assert.deepEqual(await later({ at: '2026-12-15T00:00:00Z', since: '2026-12-10T00:00:00Z' }), [1, kept]);
 });
 
+test('reviews stored without their effort level are read once more, for the level only', async () => {
+	const fake = fakeGitHub({ sessions: [{ id: 's1', model: 'gpt', usage: { type: 'ai_credits', amount: 2e9 } }] });
+	const first = await collect(fake, true);
+	assert.equal(first.records[0].review, null);
+	const calls = [];
+	const counting = async url => { if (url.includes('githubcopilot')) calls.push(new URL(url).pathname); return fake(url); };
+	const { review, ...old } = first.records[0];
+	const again = previous => collect(counting, true, { previous: new Map([[old.id, previous]]), lastRead: { at: '2026-12-15T00:00:00Z', since: '2026-12-08T00:00:00Z' }, now: Date.parse('2026-12-16T00:00:00Z') });
+	const { records } = await again(old);
+	assert.deepEqual(calls, ['/agents/sessions/resource/pull/1']);
+	assert.deepEqual([records[0].aic, records[0].review], [2, null]);
+	await again(records[0]);
+	assert.equal(calls.length, 1);
+	await again({ ...old, createdAt: '2026-12-01T00:00:00Z' });
+	assert.equal(calls.length, 1, 'reviews from before the scanned period cannot be completed');
+	const known = { level: 'max' };
+	assert.deepEqual((await again({ ...old, review: known })).records[0].review, known);
+});
+
 test('without a user token the review is still listed, with the reason its cost is missing', async () => {
 	const { records, repo } = await collect(fakeGitHub({}), false);
 	assert.deepEqual([records[0].id, records[0].pr, records[0].aic, records[0].reason], ['run:7', 3, null, 'no-user-token']);

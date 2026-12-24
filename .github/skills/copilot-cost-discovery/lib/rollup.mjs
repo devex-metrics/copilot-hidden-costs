@@ -80,6 +80,47 @@ export function missingCost(records) {
 		.map(entry => ({ ...entry, reasons: [...entry.reasons].sort((a, b) => b[1] - a[1]) }));
 }
 
+/** Review effort levels of Copilot code review, cheapest first. */
+export const REVIEW_LEVELS = { lite: 'Lite', balanced: 'Balanced', max: 'Max' };
+
+export const reviewersLabel = review => (review?.reviewers ?? []).map(m => `${m.count}× ${modelLabel(m)}`).join(', ');
+
+/**
+ * Copilot code reviews per effort level and set of reviewer models, cheapest level first. `level` is
+ * null for reviews without a recorded level. Both shares only cover reviews with a known cost, so that
+ * they can be compared; without any, `reviewShare` covers all reviews.
+ */
+export function reviewChoices(records, data) {
+	const reviews = records.filter(r => r.kind === 'code-review');
+	const order = Object.keys(REVIEW_LEVELS);
+	const priced = reviews.filter(r => r.aic !== null);
+	const cost = priced.reduce((sum, r) => sum + r.aic, 0);
+	const summary = keyOf => group(reviews, data, keyOf).map(g => {
+		const { review } = reviews.find(r => keyOf(r) === g.key);
+		return { ...g, level: review?.level ?? null, review: review ?? null, reviewShare: priced.length ? g.known / priced.length : g.runs / reviews.length, costShare: g.known && cost ? g.aic / cost : null };
+	}).sort((a, b) => (order.indexOf(a.level) + 4) % 4 - (order.indexOf(b.level) + 4) % 4 || b.known - a.known || b.runs - a.runs);
+	return {
+		reviews: reviews.length,
+		priced: priced.length,
+		recorded: reviews.filter(r => r.review).length,
+		adaptive: reviews.filter(r => r.review?.adaptive).length,
+		levels: summary(r => r.review?.level ?? ''),
+		setups: summary(r => JSON.stringify([r.review?.level, reviewersLabel(r.review), r.review?.combinedBy])),
+	};
+}
+
+/** Levels of one pull request's reviews in order, such as `Max ×3, Balanced`; empty when none is recorded. */
+export function effortSequence(records) {
+	const reviews = records.filter(r => r.kind === 'code-review').sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+	if (!reviews.some(r => r.review)) return '';
+	const steps = [];
+	for (const { review } of reviews) {
+		const name = REVIEW_LEVELS[review?.level] ?? 'not recorded';
+		if (steps.at(-1)?.name === name) steps.at(-1).count++; else steps.push({ name, count: 1 });
+	}
+	return steps.map(s => (s.count > 1 ? `${s.name} ×${s.count}` : s.name)).join(', ');
+}
+
 /** AI Credits per model; a run that used several models is split over them. */
 export function byModel(records, data) {
 	const groups = new Map();
@@ -205,6 +246,7 @@ export function rollups(data) {
 		repos: byCost(group(records, data, r => r.repo)),
 		kinds: byCost(group(records, data, r => r.kind)),
 		models: byModel(records, data),
+		reviewLevels: reviewChoices(records, data).levels.map(({ review, ...level }) => level),
 		pulls: byCost(group(records, data, prKey)),
 		forecast: forecast(records, data),
 	};
