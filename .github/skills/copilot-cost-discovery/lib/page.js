@@ -1,6 +1,6 @@
 /* Browser code of the report. Inlined after rollup.mjs, whose functions it uses.
    Names and titles come from repositories, so they only reach the page through textContent. */
-/* global average, byModel, forecast, group, isIdle, legendSources, linearTrend, missingCost, modelLabel, pricedPrs, prKey, recordCost, weekStart, weekly */
+/* global REVIEW_LEVELS, average, byModel, effortSequence, forecast, group, isIdle, legendSources, linearTrend, missingCost, modelLabel, pricedPrs, prKey, recordCost, reviewChoices, reviewersLabel, weekStart, weekly */
 const data = JSON.parse(document.getElementById('data').textContent);
 const now = Date.parse(data.generatedAt);
 const DAY_MS = 86_400_000;
@@ -224,6 +224,55 @@ function toggleSource(kind) {
 }
 const card = (title, sub, body, wide) => el('section', { className: wide ? 'card wide' : 'card' }, el('h3', { textContent: title }), el('div', { className: 'sub', textContent: sub }), ...body);
 
+// ---------------------------------------------------------------- review effort
+/** One hue from light to dark, because the levels are ordered. */
+const LEVEL_COLORS = { lite: 'var(--e1)', balanced: 'var(--e2)', max: 'var(--e3)' };
+const levelName = level => REVIEW_LEVELS[level] ?? 'Not recorded';
+const percent = v => (v > 0 && v < 0.01 ? '<1%' : `${num(100 * v)}%`);
+
+/** Two bars with the same levels: how often each was chosen, and what that cost. */
+function effortBars({ levels, priced }) {
+	const rows = [[priced ? 'Share of reviews with a known cost' : 'Share of reviews', g => g.reviewShare, g => `${num(priced ? g.known : g.runs)} reviews`], ['Share of their cost', g => g.costShare, g => (g.known ? usd(g.aicUsd) : 'not reported')]];
+	const key = el('div', { className: 'legend' }, ...levels.filter(g => rows.some(([, share]) => share(g) > 0)).map(g => {
+		const swatch = el('i');
+		swatch.style.color = LEVEL_COLORS[g.level] ?? 'var(--axis)';
+		return el('span', {}, swatch, levelName(g.level));
+	}));
+	return [key, ...rows.filter(([, share]) => levels.some(g => share(g) > 0)).map(([title, share, amount]) => {
+		const shown = levels.filter(g => share(g) > 0);
+		return el('div', { className: 'effort' },
+			el('div', {}, el('b', { textContent: title }), el('span', { className: 'sub', textContent: shown.map(g => `${levelName(g.level)} ${percent(share(g))}`).join(' · ') })),
+			el('div', { className: 'bar' }, ...shown.map(g => {
+				const part = el('div');
+				part.style.cssText = `flex-grow:${share(g)};background:${LEVEL_COLORS[g.level] ?? 'var(--axis)'}`;
+				hover(part, `${title}: ${levelName(g.level)}`, [[LEVEL_COLORS[g.level] ?? 'var(--axis)', percent(share(g)), amount(g)]]);
+				return part;
+			})));
+	})];
+}
+
+function reviewSection(records, add) {
+	const choices = reviewChoices(records, data);
+	if (!choices.recorded) return;
+	const max = choices.levels.find(g => g.level === 'max');
+	const adaptive = choices.adaptive ? `GitHub's Adaptive setting let Copilot pick the level itself for ${num(choices.adaptive)} of the ${num(choices.reviews)} reviews. ` : '';
+	const share = max?.known ? `Of the ${num(choices.priced)} reviews with a known cost, Max was ${percent(max.reviewShare)} of the reviews and ${percent(max.costShare)} of the cost.` : '';
+	add('What Copilot code review chose', `A higher level puts more and stronger models on the same pull request. ${adaptive}${share}`,
+		el('div', { className: 'card' }, ...effortBars(choices)),
+		table([
+			named('Review effort', g => levelName(g.level), g => Object.keys(REVIEW_LEVELS).indexOf(g.level)),
+			named('Reviewer models', g => reviewersLabel(g.review) || 'not recorded', g => reviewersLabel(g.review)),
+			named('Combined by', g => (g.review?.combinedBy ? modelLabel(g.review.combinedBy) : ''), g => (g.review?.combinedBy ? modelLabel(g.review.combinedBy) : '')),
+			n('Reviews', g => g.runs),
+			n('Average per review', g => (g.avgAic === null ? null : g.avgAic * data.creditUsd), usd),
+			n('Highest review', g => (g.known ? g.maxAic * data.creditUsd : null), usd),
+			cost,
+			n('Share of review cost', g => g.costShare, percent),
+			n('Without cost data', g => g.unknown || null),
+		], choices.setups),
+		el('p', { className: 'sub', textContent: 'The models are the setup GitHub recorded for the review: 3× means three reviewers on that model. GitHub reports one cost for the whole review, so it cannot be split over these models.' }));
+}
+
 // ---------------------------------------------------------------- tables
 /** Columns: { title, value(row), sort(row)?, text? }. A header click sorts by that column. */
 function table(cols, rows, limit = 10) {
@@ -324,8 +373,8 @@ function download() {
 		// A leading = + - @ would run as a formula in a spreadsheet.
 		return `"${(/^[=+\-@\t]/.test(text) ? `'${text}` : text).replace(/"/g, '""')}"`;
 	};
-	const rows = [['date', 'repository', 'source', 'workflow', 'pull_request', 'title', 'models', 'ai_credits', 'actions_minutes', 'cost_usd', 'missing_reason', 'url'],
-		...inPeriod(scoped()).map(r => [r.createdAt, r.repo, kindName(r.kind), r.workflow, r.pr, r.prTitle, r.models.map(modelLabel).join('; '), r.aic, r.actionsMinutes, recordCost(r, data).usd.toFixed(4), r.reason, r.url])];
+	const rows = [['date', 'repository', 'source', 'workflow', 'pull_request', 'title', 'review_effort', 'reviewer_models', 'models', 'ai_credits', 'actions_minutes', 'cost_usd', 'missing_reason', 'url'],
+		...inPeriod(scoped()).map(r => [r.createdAt, r.repo, kindName(r.kind), r.workflow, r.pr, r.prTitle, r.review ? levelName(r.review.level) : '', reviewersLabel(r.review), r.models.map(modelLabel).join('; '), r.aic, r.actionsMinutes, recordCost(r, data).usd.toFixed(4), r.reason, r.url])];
 	const url = URL.createObjectURL(new Blob([rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
 	el('a', { href: url, download: 'copilot-costs.csv' }).click();
 	URL.revokeObjectURL(url);
@@ -419,6 +468,8 @@ function render() {
 		card(`${monthName(outlook.month)}: spent and expected`, 'The dashed part is the forecast below. The period filter does not apply here.', [monthLine(all, outlook)]),
 	));
 
+	reviewSection(records, add);
+
 	add('Forecast to the end of the month', `Spent so far + ${num(outlook.weeksLeft, 1)} weeks left × (average cost per PR × PRs per week + other cost per week). Averages use up to the last 8 weeks and only count PRs with cost data. "Other" is work without a pull request, such as scheduled agentic workflows. It is a straight-line estimate and does not know about holidays, releases or changed settings.`,
 		table([
 			named('Repository', g => g.repo, g => g.repo),
@@ -451,14 +502,18 @@ function render() {
 			named('Models', g => g.models.join(', '), g => g.models.join(', ')),
 		], sources, 12));
 
-	add('Per model', 'AI Credits only. A run that used several models is split over them.', table([
+	add('Per model', 'AI Credits only. A run that used several models is split over them, except a Copilot code review: GitHub reports its whole cost under one main model, also when other models took part.', table([
 		named('Model (reasoning effort)'), n('Cost', g => g.usd, usd), n('AI Credits', g => g.aic, credits), n('Runs', g => g.runs), n('Average per run', g => g.usd / g.runs, usd),
 	], byModel(records, data)));
 
+	const efforts = new Map();
+	for (const r of records) if (r.pr !== null) efforts.set(prKey(r), [...(efforts.get(prKey(r)) ?? []), r]);
+	for (const [key, list] of efforts) efforts.set(key, effortSequence(list));
 	const titles = new Map(records.filter(r => r.pr !== null).map(r => [prKey(r), r.prTitle]));
 	add('Per pull request', 'Most expensive first. A review round is one Copilot code review.', table([
 		named('Pull request', g => { const [repo, pr] = g.key.split('#'); return prLink(repo, pr, `${g.key} ${titles.get(g.key) ?? ''}`); }),
-		cost, n('AI Credits', g => g.aic, credits), n('Review rounds', g => g.reviews), n('All AI runs', g => g.runs),
+		cost, n('AI Credits', g => g.aic, credits), n('Review rounds', g => g.reviews),
+		named('Review effort, in order', g => efforts.get(g.key), g => efforts.get(g.key)), n('All AI runs', g => g.runs),
 		n('Runs without cost data', g => g.unknown || null), named('Models', g => g.models.join(', '), g => g.models.join(', ')),
 	], pulls));
 
@@ -468,6 +523,7 @@ function render() {
 		named('Source', r => link(sourceName(r), r.url), sourceName),
 		{ title: 'PR', sort: r => r.pr ?? -1, value: r => (r.pr === null ? '' : prLink(r.repo, r.pr, `#${r.pr}`)) },
 		named('Model', r => r.models.map(modelLabel).join(', '), r => r.models.map(modelLabel).join(', ')),
+		named('Review effort', r => (r.review ? levelName(r.review.level) : ''), r => (r.review ? levelName(r.review.level) : '')),
 		{ title: 'AI Credits', sort: r => r.aic ?? -1, value: r => (r.aic === null ? REASONS[r.reason] ?? 'unknown' : isIdle(r) ? 'no model called' : credits(r.aic)) },
 		n('Actions minutes', r => r.actionsMinutes),
 		{ title: 'Cost', sort: r => (r.aic === null ? -1 : recordCost(r, data).usd), value: r => (r.aic === null && !recordCost(r, data).usd ? '' : usd(recordCost(r, data).usd)) },

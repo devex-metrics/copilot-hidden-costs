@@ -41,6 +41,11 @@ a pull request.
 - `aic: null` means the cost is unknown, and `reason` says why. Say so. Never present it as zero.
 - `costSource: "no-model-call"` with `aic: 0` is a run that ended before it could call a model. `rollups.json`
   counts those as `idle`, apart from `known` and `unknown`.
+- `review` on a `code-review` record is what GitHub recorded about that review: `level` (`lite`, `balanced`,
+  `max`), `adaptive` (Copilot picked the level itself), `reviewers` (models, effort and how many of each) and
+  `combinedBy`. It is `null` when GitHub recorded nothing, and absent on reviews that `publish-reviews.mjs` has not
+  read again yet. Never derive a level from the model or the cost. `models` only names the main model, which
+  carries the cost of the whole review.
 - `usd` uses list prices, before any credits or minutes included in a plan.
 - The forecast is spent so far + weeks left x (cost per PR x PRs per week + other cost per week).
 

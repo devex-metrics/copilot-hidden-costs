@@ -8,6 +8,7 @@ Point this at one or more repositories and you get a JSON file and an HTML repor
 
 - cost per repository, pull request, week, month, model and source
 - the number of review rounds per pull request
+- which effort level (Lite, Balanced or Max) and reviewer models Copilot code review chose, and what each level cost
 - average and trend lines, and the expected cost at the end of the month
 - Copilot code review next to agentic workflows and your own AI review workflows
 - what the data does not cover, and why
