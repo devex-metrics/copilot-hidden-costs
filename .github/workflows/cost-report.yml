@@ -3,8 +3,9 @@ name: Copilot cost report
 # Discovers the Copilot spend of the configured repositories, renders the HTML report and
 # publishes both to the gh-pages branch. Pull requests only build the report as an artifact.
 #
-# Settings (all optional, see README.md):
-#   variables  COPILOT_COST_REPOS, COPILOT_COST_WORKFLOWS, COPILOT_COST_APP_ID, COPILOT_COST_ALLOW_PRIVATE
+# Settings, see README.md:
+#   variables  COPILOT_COST_REPOS, COPILOT_COST_WORKFLOWS, COPILOT_COST_PRICES, COPILOT_COST_APP_ID,
+#              COPILOT_COST_ALLOW_PRIVATE
 #   secrets    COPILOT_COST_APP_PRIVATE_KEY, COPILOT_COST_TOKEN
 
 on:
@@ -63,18 +64,24 @@ jobs:
           COPILOT_COST_TOKEN: ${{ github.event_name != 'pull_request' && secrets.COPILOT_COST_TOKEN || '' }}
           COPILOT_COST_APP_ID: ${{ github.event_name != 'pull_request' && vars.COPILOT_COST_APP_ID || '' }}
           COPILOT_COST_APP_PRIVATE_KEY: ${{ github.event_name != 'pull_request' && secrets.COPILOT_COST_APP_PRIVATE_KEY || '' }}
-          COPILOT_COST_REPOS: ${{ github.event_name == 'pull_request' && 'rajbos/Jarvis' || inputs.repos || vars.COPILOT_COST_REPOS }}
-          COPILOT_COST_WORKFLOWS: ${{ vars.COPILOT_COST_WORKFLOWS }}
+          # They only scan this repository.
+          COPILOT_COST_REPOS: ${{ github.event_name == 'pull_request' && github.repository || inputs.repos || vars.COPILOT_COST_REPOS }}
+          COPILOT_COST_WORKFLOWS: ${{ github.event_name != 'pull_request' && vars.COPILOT_COST_WORKFLOWS || '' }}
+          COPILOT_COST_PRICES: ${{ vars.COPILOT_COST_PRICES }}
           ALLOW_PRIVATE: ${{ vars.COPILOT_COST_ALLOW_PRIVATE }}
           DAYS: ${{ inputs.days || '90' }}
         run: |
+          if [ -z "$COPILOT_COST_REPOS$COPILOT_COST_WORKFLOWS" ]; then
+            echo "::error::No repositories configured. Set the repository variable COPILOT_COST_REPOS, see README.md."
+            exit 1
+          fi
           # The workflow token has 1,000 API calls an hour for the whole repository, other workflows
           # included. Keep the scan small when there is nothing else to use.
           if [ -z "$COPILOT_COST_TOKEN$COPILOT_COST_APP_ID" ] && [ "$DAYS" -gt 3 ]; then
             echo "::notice::No App or token configured: scanning 3 days instead of $DAYS."
             DAYS=3
           fi
-          args=(--config config.json --days "$DAYS")
+          args=(--days "$DAYS")
           if [ "$ALLOW_PRIVATE" != "true" ]; then args+=(--public-only); fi
           node .github/skills/copilot-cost-discovery/discover.mjs "${args[@]}"
 

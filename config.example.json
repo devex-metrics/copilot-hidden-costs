@@ -1,0 +1,5 @@
+{
+  "repos": ["your-org/your-repo", "your-org/another-repo"],
+  "workflows": ["your-org/your-repo/.github/workflows/your-ai-review.yml"],
+  "days": 90
+}
