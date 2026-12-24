@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { createVerify, generateKeyPairSync } from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { mergeRecords, options, parseWorkflows, useRepoName } from '../.github/skills/copilot-cost-discovery/discover.mjs';
 import { appJwt, resolveAuth } from '../.github/skills/copilot-cost-discovery/lib/auth.mjs';
 import { attributePullRequest, classifyPath, collectRepo, isSettled } from '../.github/skills/copilot-cost-discovery/lib/collect.mjs';
@@ -34,6 +38,61 @@ test('options reads the CSV and repositories from the environment', () => {
 	assert.deepEqual(opts.repos, ['o/a', 'o/*']);
 	assert.deepEqual(opts.workflows.get('o/r').paths, ['.github/workflows/a b.yml', 'c.yml']);
 	assert.throws(() => options(['--repo', 'nope'], {}));
+});
+
+/** A folder with these files, and the path of its config.local.json. */
+function configFolder(t, files = {}) {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cost-config-'));
+	t.after(() => fs.rmSync(dir, { recursive: true }));
+	for (const [name, content] of Object.entries(files)) {
+		fs.writeFileSync(path.join(dir, name), typeof content === 'string' ? content : JSON.stringify(content));
+	}
+	return { local: path.join(dir, 'config.local.json'), file: name => path.join(dir, name) };
+}
+
+test('settings come from flags, then the environment, then the configuration file', t => {
+	const { local, file } = configFolder(t, {
+		'config.local.json': { repos: ['file/a'], workflows: ['file/a/w.yml'], creditUsd: 1, actionsMinuteUsd: { linux: 1, macos: 1 } },
+		'other.json': { repos: ['other/a'] },
+	});
+	const env = {
+		COPILOT_COST_REPOS: 'env/a',
+		COPILOT_COST_WORKFLOWS: 'env/a/w.yml',
+		COPILOT_COST_PRICES: '{ "creditUsd": 2, "actionsMinuteUsd": { "linux": 2 } }',
+	};
+	const read = (argv, vars) => {
+		const { repos, workflows, creditUsd, actionsMinuteUsd } = options(argv, vars, local);
+		return { repos, workflows: [...workflows.keys()], creditUsd, actionsMinuteUsd };
+	};
+	const fromFile = { repos: ['file/a'], workflows: ['file/a'], creditUsd: 1, actionsMinuteUsd: { linux: 1, windows: 0.01, macos: 1 } };
+	assert.deepEqual(read([], {}), fromFile);
+	// Unset repository variables arrive as empty strings.
+	assert.deepEqual(read([], { COPILOT_COST_REPOS: '', COPILOT_COST_WORKFLOWS: '', COPILOT_COST_PRICES: '' }), fromFile);
+	assert.deepEqual(read([], env), { repos: ['env/a'], workflows: ['env/a'], creditUsd: 2, actionsMinuteUsd: { linux: 2, windows: 0.01, macos: 1 } });
+	const flags = read(['--repo', 'flag/a', '--workflows', 'flag/a/w.yml', '--credit-usd', '3'], env);
+	assert.deepEqual([flags.repos, flags.workflows, flags.creditUsd], [['flag/a'], ['flag/a'], 3]);
+	assert.deepEqual(options(['--config', file('other.json')], {}, local).repos, ['other/a']);
+});
+
+test('configuration mistakes are reported clearly', t => {
+	const { local, file } = configFolder(t, { 'broken.json': '{ "repos": [', 'empty.json': {}, 'bom.json': '\uFEFF{ "repos": ["o/a"] }' });
+	assert.throws(() => options(['--config', file('missing.json'), '--repo', 'o/a'], {}, local), /Configuration file not found: .*missing\.json/);
+	assert.throws(() => options(['--config', file('broken.json')], {}, local), /broken\.json is not valid JSON/);
+	for (const argv of [[], ['--config', file('empty.json')]]) {
+		assert.throws(() => options(argv, {}, local), /No repositories configured[^]*--repo[^]*config\.local\.json[^]*COPILOT_COST_REPOS/);
+	}
+	const prices = value => () => options(['--repo', 'o/a'], { COPILOT_COST_PRICES: value }, local);
+	assert.throws(prices('0.02'), /COPILOT_COST_PRICES must be a JSON object/);
+	assert.throws(prices('{'), /COPILOT_COST_PRICES is not valid JSON/);
+	assert.throws(prices('{ "creditUsd": "free" }'), /creditUsd/);
+	assert.throws(prices('{ "actionsMinuteUsd": { "Linux": 1 } }'), /linux, windows or macos/);
+	assert.deepEqual(options(['--config', file('bom.json')], {}, local).repos, ['o/a']);
+	assert.equal(options(['--help'], {}, local).help, true);
+});
+
+test('the example configuration is valid', () => {
+	const example = new URL('../config.example.json', import.meta.url);
+	assert.ok(options(['--config', fileURLToPath(example)], {}).repos.length > 0);
 });
 
 test('a repository keeps one name, however it is spelled in the settings', () => {

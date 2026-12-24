@@ -12,7 +12,9 @@ node .github/skills/copilot-cost-discovery/discover.mjs --repo owner/name --days
 node .github/skills/copilot-cost-discovery/report.mjs --in data/cost-data.json --out site
 ```
 
-`discover.mjs --help` lists all options. Without credentials in the options or environment it uses
+`discover.mjs --help` lists all options. It reads `config.local.json` in the current folder when that exists
+(`repos`, `workflows`, `days`, `creditUsd`, `actionsMinuteUsd`), also when you pass `--repo`; flags and environment
+variables override it per setting. Without any repository it stops. Without credentials in the options or environment it uses
 the token of the `gh` CLI. Progress goes to stderr. Run it again with the same `--out` file to add
 to the history: costs that were already found are not read again.
 
