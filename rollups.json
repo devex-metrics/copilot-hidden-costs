@@ -1,15 +1,15 @@
 {
- "generatedAt": "2026-12-23T15:39:40.115Z",
+ "generatedAt": "2026-12-24T10:57:07.086Z",
  "total": {
   "key": "all",
-  "runs": 4158,
+  "runs": 4159,
   "unknown": 3777,
   "reviews": 992,
-  "aic": 100266.35788000004,
-  "actionsMinutes": 18265,
-  "aicUsd": 1002.6635788000002,
+  "aic": 100502.52491000002,
+  "actionsMinutes": 18282,
+  "aicUsd": 1005.0252491000002,
   "actionsUsd": 0,
-  "usd": 1002.6635788000002,
+  "usd": 1005.0252491000002,
   "maxAic": 2933.996478,
   "prs": 842,
   "models": [
@@ -28,20 +28,20 @@
    "sol-6.1 (high)",
    "terra-6.1 (high)"
   ],
-  "known": 381,
-  "avgAic": 263.1662936482941
+  "known": 382,
+  "avgAic": 263.09561494764404
  },
  "months": [
   {
    "key": "2026-12",
-   "runs": 1581,
+   "runs": 1582,
    "unknown": 1261,
    "reviews": 266,
-   "aic": 92931.87002700004,
-   "actionsMinutes": 6229,
-   "aicUsd": 929.3187002700006,
+   "aic": 93168.03705700002,
+   "actionsMinutes": 6246,
+   "aicUsd": 931.6803705700006,
    "actionsUsd": 0,
-   "usd": 929.3187002700006,
+   "usd": 931.6803705700006,
    "maxAic": 2933.996478,
    "prs": 318,
    "models": [
@@ -56,8 +56,8 @@
     "sol-6.1 (high)",
     "terra-6.1 (high)"
    ],
-   "known": 320,
-   "avgAic": 290.4120938343751
+   "known": 321,
+   "avgAic": 290.2431060965733
   },
   {
    "key": "2026-11",
@@ -130,14 +130,14 @@
  "weeks": [
   {
    "key": "2026-12-21",
-   "runs": 141,
+   "runs": 142,
    "unknown": 100,
    "reviews": 1,
-   "aic": 1440.1394520000001,
-   "actionsMinutes": 457,
-   "aicUsd": 14.40139452,
+   "aic": 1676.3064820000002,
+   "actionsMinutes": 474,
+   "aicUsd": 16.763064819999997,
    "actionsUsd": 0,
-   "usd": 14.40139452,
+   "usd": 16.763064819999997,
    "maxAic": 257.57715,
    "prs": 41,
    "models": [
@@ -146,8 +146,8 @@
     "claude-sonnet-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
-   "known": 41,
-   "avgAic": 35.12535248780488
+   "known": 42,
+   "avgAic": 39.9120590952381
   },
   {
    "key": "2026-12-14",
@@ -449,14 +449,14 @@
   },
   {
    "key": "rajbos/Jarvis",
-   "runs": 110,
+   "runs": 111,
    "unknown": 2,
    "reviews": 35,
-   "aic": 15349.851252,
-   "actionsMinutes": 1218,
-   "aicUsd": 153.4985125199999,
+   "aic": 15586.018281999999,
+   "actionsMinutes": 1235,
+   "aicUsd": 155.86018281999992,
    "actionsUsd": 0,
-   "usd": 153.4985125199999,
+   "usd": 155.86018281999992,
    "maxAic": 561.068615,
    "prs": 16,
    "models": [
@@ -466,8 +466,8 @@
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
    ],
-   "known": 108,
-   "avgAic": 142.12825233333334
+   "known": 109,
+   "avgAic": 142.99099341284403
   }
  ],
  "kinds": [
@@ -495,21 +495,21 @@
   },
   {
    "key": "agentic-workflow",
-   "runs": 73,
+   "runs": 74,
    "unknown": 2,
    "reviews": 0,
-   "aic": 10050.365459999997,
-   "actionsMinutes": 1016,
-   "aicUsd": 100.5036546,
+   "aic": 10286.532489999996,
+   "actionsMinutes": 1033,
+   "aicUsd": 102.8653249,
    "actionsUsd": 0,
-   "usd": 100.5036546,
+   "usd": 102.8653249,
    "maxAic": 328.12701,
    "prs": 0,
    "models": [
     "claude-sonnet-5"
    ],
-   "known": 71,
-   "avgAic": 141.55444309859152
+   "known": 72,
+   "avgAic": 142.8685068055555
   },
   {
    "key": "custom-workflow",
@@ -619,9 +619,9 @@
   },
   {
    "key": "claude-sonnet-5",
-   "runs": 71,
-   "aic": 10050.365459999997,
-   "usd": 100.5036546
+   "runs": 72,
+   "aic": 10286.532489999996,
+   "usd": 102.8653249
   },
   {
    "key": "claude-sonnet-5.5 (medium)",
@@ -15537,9 +15537,9 @@
  ],
  "forecast": {
   "month": "2026-12",
-  "weeksLeft": 1.1924931960978835,
-  "spent": 929.3187002700002,
-  "projected": 1073.7144558647076,
+  "weeksLeft": 1.07766685515873,
+  "spent": 931.6803705700003,
+  "projected": 1062.2653571143776,
   "lowConfidence": false,
   "repos": [
    {
@@ -15549,19 +15549,19 @@
     "prsPerWeek": 10.125,
     "otherPerWeek": 0.67749011875,
     "weeks": 8,
-    "remaining": 126.56104193109306,
-    "projected": 975.5808414710933,
+    "remaining": 114.37435491438885,
+    "projected": 963.3941544543891,
     "lowConfidence": false
    },
    {
     "repo": "rajbos/Jarvis",
-    "spent": 80.29890073,
+    "spent": 82.66057103,
     "costPerPr": 3.5323308719999997,
     "prsPerWeek": 1.875,
-    "otherPerWeek": 8.332699675,
+    "otherPerWeek": 8.419219975,
     "weeks": 8,
-    "remaining": 17.83471366361424,
-    "projected": 98.13361439361424,
+    "remaining": 16.21063162998844,
+    "projected": 98.87120265998844,
     "lowConfidence": false
    }
   ]

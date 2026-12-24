@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-23T15:39:40.115Z",
- "since": "2026-09-24T00:00:00Z",
+ "generatedAt": "2026-12-24T10:57:07.086Z",
+ "since": "2026-12-23T00:00:00Z",
  "authMode": "app",
  "creditUsd": 0.01,
  "actionsMinuteUsd": {
@@ -24,7 +24,7 @@
     {
      "workflow": "Daily Mutation Test",
      "path": ".github/workflows/mutation-benchmark.yml",
-     "runs": 225
+     "runs": 2
     }
    ],
    "warnings": []
@@ -44,6 +44,36 @@
   }
  ],
  "records": [
+  {
+   "id": "run:51491364213",
+   "repo": "rajbos/Jarvis",
+   "kind": "agentic-workflow",
+   "runId": 51491364213,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-24T02:26:00Z",
+   "status": "success",
+   "aic": 236.16703,
+   "models": [
+    {
+     "model": "claude-sonnet-5",
+     "effort": null,
+     "aic": 236.16703,
+     "input": 28097,
+     "output": 43210,
+     "cacheRead": 7220169,
+     "cacheWrite": 171737
+    }
+   ],
+   "costSource": "usage-artifact",
+   "reason": null,
+   "workflow": "Repository Quality Improver",
+   "event": "schedule",
+   "attempt": 1,
+   "actionsMinutes": 17,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/Jarvis/actions/runs/51491364213"
+  },
   {
    "id": "run:51324827926",
    "repo": "rajbos/ai-engineering-fluency",
