@@ -127,12 +127,15 @@ export function useRepoName(data, name) {
 	};
 }
 
-/** New records win, but a known cost is never replaced by "unknown" (logs and artifacts expire). */
+/**
+ * New records win, but a known cost is never replaced by "unknown" (logs and artifacts expire). That a
+ * run called no model is no such cost: a later attempt can still call one.
+ */
 export function mergeRecords(previous, current) {
 	const byId = new Map(previous.map(r => [r.id, r]));
 	for (const record of current) {
 		const old = byId.get(record.id);
-		byId.set(record.id, old && record.aic === null && old.aic !== null
+		byId.set(record.id, old && record.aic === null && old.aic !== null && old.costSource !== 'no-model-call'
 			? { ...record, aic: old.aic, models: old.models, costSource: old.costSource, reason: null }
 			: record);
 	}

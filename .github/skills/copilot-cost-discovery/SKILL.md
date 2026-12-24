@@ -39,6 +39,8 @@ a pull request.
 - `site/rollups.json` has the totals per month, week, repository, source, model and pull request, and
   the forecast. `data/cost-data.json` has one record per run or review.
 - `aic: null` means the cost is unknown, and `reason` says why. Say so. Never present it as zero.
+- `costSource: "no-model-call"` with `aic: 0` is a run that ended before it could call a model. `rollups.json`
+  counts those as `idle`, apart from `known` and `unknown`.
 - `usd` uses list prices, before any credits or minutes included in a plan.
 - The forecast is spent so far + weeks left x (cost per PR x PRs per week + other cost per week).
 
@@ -51,6 +53,9 @@ Copilot usage:
   total: 812345 input, 4321 output, 790000 cache-read, 22000 cache-write, 12.345678 AI credits
   claude-opus-5.5:high: 812345 input, 4321 output, 790000 cache-read, 22000 cache-write, 12.345678 AI credits
 ```
+
+Runs whose jobs and steps prove that no step with the Copilot token or CLI ran are recorded as `no-model-call`.
+That works when the token is set on named steps, not on the whole job.
 
 One line per `<model>:<effort>` follows the total.
 [copilot-usage-block.mjs](https://github.com/rajbos/ai-engineering-fluency/blob/main/.github/workflows/scripts/copilot-usage-block.mjs)

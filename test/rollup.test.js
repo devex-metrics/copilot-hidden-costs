@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { byModel, forecast, group, linearTrend, recordCost, weekly, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
+import { byModel, forecast, group, linearTrend, missingCost, pricedPrs, recordCost, weekly, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
 
 const data = {
 	generatedAt: '2026-12-17T00:00:00Z',
@@ -23,6 +23,25 @@ test('weeks start on Monday, also around new year', () => {
 test('runs without a cost are counted apart and left out of the average', () => {
 	const [g] = group([record(), record({ aic: null })], data, () => 'all');
 	assert.deepEqual([g.runs, g.unknown, g.reviews, g.prs, g.avgAic], [2, 1, 2, 1, 100]);
+});
+
+test('runs that called no model are neither known nor unknown, and do not lower averages', () => {
+	const list = [record(), record({ aic: null }), record({ pr: 2, aic: 0, costSource: 'no-model-call' })];
+	const [g] = group(list, data, () => 'all');
+	assert.deepEqual([g.runs, g.known, g.unknown, g.idle, g.avgAic], [3, 1, 1, 1, 100]);
+	assert.equal(pricedPrs(list), 1);
+});
+
+test('missingCost counts runs without a cost per kind and reason, most first', () => {
+	const none = (kind, reason) => record({ kind, reason, aic: null });
+	assert.deepEqual(missingCost([
+		record(), none('code-review', 'expired'), none('custom-workflow', 'expired'),
+		none('custom-workflow', 'no-usage-reported'), none('custom-workflow', 'no-usage-reported'),
+	]), [
+		{ kind: 'custom-workflow', runs: 3, reasons: [['no-usage-reported', 2], ['expired', 1]] },
+		{ kind: 'code-review', runs: 1, reasons: [['expired', 1]] },
+	]);
+	assert.deepEqual(missingCost([record()]), []);
 });
 
 test('byModel splits a run over its models', () => {

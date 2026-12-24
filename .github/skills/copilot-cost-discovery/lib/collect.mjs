@@ -1,10 +1,13 @@
 /** Discovers the AI spend of one repository as a flat list of records. */
 import { COPILOT, mapLimited } from './github.mjs';
 import { mergeModels, parseModel, parseUsageArtifact, parseUsageLog, round, sessionCredits, unzip } from './usage.mjs';
+import { calledNoModel, spendsCopilotCredits, stepsWithoutModel } from './workflow.mjs';
 
 const CONCURRENCY = 6;
 /** Runs sampled to see whether an auto-detected workflow reports its cost at all. */
 const SAMPLE = 10;
+const NO_MODEL_CALL = { aic: 0, models: [], costSource: 'no-model-call', reason: null };
+const reportsCost = record => record.aic !== null && record.costSource !== 'no-model-call';
 const DAY_MS = 86_400_000;
 
 const DYNAMIC_KINDS = [
@@ -35,8 +38,6 @@ export function isSettled(record, now = Date.now()) {
 	if (record.reason === 'no-user-token' || record.reason === 'read-failed') return false;
 	return now - Date.parse(record.createdAt) > 3 * DAY_MS;
 }
-
-export const spendsCopilotCredits = source => /\bCOPILOT_GITHUB_TOKEN\b|@github\/copilot(?:@|\s|"|'|$)/m.test(source);
 
 export function sessionKind(session) {
 	if (session.agent_slug === 'copilot-pr-reviews' || session.event_type === 'review-request') return 'code-review';
@@ -233,7 +234,7 @@ async function runUsage(rest, repo, kind, run, jobs) {
 	if (kind === 'agentic-workflow') {
 		const modelJobs = jobs.filter(j => j.name === 'agent' || j.name === 'detection');
 		if (modelJobs.every(j => j.conclusion === 'skipped')) {
-			return { aic: 0, models: [], costSource: 'no-model-call', reason: null };
+			return NO_MODEL_CALL;
 		}
 		const artifact = await usageFromArtifact(rest, repo, run.id);
 		if (artifact.models) {
@@ -252,10 +253,15 @@ async function findWorkflows(rest, repo, configured, onlyConfigured, warn) {
 	const workflows = await rest.all(`/repos/${repo}/actions/workflows`, 'workflows');
 	const wanted = new Set(configured.map(path => path.split('/').pop()));
 	const targets = [];
+	const sourceOf = w => rest.text(`/repos/${repo}/contents/${w.path.split('/').map(encodeURIComponent).join('/')}`,
+		{ Accept: 'application/vnd.github.raw' });
 	for (const w of workflows) {
 		const own = w.path.startsWith('.github/workflows/');
 		if (own && wanted.delete(w.path.split('/').pop())) {
-			targets.push({ ...w, kind: classifyPath(w.path) ?? 'custom-workflow' });
+			const kind = classifyPath(w.path) ?? 'custom-workflow';
+			let source = null;
+			if (kind === 'custom-workflow') try { source = await sourceOf(w); } catch { /* removed: only runs without jobs can be judged */ }
+			targets.push({ ...w, kind, source });
 			continue;
 		}
 		if (onlyConfigured) continue;
@@ -263,9 +269,8 @@ async function findWorkflows(rest, repo, configured, onlyConfigured, warn) {
 		if (kind) { targets.push({ ...w, kind }); continue; }
 		if (!own || w.state !== 'active') continue;
 		try {
-			const source = await rest.text(`/repos/${repo}/contents/${w.path.split('/').map(encodeURIComponent).join('/')}`,
-				{ Accept: 'application/vnd.github.raw' });
-			if (spendsCopilotCredits(source)) targets.push({ ...w, kind: 'custom-workflow', detected: true });
+			const source = await sourceOf(w);
+			if (spendsCopilotCredits(source)) targets.push({ ...w, kind: 'custom-workflow', detected: true, source });
 		} catch { /* removed or renamed: nothing to count */ }
 	}
 	for (const file of wanted) warn(`Configured workflow ${file} was not found.`);
@@ -282,14 +287,20 @@ async function collectRuns({ rest, repo, pulls, since, now, previous, sessionRec
 	let failed = 0;
 
 	/** Reads one run; returns its record, or null when a session record covers it. */
-	async function readRun(workflow, run) {
+	async function readRun(workflow, run, safeSteps) {
 		const id = `run:${run.id}`;
 		const session = sessionsByRun.get(run.id);
 		const attempt = run.run_attempt ?? 1;
 		const cached = previous.get(session?.id ?? id);
-		if (cached?.attempt === attempt && isSettled(cached, now)) return session ? null : cached;
+		const settled = cached?.attempt === attempt && isSettled(cached, now);
+		const own = workflow.kind === 'custom-workflow' && !session;
+		// Stored before runs were checked for a model call: look at the jobs once, the logs were already read.
+		const unchecked = settled && own && cached.aic === null && !cached.modelCallChecked && workflow.source !== null;
+		if (settled && !unchecked) return session ? null : cached;
 
 		const jobs = await rest.all(`/repos/${repo}/actions/runs/${run.id}/jobs?filter=all`, 'jobs', 3);
+		const free = own && calledNoModel(jobs, safeSteps);
+		if (unchecked) return { ...cached, ...(free ? NO_MODEL_CALL : {}), modelCallChecked: true };
 		const { minutes, os } = jobMinutes(jobs);
 		const shared = { workflow: workflow.name, event: run.event, attempt, actionsMinutes: minutes, runnerOs: os, url: run.html_url };
 		if (session) {
@@ -300,7 +311,7 @@ async function collectRuns({ rest, repo, pulls, since, now, previous, sessionRec
 		// Reviews and agents report their cost through sessions, which need a user token, not in their logs.
 		const usage = !hasUserToken && ['code-review', 'cloud-agent', 'other-agent'].includes(workflow.kind)
 			? { aic: null, models: [], costSource: 'none', reason: 'no-user-token' }
-			: await runUsage(rest, repo, workflow.kind, run, jobs);
+			: free ? NO_MODEL_CALL : await runUsage(rest, repo, workflow.kind, run, jobs);
 		const pr = attributePullRequest(run, pulls);
 		return {
 			id,
@@ -314,13 +325,15 @@ async function collectRuns({ rest, repo, pulls, since, now, previous, sessionRec
 			...usage,
 			models: mergeModels(usage.models),
 			...shared,
+			...(own && workflow.source !== null ? { modelCallChecked: true } : {}),
 		};
 	}
 
 	async function readRuns(workflow, runs) {
+		const safeSteps = workflow.source ? stepsWithoutModel(workflow.source) : null;
 		const out = await mapLimited(runs, CONCURRENCY, async run => {
 			try {
-				return await readRun(workflow, run);
+				return await readRun(workflow, run, safeSteps);
 			} catch {
 				failed++;
 				return null;
@@ -336,7 +349,7 @@ async function collectRuns({ rest, repo, pulls, since, now, previous, sessionRec
 		log(`  ${workflow.name} (${workflow.kind}): ${runs.length} run(s)`);
 		if (!workflow.detected) { records.push(...await readRuns(workflow, runs)); continue; }
 		const sample = await readRuns(workflow, runs.slice(0, SAMPLE));
-		if (sample.some(r => r.aic !== null)) {
+		if (sample.some(reportsCost)) {
 			records.push(...sample, ...await readRuns(workflow, runs.slice(SAMPLE)));
 		} else if (runs.length > 0) {
 			blindSpots.push({ workflow: workflow.name, path: workflow.path, runs: runs.length });

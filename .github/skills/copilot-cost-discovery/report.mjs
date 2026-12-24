@@ -22,7 +22,7 @@ function explanation(data) {
 	const rows = [
 		['Copilot code review', 'Exact AI Credits and model per review', 'Copilot agent task API', 'Needs an OAuth user token. A PAT or GitHub App shows the reviews and their Actions minutes, not their cost'],
 		['Agentic workflows (gh-aw)', 'Exact AI Credits per model call, agent plus threat detection', '"usage" artifact of the run', 'Until the artifact expires'],
-		['Your own AI workflows', 'Exact AI Credits per model', '"Copilot usage:" block in the job log', 'Only workflows that print the block, until the log expires'],
+		['Your own AI workflows', 'Exact AI Credits per model', '"Copilot usage:" block in the job log', 'Only runs that print the block, until the log expires. Runs from before the workflow printed it stay without a cost'],
 		['AI security scan', 'Exact AI Credits per model', 'Job log', 'Until the log expires'],
 		['Security review on PRs, cloud agent, other agents', 'AI Credits when GitHub reports them', 'Copilot agent task API', 'Needs an OAuth user token. Some sessions have no cost in the API'],
 		['Code quality', 'Runs and Actions minutes', 'Actions API', 'CodeQL based runs report no AI Credits'],
@@ -32,7 +32,8 @@ function explanation(data) {
 <div class="card scroll"><table><thead><tr><th>Source</th><th>What you see</th><th>Read from</th><th>Limits</th></tr></thead>
 <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
 <ul>
-<li><b>Nothing is estimated except the forecast.</b> A run that reports no cost counts as a run without cost data, never as $0. Totals are therefore a minimum.</li>
+<li><b>Nothing is estimated except the forecast.</b> The AI Credits in the total come only from runs that report them. A run that reports none counts as a run without cost data, never as $0, so the real total is the same or higher. "What is covered in this data" shows which sources are missing, and why.</li>
+<li><b>Not every run calls a model.</b> A workflow can stop before its AI step, for example because a check decided that no review was needed. When GitHub's list of jobs and steps shows that no step with the Copilot token or CLI ran, the run is counted apart: it has no cost to report. Otherwise it stays a run without cost data.</li>
 <li><b>History depends on retention.</b> GitHub deletes logs and artifacts after the repository's retention period, 90 days by default. The first scan cannot look back further than that. Every scan keeps the costs found earlier, so history grows from the first scan on. If scans stop for longer than the retention period, that gap cannot be filled later.</li>
 <li><b>Prices are list prices.</b> 1 AI Credit = $${escapeHtml(data.creditUsd)}. Credits included in your Copilot plan are not subtracted, so this is the value of what was used, not your invoice.</li>
 <li><b>Actions minutes</b> are rounded up per job and priced for GitHub-hosted runners in private repositories. They are free in public repositories. Included minutes are not subtracted, and self-hosted runners count as zero.</li>

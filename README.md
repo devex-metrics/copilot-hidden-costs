@@ -126,6 +126,7 @@ that use a Copilot token are found without listing them. If they report no cost,
 
 - AI Credits are exact values from GitHub or the run. Only the forecast is an estimate.
 - Runs without a reported cost are counted separately, so totals are a minimum.
+- Runs of your own workflows that ended before calling a model are counted apart: they have no cost to report.
 - GitHub deletes logs and artifacts after the retention period, 90 days by default. The first scan cannot
   look back further for costs that are stored there. Later scans keep what was already found.
 - Prices are list prices: $0.01 per AI Credit, and Actions minutes at the rate for standard hosted

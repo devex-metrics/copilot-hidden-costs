@@ -54,6 +54,12 @@ test('mergeRecords never replaces a known cost with unknown', () => {
 	assert.deepEqual(merged.map(r => [r.id, r.aic]), [['run:1', 5], ['session:s', 9]]);
 });
 
+test('mergeRecords replaces "no model called" when a later attempt did call one', () => {
+	const base = { id: 'run:1', createdAt: '2026-12-01', models: [] };
+	const [merged] = mergeRecords([{ ...base, aic: 0, costSource: 'no-model-call', reason: null }], [{ ...base, aic: null, costSource: 'none', reason: 'no-usage-reported' }]);
+	assert.deepEqual([merged.aic, merged.reason], [null, 'no-usage-reported']);
+});
+
 test('records missing a token are retried, reported ones are not', () => {
 	const old = '2026-01-01T00:00:00Z';
 	assert.equal(isSettled({ aic: 1, createdAt: old }), true);
