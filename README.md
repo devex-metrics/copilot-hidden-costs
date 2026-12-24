@@ -8,6 +8,7 @@ Point this at one or more repositories and you get a JSON file and an HTML repor
 
 - what stands out, in a few sentences based on your own data
 - every Copilot code review as a dot, per pull request: how big the cost was and which effort level it had
+- your repositories side by side: what a review costs on average, per effort level and per pull request
 - cost per repository, pull request, week, month, model and source
 - the number of review rounds per pull request
 - which effort level (Lite, Balanced or Max) and reviewer models Copilot code review chose, and what each level cost

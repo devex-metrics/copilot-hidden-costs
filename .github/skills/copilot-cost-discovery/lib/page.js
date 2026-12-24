@@ -1,6 +1,6 @@
 /* Browser code of the report. Inlined after rollup.mjs, whose functions it uses.
    Names and titles come from repositories, so they only reach the page through textContent. */
-/* global FINDING_MIN, REVIEW_LEVELS, TIMELINE_ORDERS, average, axisCut, byModel, effortSequence, filtersFromQuery, findings, forecast, group, isIdle, legendSources, linearTrend, missingCost, modelLabel, pricedPrs, prKey, queryFromFilters, recordCost, reviewChoices, reviewTimeline, reviewersLabel, weekStart, weekly */
+/* global FINDING_MIN, REVIEW_LEVELS, TIMELINE_ORDERS, average, axisCut, byModel, compareRepos, effortSequence, filtersFromQuery, findings, forecast, group, isIdle, legendSources, linearTrend, missingCost, modelLabel, pricedPrs, prKey, queryFromFilters, recordCost, repoLabels, reviewChoices, reviewTimeline, reviewersLabel, weekStart, weekly */
 const data = JSON.parse(document.getElementById('data').textContent);
 const now = Date.parse(data.generatedAt);
 const DAY_MS = 86_400_000;
@@ -367,7 +367,7 @@ function choice(label, options, current, pick) {
 
 // ---------------------------------------------------------------- review timeline
 /** What the reader chose in the timeline and the breakdown; kept when a filter redraws the page. */
-const view = { order: 'cost', table: false, allPulls: false, by: 'month', fullScale: false };
+const view = { order: 'cost', table: false, allPulls: false, allRepos: false, by: 'month', fullScale: false };
 const PULLS_SHOWN = 12;
 const NO_COST = 'var(--ink-2)';
 
@@ -475,6 +475,59 @@ function pullTable(records) {
 	], pulls));
 }
 
+// ---------------------------------------------------------------- repositories side by side
+const REPOS_SHOWN = 6;
+
+/** Sets the repository filter, or clears it when it was on this repository. The reader stays at the button. */
+function toggleRepo(repo) {
+	const find = () => [...output.querySelectorAll('.repos button')].find(b => b.dataset.repo === repo);
+	const top = find().getBoundingClientRect().top;
+	inputs.repo.value = inputs.repo.value === repo ? '' : repo;
+	render();
+	const button = find();
+	button.focus({ preventScroll: true });
+	scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
+}
+
+function repoRow(item, label, scale) {
+	const on = inputs.repo.value === item.repo;
+	const button = el('button', { title: on ? 'Show all repositories again' : `Show only ${item.repo} on this page`, onclick: () => toggleRepo(item.repo) }, label, on ? el('span', { textContent: ' ✓', ariaHidden: 'true' }) : null);
+	button.dataset.repo = item.repo;
+	button.setAttribute('aria-pressed', on);
+	const fact = (name, value) => el('div', {}, el('dt', { textContent: name }), el('dd', { textContent: value }));
+	const many = (count, one) => `${num(count)} ${one}${count === 1 ? '' : 's'}`;
+	return el('li', { className: on ? 'on' : '' },
+		el('div', {}, button, el('div', { className: 'average' }, el('b', { textContent: usd(item.average) }), ' per review'), el('div', { className: 'sub', textContent: `${many(item.known, 'review')} with a known cost` })),
+		el('dl', {},
+			fact('Per pull request', item.perPr === null ? 'n/a' : usd(item.perPr)),
+			fact('Reviews per pull request', item.reviewsPerPr === null ? 'n/a' : num(item.reviewsPerPr, 1)),
+			fact('Pull requests', num(item.prs)),
+			fact('Total review cost', usd(item.usd))),
+		el('div', { className: 'levels' }, ...item.levels.map(l => {
+			const fill = el('i');
+			fill.style.cssText = `width:${scale ? 100 * l.average / scale : 0}%;background:${LEVEL_COLORS[l.level] ?? 'var(--axis)'}`;
+			return el('div', {}, el('span', { textContent: levelName(l.level) }), el('div', {}, fill), el('b', { textContent: usd(l.average) }), el('span', { textContent: `${many(l.known, 'review')}, ${percent(l.share)}` }));
+		})));
+}
+
+/** `records` are not filtered on repository: a chosen one is marked and the others stay to compare with. */
+function repoSection(records, add) {
+	const repos = compareRepos(records, data);
+	if (repos.length < 2) return;
+	const labels = repoLabels(data.records.map(r => r.repo));
+	const scale = Math.max(...repos.flatMap(r => r.levels.map(l => l.average)));
+	const list = el('ol', { className: 'repos' });
+	const more = el('button', { className: 'more', hidden: repos.length <= REPOS_SHOWN, onclick: () => { view.allRepos = !view.allRepos; draw(); } });
+	const draw = () => {
+		const shown = repos.filter((r, i) => view.allRepos || i < REPOS_SHOWN || r.repo === inputs.repo.value);
+		list.replaceChildren(...shown.map(r => repoRow(r, labels.get(r.repo), scale)));
+		more.textContent = view.allRepos ? `Show first ${REPOS_SHOWN}` : `Show all ${num(repos.length)} repositories`;
+	};
+	draw();
+	const without = new Set(records.filter(r => r.kind === 'code-review').map(r => r.repo)).size - repos.length;
+	add('repositories', 'Repositories side by side', `Copilot code reviews with a known cost, highest average first. The bars show the average cost per effort level, all on one scale, with the number of reviews and their share in the repository. An average of a few reviews says little. Choose a repository to filter the rest of the page.${without ? ` Left out, because no review has a known cost: ${num(without)} ${without === 1 ? 'repository' : 'repositories'}.` : ''}`, list, more);
+}
+
 // ---------------------------------------------------------------- filters
 const PERIODS = [
 	['all', 'Everything collected', () => true],
@@ -514,7 +567,7 @@ inputs.kind.onchange = () => {
 	render();
 };
 /** Records for the chosen repository, sources and model; the period is applied separately. */
-const scoped = (kinds = chosen) => data.records.filter(r => (!inputs.repo.value || r.repo === inputs.repo.value)
+const scoped = (kinds = chosen, repo = inputs.repo.value) => data.records.filter(r => (!repo || r.repo === repo)
 	&& (kinds.size === 0 || kinds.has(r.kind))
 	&& (!inputs.model.value || r.models.some(m => m.model === inputs.model.value)));
 const inPeriod = records => {
@@ -545,7 +598,7 @@ function download() {
 }
 
 // ---------------------------------------------------------------- navigation
-const SECTIONS = [['findings', 'Findings'], ['reviews', 'Reviews'], ['effort', 'Effort levels'], ['time', 'Over time'], ['breakdown', 'Breakdown'], ['runs', 'Every run'], ['missing', 'What is missing']];
+const SECTIONS = [['findings', 'Findings'], ['repositories', 'Repositories'], ['reviews', 'Reviews'], ['effort', 'Effort levels'], ['time', 'Over time'], ['breakdown', 'Breakdown'], ['runs', 'Every run'], ['missing', 'What is missing']];
 const nav = el('nav', {}, ...SECTIONS.map(([id, label]) => el('a', { href: `#${id}`, textContent: label })));
 nav.setAttribute('aria-label', 'Sections');
 /** Only on a phone: there the filters stay closed until they are needed. */
@@ -764,7 +817,9 @@ function content() {
 	const add = (id, title, sub, ...children) => nodes.push(el('section', { id }, el('h2', { textContent: title }), sub ? el('p', { className: 'sub', textContent: sub }) : null, ...children));
 	const sourceItems = legendSources(inPeriod(scoped(new Set())), data, Object.keys(KINDS), chosen);
 	if (records.length === 0) {
-		return [el('section', { id: 'findings' }, el('div', { className: 'lead' }, el('p', {}, data.records.length ? 'No AI activity found for these filters.' : 'No AI activity found yet.')), sourceItems.length ? legend(sourceItems) : '')];
+		nodes.push(el('section', { id: 'findings' }, el('div', { className: 'lead' }, el('p', {}, data.records.length ? 'No AI activity found for these filters.' : 'No AI activity found yet.')), sourceItems.length ? legend(sourceItems) : ''));
+		repoSection(inPeriod(scoped(chosen, '')), add);
+		return nodes;
 	}
 
 	const total = group(records, data, () => 'all')[0];
@@ -779,6 +834,7 @@ function content() {
 		stat('Reviews per pull request', reviewed.length ? num(total.reviews / reviewed.length, 1) : 'n/a', `${num(total.reviews)} on ${num(reviewed.length)} pull request${reviewed.length === 1 ? '' : 's'}`),
 		costStat(total))));
 
+	repoSection(inPeriod(scoped(chosen, '')), add);
 	timelineSection(records, add);
 	effortSection(records, add);
 	timeSection(records, all, outlook, pulls, sourceItems, add);

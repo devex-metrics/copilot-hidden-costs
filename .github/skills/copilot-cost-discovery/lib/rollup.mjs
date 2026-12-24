@@ -148,13 +148,43 @@ export const TIMELINE_ORDERS = {
 	newest: (a, b) => b.last.localeCompare(a.last),
 };
 
+/** Repository names without their owner, except when two owners have a repository with that name. */
+export function repoLabels(names) {
+	const short = name => name.slice(name.indexOf('/') + 1);
+	const all = [...new Set(names)];
+	return new Map(all.map(name => [name, all.some(other => other !== name && short(other).toLowerCase() === short(name).toLowerCase()) ? name : short(name)]));
+}
+
+/**
+ * What a Copilot code review costs per repository, highest average first. Everything is about the `known`
+ * reviews with a known cost; repositories without one are left out. `usd` is AI cost only.
+ */
+export function compareRepos(records, data) {
+	const repos = new Map();
+	for (const record of records) {
+		if (record.kind !== 'code-review' || record.aic === null || isIdle(record)) continue;
+		repos.set(record.repo, [...(repos.get(record.repo) ?? []), record]);
+	}
+	const cost = list => list.reduce((sum, r) => sum + r.aic, 0) * data.creditUsd;
+	return [...repos].map(([repo, reviews]) => {
+		const onPr = reviews.filter(r => r.pr !== null);
+		const prs = new Set(onPr.map(prKey)).size;
+		const levels = [...Object.keys(REVIEW_LEVELS), null].map(level => {
+			const own = reviews.filter(r => (r.review?.level ?? null) === level);
+			return { level, known: own.length, share: own.length / reviews.length, average: own.length ? cost(own) / own.length : null };
+		}).filter(l => l.known);
+		return { repo, known: reviews.length, usd: cost(reviews), average: cost(reviews) / reviews.length, prs, perPr: prs ? cost(onPr) / prs : null, reviewsPerPr: prs ? onPr.length / prs : null, levels };
+	}).sort((a, b) => b.average - a.average || a.repo.localeCompare(b.repo));
+}
+
 /** The findings need this many runs with a known cost: a share of three reviews says nothing. */
 export const FINDING_MIN = 10;
 
 /**
  * Up to three plain sentences about the records, most telling first. In `parts`, every second entry is a
- * figure to stress. `pull` is the pull request a sentence is about. Only known costs count, and a
- * sentence is left out when there is too little data behind it.
+ * figure to stress. `pull` is the pull request a sentence is about, and `named` marks a sentence with
+ * repository names. Only known costs count, and a sentence is left out when there is too little data
+ * behind it.
  */
 export function findings(records, data) {
 	const money = v => `$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -167,6 +197,13 @@ export function findings(records, data) {
 	const max = enough ? reviewChoices(reviews, data).levels.find(g => g.level === 'max') : null;
 	if (max?.known >= 3 && max.reviewShare < 0.5 && max.costShare >= 1.5 * max.reviewShare) {
 		found.push({ id: 'max', parts: ['', percentage(max.costShare), ' of the review cost came from ', percentage(max.reviewShare), ' of the reviews: the ones at effort level Max.'] });
+	}
+
+	const compared = compareRepos(reviews, data).filter(r => r.known >= FINDING_MIN);
+	const [high, low] = [compared[0], compared.at(-1)];
+	if (compared.length > 1 && low.average >= 0.01 && high.average >= 1.5 * low.average) {
+		const labels = repoLabels(records.map(r => r.repo));
+		found.push({ id: 'repos', named: true, parts: ['On average, a review in ', labels.get(high.repo), ' cost ', `${(high.average / low.average).toFixed(1)} times`, ' as much as one in ', labels.get(low.repo), '.'] });
 	}
 
 	const [pull] = reviewTimeline(reviews, data)
@@ -183,7 +220,7 @@ export function findings(records, data) {
 	const runs = records.filter(r => r.aic !== null && !isIdle(r));
 	if (enough) spread(priced, 'review', 'reviews');
 	else if (!priced.length && runs.length >= FINDING_MIN) spread(runs, 'run', 'runs');
-	return found;
+	return found.slice(0, 3);
 }
 
 /**

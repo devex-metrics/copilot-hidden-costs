@@ -20,6 +20,8 @@ test('the link preview tells what is in this report, without names from reposito
 	assert.equal(tags['og:image'], 'https://me.github.io/costs/preview.png');
 	assert.equal(tags['twitter:card'], 'summary_large_image');
 	assert.ok(!/secret/i.test(Object.values(tags).join()));
+	const two = ['o/secret-name', 'o/secret-too'].flatMap((repo, i) => Array.from({ length: 10 }, () => review({ repo, aic: 100 + 300 * i })));
+	assert.ok(!/secret/i.test(Object.values(meta(renderHtml(data({ records: two })))).join()), 'also not from the comparison of repositories');
 });
 
 test('without a known address there is no image, and no address of someone else', () => {

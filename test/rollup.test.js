@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { axisCut, byModel, filtersFromQuery, findings, forecast, group, legendSources, linearTrend, missingCost, pricedPrs, queryFromFilters, recordCost, reviewTimeline, TIMELINE_ORDERS, weekly, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
+import { axisCut, byModel, compareRepos, filtersFromQuery, findings, forecast, group, legendSources, linearTrend, missingCost, pricedPrs, queryFromFilters, recordCost, repoLabels, reviewTimeline, TIMELINE_ORDERS, weekly, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
 
 const data = {
 	generatedAt: '2026-12-17T00:00:00Z',
@@ -145,4 +145,29 @@ test('filters survive a round trip through the URL and unknown values are ignore
 	assert.deepEqual(filtersFromQuery(query, allowed), chosen);
 	assert.equal(queryFromFilters(query, none), '?ref=x');
 	assert.deepEqual(filtersFromQuery('?period=__proto__&repo=%3Cimg%3E&model=x&source=evil,cloud-agent,cloud-agent&%ZZ', allowed), { ...none, source: ['cloud-agent'] });
+});
+
+test('compareRepos only counts reviews with a known cost, highest average first', () => {
+	const cheap = over => record({ repo: 'o/priv', review: { level: 'lite' }, ...over });
+	const list = compareRepos([
+		cheap(), cheap({ aic: 300, review: { level: 'max' } }), cheap({ pr: 2, aic: null }), cheap({ kind: 'agentic-workflow', aic: 9000 }),
+		record({ aic: 900, review: null }), record({ repo: 'o/unknown', aic: null }),
+	], data);
+	assert.deepEqual(list, [
+		{ repo: 'o/pub', known: 1, usd: 9, average: 9, prs: 1, perPr: 9, reviewsPerPr: 1, levels: [{ level: null, known: 1, share: 1, average: 9 }] },
+		{ repo: 'o/priv', known: 2, usd: 4, average: 2, prs: 1, perPr: 4, reviewsPerPr: 2, levels: [{ level: 'lite', known: 1, share: 0.5, average: 1 }, { level: 'max', known: 1, share: 0.5, average: 3 }] },
+	]);
+	const [noPr] = compareRepos([record({ pr: null })], data);
+	assert.deepEqual([noPr.average, noPr.perPr, noPr.reviewsPerPr], [1, null, null]);
+});
+
+test('repoLabels keeps the owner when two owners use the same name', () => {
+	assert.deepEqual([...repoLabels(['a/x', 'b/X', 'a/y', 'a/y']).values()], ['a/x', 'b/X', 'y']);
+});
+
+test('the finding about repositories needs enough reviews in each and a clear difference', () => {
+	const other = (count, aic) => reviews(count, { repo: 'o/priv', aic });
+	assert.equal(sentences([...reviews(10), ...other(10, 240)]).repos, 'On average, a review in priv cost 2.4 times as much as one in pub.');
+	assert.equal(sentences([...reviews(10), ...other(9, 240)]).repos, undefined);
+	assert.equal(sentences([...reviews(10), ...other(10, 120)]).repos, undefined);
 });

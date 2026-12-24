@@ -63,7 +63,7 @@ export function pageAddress(value) {
 
 /** What a shared link shows. Only numbers and general text: no repository names or titles. */
 function linkPreview(data) {
-	const facts = findings(data.records, data).slice(0, 2).map(f => f.parts.join(''));
+	const facts = findings(data.records, data).filter(f => !f.named).slice(0, 2).map(f => f.parts.join(''));
 	const description = [...(facts.length ? facts : ['What GitHub Copilot spends on repositories outside the editor.']), 'Costs per pull request, effort level and model.'].join(' ');
 	const tags = [
 		['name', 'description', description],
