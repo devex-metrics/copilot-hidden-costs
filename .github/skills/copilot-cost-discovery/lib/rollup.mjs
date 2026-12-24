@@ -109,13 +109,13 @@ export function weekly(records, data, from, to) {
 
 /**
  * Sources to list in the chart legend, in the fixed `order`: `records` is not filtered on source,
- * so the ones left out by the filter stay listed. The `selected` one is always there, even when it
- * cost nothing, so the filter can be undone from the legend.
+ * so the ones left out by the filter stay listed. `selected` is a Set, empty for all sources. Its
+ * sources are always there, even when they cost nothing, so the filter can be undone from the legend.
  */
 export function legendSources(records, data, order, selected) {
 	const paid = new Set(records.filter(r => recordCost(r, data).usd > 0).map(r => r.kind));
-	return order.filter(kind => paid.has(kind) || kind === selected)
-		.map(kind => ({ kind, pressed: kind === selected, shown: !selected || kind === selected }));
+	return order.filter(kind => paid.has(kind) || selected.has(kind))
+		.map(kind => ({ kind, pressed: selected.has(kind), shown: selected.size === 0 || selected.has(kind) }));
 }
 
 export const average = values => (values.length ? values.reduce((a, b) => a + b, 0) / values.length : null);

@@ -191,7 +191,7 @@ function monthLine(records, outlook) {
 	return root;
 }
 
-/** Sources are buttons that set the Source filter; `lines` ([label, color, class]) only explain the chart. */
+/** Sources are buttons that switch a source on or off in the Source filter; `lines` ([label, color, class]) only explain the chart. */
 function legend(sources, lines = []) {
 	const swatch = (color, className) => {
 		const key = el('i', { className });
@@ -199,7 +199,7 @@ function legend(sources, lines = []) {
 		return key;
 	};
 	const buttons = sources.map(({ kind, pressed, shown }) => {
-		const button = el('button', { title: 'Show only this source, or all sources again', onclick: () => toggleSource(kind) },
+		const button = el('button', { title: pressed ? 'Remove this source from the filter' : 'Show this source, next to the others you picked', onclick: () => toggleSource(kind) },
 			swatch(KINDS[kind][1], shown ? '' : 'off'), kindName(kind), pressed ? el('span', { textContent: ' ✓', ariaHidden: 'true' }) : null);
 		button.dataset.kind = kind;
 		button.setAttribute('aria-pressed', pressed);
@@ -212,10 +212,10 @@ function legend(sources, lines = []) {
 }
 
 const legendButton = kind => output.querySelector(`.legend button[data-kind="${kind}"]`);
-/** The legend has no state of its own: it sets the Source filter, or clears it when already set to `kind`. */
+/** The legend shares `chosen` with the Source filter. Without any source left, all are shown. */
 function toggleSource(kind) {
 	const top = legendButton(kind).getBoundingClientRect().top;
-	inputs.kind.value = inputs.kind.value === kind ? '' : kind;
+	if (!chosen.delete(kind)) chosen.add(kind);
 	render();
 	// render() replaced the button: keep keyboard focus and the scroll position on its successor.
 	const button = legendButton(kind);
@@ -284,6 +284,9 @@ const PERIODS = [
 	['last', 'Last month', (t, iso) => iso.slice(0, 7) === new Date(Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth() - 1, 1)).toISOString().slice(0, 7)],
 ];
 const inputs = {};
+/** The chosen sources, empty for all. The Source list and the chart legend both show and change this. */
+const chosen = new Set();
+const MANY = 'many';
 function filter(id, label, options) {
 	inputs[id] = el('select', { onchange: () => render() }, ...options.map(([value, text]) => el('option', { value, textContent: text })));
 	return el('label', {}, label, inputs[id]);
@@ -294,12 +297,20 @@ const bar = el('div', { className: 'filters' },
 	filter('repo', 'Repository', [['', 'All repositories'], ...present(r => r.repo).map(r => [r, r])]),
 	filter('kind', 'Source', [['', 'All sources'], ...present(r => r.kind).map(k => [k, kindName(k)])]),
 	filter('model', 'Model', [['', 'All models'], ...present(r => r.models.map(m => m.model)).map(m => [m, m])]),
-	el('button', { textContent: 'Reset', onclick: () => { for (const s of Object.values(inputs)) s.selectedIndex = 0; render(); } }),
+	el('button', { textContent: 'Reset', onclick: () => { chosen.clear(); for (const s of Object.values(inputs)) s.selectedIndex = 0; render(); } }),
 	el('button', { textContent: 'Download CSV', onclick: () => download() }),
 );
-/** Records for the chosen repository, source and model; the period is applied separately. */
-const scoped = (kind = inputs.kind.value) => data.records.filter(r => (!inputs.repo.value || r.repo === inputs.repo.value)
-	&& (!kind || r.kind === kind)
+// The list picks one source; this entry only shows that the legend picked more.
+const manyOption = el('option', { value: MANY, hidden: true });
+inputs.kind.append(manyOption);
+inputs.kind.onchange = () => {
+	chosen.clear();
+	if (inputs.kind.value) chosen.add(inputs.kind.value);
+	render();
+};
+/** Records for the chosen repository, sources and model; the period is applied separately. */
+const scoped = (kinds = chosen) => data.records.filter(r => (!inputs.repo.value || r.repo === inputs.repo.value)
+	&& (kinds.size === 0 || kinds.has(r.kind))
 	&& (!inputs.model.value || r.models.some(m => m.model === inputs.model.value)));
 const inPeriod = records => {
 	const test = PERIODS.find(p => p[0] === inputs.period.value)[2];
@@ -328,11 +339,13 @@ function tile(label, value, sub, hero) {
 }
 
 function render() {
+	manyOption.textContent = `${chosen.size} sources`;
+	inputs.kind.value = chosen.size > 1 ? MANY : [...chosen][0] ?? '';
 	const all = scoped();
 	const records = inPeriod(all);
 	output.replaceChildren();
 	const add = (title, sub, ...nodes) => output.append(el('h2', { textContent: title }), el('p', { className: 'sub', textContent: sub }), ...nodes);
-	const sourceItems = legendSources(inPeriod(scoped('')), data, Object.keys(KINDS), inputs.kind.value);
+	const sourceItems = legendSources(inPeriod(scoped(new Set())), data, Object.keys(KINDS), chosen);
 	if (records.length === 0) {
 		output.append(el('div', { className: 'card' }, 'No AI activity found for these filters.', sourceItems.length ? legend(sourceItems) : null));
 		return;
@@ -370,7 +383,7 @@ function render() {
 			: `Trend: ${trend.slope > 0 ? 'up' : 'down'} about ${usd(Math.abs(trend.slope))} per week, over ${full.length} full weeks.`;
 	const prAverage = priced ? prCost / priced : null;
 	output.append(el('div', { className: 'charts' },
-		card('Cost per week', `${slope}${spike} Faded weeks are incomplete and not used for the average or trend. Click a source to show only that one, and again to show all.`, [
+		card('Cost per week', `${slope}${spike} Faded weeks are incomplete and not used for the average or trend. Click sources to show only those, and click one again to remove it.`, [
 			legend(sourceItems, [['Average', 'var(--ink-2)', 'line dashed'], ...(trend ? [['Trend', 'var(--ink)', 'line']] : [])]),
 			columns(weeks, {
 				wide: true, avg, trend,

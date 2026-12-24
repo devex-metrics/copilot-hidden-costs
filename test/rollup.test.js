@@ -40,11 +40,12 @@ test('weekly fills empty weeks and marks incomplete ones', () => {
 test('the legend keeps sources that are filtered out, in a fixed order', () => {
 	const order = ['code-review', 'agentic-workflow', 'code-quality', 'cloud-agent'];
 	const records = [record({ kind: 'agentic-workflow' }), record(), record({ kind: 'code-quality', aic: null })];
-	const states = selected => legendSources(records, data, order, selected).map(s => [s.kind, s.pressed, s.shown]);
-	assert.deepEqual(states(''), [['code-review', false, true], ['agentic-workflow', false, true]]);
-	assert.deepEqual(states('agentic-workflow'), [['code-review', false, false], ['agentic-workflow', true, true]]);
+	const states = selected => legendSources(records, data, order, new Set(selected)).map(s => [s.kind, s.pressed, s.shown]);
+	assert.deepEqual(states([]), [['code-review', false, true], ['agentic-workflow', false, true]]);
+	assert.deepEqual(states(['agentic-workflow']), [['code-review', false, false], ['agentic-workflow', true, true]]);
+	assert.deepEqual(states(['agentic-workflow', 'code-review']), [['code-review', true, true], ['agentic-workflow', true, true]]);
 	// Without a cost it is not in the chart, but the active filter still has to be visible.
-	assert.deepEqual(states('code-quality').at(-1), ['code-quality', true, true]);
+	assert.deepEqual(states(['code-quality']).at(-1), ['code-quality', true, true]);
 });
 
 test('linearTrend needs four points', () => {
