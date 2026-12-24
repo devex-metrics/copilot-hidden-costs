@@ -3,12 +3,17 @@ on:
   pull_request:
 
 permissions:
-  contents: write
-  pull-requests: write
-  actions: write
-  
+  contents: read
+
 jobs:
   dependabot:
     uses: devops-actions/.github/.github/workflows/approve-dependabot-pr.yml@7173ecb27a93c3d22f87ff0dc735dddb189a20b3 # v1.3.0
+    # The jobs in the called workflow request these to approve and auto-merge Dependabot PRs.
+    # GitHub refuses to start a reusable workflow that requests more than the caller
+    # grants (startup_failure), so these must be granted here as well.
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
