@@ -6,6 +6,9 @@ pages do not show that per pull request.
 
 Point this at one or more repositories and you get a JSON file and an HTML report with:
 
+- what stands out, in a few sentences based on your own data
+- every Copilot code review as a dot, per pull request: how big the cost was and which effort level it had
+- your repositories side by side: what a review costs on average, per effort level and per pull request
 - cost per repository, pull request, week, month, model and source
 - the number of review rounds per pull request
 - which effort level (Lite, Balanced or Max) and reviewer models Copilot code review chose, and what each level cost
@@ -23,6 +26,12 @@ node .github/skills/copilot-cost-discovery/report.mjs
 ```
 
 Open `site/index.html`. Repeat `--repo` for more repositories, or use `owner/*` for all of them.
+
+The filters are part of the address, so you can share a view by copying the link.
+
+A link to the report shows an image of your own reviews in chat apps. That image needs the address of the page.
+In GitHub Actions the report uses the `github.io` address of the repository. When you host it somewhere else, add
+`--url https://example.com/costs/` to `report.mjs`.
 
 To keep your settings, copy [config.example.json](config.example.json) to `config.local.json` and put your
 own repositories in it. Git ignores that file. Then run:
