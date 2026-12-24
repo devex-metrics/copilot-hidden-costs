@@ -37,9 +37,10 @@ function waitMs(res, attempt) {
 
 /**
  * @param {() => Promise<string>} getToken resolves the token per request, so App tokens can refresh.
- * @param only the API this client's token is for; calls to any other host are refused
+ * @param only the origin this client's token is for; calls to any other origin are refused before anything is sent.
+ *   Downloads redirect to other hosts: `fetch` follows, and drops the Authorization header there.
  */
-export function createClient(getToken, { only = null, fetchFn = fetch, sleep = ms => new Promise(r => setTimeout(r, ms)) } = {}) {
+export function createClient(getToken, { only = REST, fetchFn = fetch, sleep = ms => new Promise(r => setTimeout(r, ms)) } = {}) {
 	let nextStart = 0;
 	/** Waits for this call's turn; a throttled call pushes everyone's turn back. */
 	async function turn() {
@@ -49,17 +50,17 @@ export function createClient(getToken, { only = null, fetchFn = fetch, sleep = m
 	}
 
 	async function request(url, headers = {}) {
-		const full = url.startsWith('http') ? url : REST + url;
-		if (only && !full.startsWith(`${only}/`)) throw new Error(`This token is only for ${only}, not for ${url}`);
-		const isRest = full.startsWith(REST);
-		const paced = full.startsWith(COPILOT);
+		const target = new URL(url, REST);
+		if (target.origin !== only) throw new Error(`This token is only for ${only}, not for ${url}`);
+		const isRest = only === REST;
+		const paced = only === COPILOT;
 		let throttles = 0;
 		for (let attempt = 0; ; attempt++) {
 			if (paced) await turn();
 			const token = await getToken();
 			let res;
 			try {
-				res = await fetchFn(full, {
+				res = await fetchFn(target.href, {
 					headers: {
 						Authorization: `Bearer ${token}`,
 						'User-Agent': 'copilot-hidden-costs',
