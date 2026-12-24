@@ -30,8 +30,11 @@ export function recordCost(record, data) {
 
 export const prKey = record => (record.pr === null ? null : `${record.repo}#${record.pr}`);
 
+/** The run ended before it could call a model, so it has no cost to report. */
+export const isIdle = record => record.costSource === 'no-model-call';
+
 /** Pull requests with at least one known cost: the others would drag averages towards zero. */
-export const pricedPrs = records => new Set(records.filter(r => r.pr !== null && r.aic !== null).map(prKey)).size;
+export const pricedPrs = records => new Set(records.filter(r => r.pr !== null && r.aic !== null && !isIdle(r)).map(prKey)).size;
 
 /** Totals of `records` per key; records whose key is null are left out. */
 export function group(records, data, keyOf) {
@@ -40,12 +43,13 @@ export function group(records, data, keyOf) {
 		const key = keyOf(record);
 		if (key === null) continue;
 		if (!groups.has(key)) {
-			groups.set(key, { key, runs: 0, unknown: 0, reviews: 0, aic: 0, actionsMinutes: 0, aicUsd: 0, actionsUsd: 0, usd: 0, maxAic: 0, prs: new Set(), models: new Set() });
+			groups.set(key, { key, runs: 0, unknown: 0, idle: 0, reviews: 0, aic: 0, actionsMinutes: 0, aicUsd: 0, actionsUsd: 0, usd: 0, maxAic: 0, prs: new Set(), models: new Set() });
 		}
 		const g = groups.get(key);
 		const cost = recordCost(record, data);
 		g.runs++;
 		if (record.aic === null) g.unknown++;
+		if (isIdle(record)) g.idle++;
 		if (record.kind === 'code-review') g.reviews++;
 		if (record.pr !== null) g.prs.add(prKey(record));
 		for (const m of record.models) g.models.add(modelLabel(m));
@@ -57,9 +61,23 @@ export function group(records, data, keyOf) {
 		g.usd += cost.usd;
 	}
 	return [...groups.values()].map(g => {
-		const known = g.runs - g.unknown;
+		const known = g.runs - g.unknown - g.idle;
 		return { ...g, prs: g.prs.size, models: [...g.models].sort(), known, avgAic: known ? g.aic / known : null };
 	});
+}
+
+/** Runs without a reported cost per kind, most first, with the number of runs per reason. */
+export function missingCost(records) {
+	const kinds = new Map();
+	for (const record of records) {
+		if (record.aic !== null) continue;
+		const entry = kinds.get(record.kind) ?? { kind: record.kind, runs: 0, reasons: new Map() };
+		entry.runs++;
+		entry.reasons.set(record.reason, (entry.reasons.get(record.reason) ?? 0) + 1);
+		kinds.set(record.kind, entry);
+	}
+	return [...kinds.values()].sort((a, b) => b.runs - a.runs)
+		.map(entry => ({ ...entry, reasons: [...entry.reasons].sort((a, b) => b[1] - a[1]) }));
 }
 
 /** AI Credits per model; a run that used several models is split over them. */

@@ -1,6 +1,6 @@
 /* Browser code of the report. Inlined after rollup.mjs, whose functions it uses.
    Names and titles come from repositories, so they only reach the page through textContent. */
-/* global average, byModel, forecast, group, legendSources, linearTrend, modelLabel, pricedPrs, prKey, recordCost, weekStart, weekly */
+/* global average, byModel, forecast, group, isIdle, legendSources, linearTrend, missingCost, modelLabel, pricedPrs, prKey, recordCost, weekStart, weekly */
 const data = JSON.parse(document.getElementById('data').textContent);
 const now = Date.parse(data.generatedAt);
 const DAY_MS = 86_400_000;
@@ -21,8 +21,8 @@ const kindName = kind => KINDS[kind]?.[0] ?? kind;
 const sourceName = r => (['agentic-workflow', 'custom-workflow'].includes(r.kind) && r.workflow ? r.workflow : kindName(r.kind));
 const REASONS = {
 	'no-user-token': 'needs an OAuth user token',
-	'not-in-api': 'GitHub reports no cost for this session',
-	'no-usage-reported': 'the run reported no usage',
+	'not-in-api': 'GitHub reports no cost',
+	'no-usage-reported': 'the run did not print its usage',
 	'expired': 'logs or artifact expired',
 	'read-failed': 'could not be read',
 };
@@ -262,7 +262,8 @@ function table(cols, rows, limit = 10) {
 const n = (title, get, format = num) => ({ title, sort: get, value: row => (get(row) === null || get(row) === undefined ? '' : format(get(row))) });
 const credits = v => num(v, 1);
 /** A group in which no run reported a cost is unknown, not free. */
-const cost = { title: 'Cost', sort: g => (g.known || g.usd ? g.usd : -1), value: g => (g.known || g.usd ? usd(g.usd) : 'not reported') };
+const hasCost = g => Boolean(g.known || g.usd || !g.unknown);
+const cost = { title: 'Cost', sort: g => (hasCost(g) ? g.usd : -1), value: g => (hasCost(g) ? usd(g.usd) : 'not reported') };
 const usage = [
 	cost,
 	n('AI Credits', g => g.aic, credits),
@@ -338,6 +339,24 @@ function tile(label, value, sub, hero) {
 	return el('div', { className: hero ? 'card hero' : 'card' }, el('div', { className: 'sub', textContent: label }), el('div', { className: 'value', textContent: value }), el('div', { className: 'sub', textContent: sub }));
 }
 
+/** Share of runs that report a cost. Runs that called no model have none to report, so they do not count. */
+function costTile(total) {
+	const could = total.runs - total.idle;
+	return tile('Runs that report a cost', could ? `${num(Math.floor(100 * total.known / could))}%` : 'n/a',
+		could ? `${num(total.known)} of ${num(could)} runs.${total.unknown && total.known ? ' Only their AI Credits are in the total, so it is a minimum' : ''}` : 'No run called a model');
+}
+
+/** Which runs are not in the total, and why; null when nothing is missing. */
+function missingCard(total, records) {
+	if (!total.unknown && !total.idle) return null;
+	const why = m => `${m.reasons.length > 1 ? 'mostly: ' : ''}${REASONS[m.reasons[0][0]] ?? 'unknown'}`;
+	return el('div', { className: 'card missing' },
+		el('h3', { textContent: 'AI cost missing from the total' }),
+		el('ul', { className: 'sub' },
+			...missingCost(records).map(m => el('li', { textContent: `${kindName(m.kind)}: ${num(m.runs)} without a known cost (${why(m)})` })),
+			total.idle ? el('li', { textContent: `${num(total.idle)} runs ended before calling a model, so they have no AI cost` }) : null));
+}
+
 function render() {
 	manyOption.textContent = `${chosen.size} sources`;
 	inputs.kind.value = chosen.size > 1 ? MANY : [...chosen][0] ?? '';
@@ -359,11 +378,12 @@ function render() {
 	const prCost = pulls.reduce((sum, p) => sum + p.usd, 0);
 
 	output.append(el('div', { className: 'tiles' },
-		tile('Total cost', total.known || total.usd ? usd(total.usd) : 'not reported', `${usd(total.aicUsd)} AI Credits + ${usd(total.actionsUsd)} Actions minutes`, true),
+		tile('Total cost', hasCost(total) ? usd(total.usd) : 'not reported', `${usd(total.aicUsd)} AI Credits + ${usd(total.actionsUsd)} Actions minutes`, true),
 		tile(`Expected for ${monthName(outlook.month)}`, outlook.projected ? `≈ ${usd(outlook.projected)}` : 'n/a', `${usd(outlook.spent)} so far${outlook.lowConfidence ? '. Rough: under 3 weeks of data' : ''}`),
 		tile('Average per pull request', priced ? usd(prCost / priced) : 'n/a', `${num(priced)} of ${num(pulls.length)} pull requests with AI activity have cost data`),
 		tile('Copilot review rounds per PR', reviewed.length ? num(total.reviews / reviewed.length, 1) : 'n/a', `${num(total.reviews)} reviews on ${num(reviewed.length)} pull requests`),
-		tile('Runs with cost data', `${num(100 * total.known / total.runs)}%`, total.unknown ? `${num(total.unknown)} of ${num(total.runs)} runs report no cost, so totals are a minimum` : `All ${num(total.runs)} runs`),
+		costTile(total),
+		missingCard(total, records),
 	));
 
 	// Charts
@@ -448,7 +468,7 @@ function render() {
 		named('Source', r => link(sourceName(r), r.url), sourceName),
 		{ title: 'PR', sort: r => r.pr ?? -1, value: r => (r.pr === null ? '' : prLink(r.repo, r.pr, `#${r.pr}`)) },
 		named('Model', r => r.models.map(modelLabel).join(', '), r => r.models.map(modelLabel).join(', ')),
-		{ title: 'AI Credits', sort: r => r.aic ?? -1, value: r => (r.aic === null ? REASONS[r.reason] ?? 'unknown' : credits(r.aic)) },
+		{ title: 'AI Credits', sort: r => r.aic ?? -1, value: r => (r.aic === null ? REASONS[r.reason] ?? 'unknown' : isIdle(r) ? 'no model called' : credits(r.aic)) },
 		n('Actions minutes', r => r.actionsMinutes),
 		{ title: 'Cost', sort: r => (r.aic === null ? -1 : recordCost(r, data).usd), value: r => (r.aic === null && !recordCost(r, data).usd ? '' : usd(recordCost(r, data).usd)) },
 	], records));
@@ -458,18 +478,13 @@ function render() {
 
 /** What the numbers cover, per source and repository, from what the collector actually saw. */
 function coverage(records, add) {
-	const why = new Map();
-	for (const r of records) {
-		if (r.aic !== null) continue;
-		const counts = why.get(r.kind) ?? new Map();
-		counts.set(r.reason, (counts.get(r.reason) ?? 0) + 1);
-		why.set(r.kind, counts);
-	}
-	add('What is covered in this data', 'Per source: how many runs reported a cost, and why the rest did not.', table([
+	const why = new Map(missingCost(records).map(m => [m.kind, m.reasons]));
+	add('What is covered in this data', 'Per source: how many runs reported a cost, and why the rest did not. Runs that ended before calling a model have no cost to report and are left out of the percentage.', table([
 		named('Source', g => kindName(g.key)),
 		n('Runs', g => g.runs),
-		n('With cost data', g => g.known / g.runs, v => `${num(v * 100)}%`),
-		named('Why cost is missing', g => [...(why.get(g.key) ?? [])].map(([reason, count]) => `${REASONS[reason] ?? 'unknown'} (${count})`).join('; '), g => g.unknown),
+		n('Called no model', g => g.idle || null),
+		n('With cost data', g => (g.runs > g.idle ? g.known / (g.runs - g.idle) : null), v => `${num(Math.floor(v * 100))}%`),
+		named('Why cost is missing', g => [...(why.get(g.key) ?? [])].map(([reason, count]) => `${REASONS[reason] ?? 'unknown'} (${num(count)})`).join('; '), g => g.unknown),
 	], group(records, data, r => r.kind).sort((a, b) => b.runs - a.runs)));
 	const repos = data.repos.filter(r => !inputs.repo.value || r.name === inputs.repo.value);
 	output.append(table([

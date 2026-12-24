@@ -33,6 +33,7 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .tiles .value { font-size: 28px; font-weight: 600; line-height: 1.3; }
+.tiles .missing { grid-column: 1 / -1; } .missing ul { margin: 4px 0 0; padding-left: 20px; }
 .tiles .hero .value { font-size: 48px; line-height: 1.1; }
 .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 12px; margin-top: 12px; }
 .charts .wide { grid-column: 1 / -1; }
