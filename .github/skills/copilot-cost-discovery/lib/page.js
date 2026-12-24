@@ -1,6 +1,6 @@
 /* Browser code of the report. Inlined after rollup.mjs, whose functions it uses.
    Names and titles come from repositories, so they only reach the page through textContent. */
-/* global average, byModel, forecast, group, linearTrend, modelLabel, pricedPrs, prKey, recordCost, weekStart, weekly */
+/* global average, byModel, forecast, group, legendSources, linearTrend, modelLabel, pricedPrs, prKey, recordCost, weekStart, weekly */
 const data = JSON.parse(document.getElementById('data').textContent);
 const now = Date.parse(data.generatedAt);
 const DAY_MS = 86_400_000;
@@ -45,6 +45,26 @@ function svg(tag, attrs = {}, text) {
 }
 const link = (text, href) => /^https:\/\/github\.com\//.test(href ?? '') ? el('a', { href, textContent: text }) : el('span', { textContent: text });
 const prLink = (repo, pr, text) => link(text, `https://github.com/${repo}/pull/${pr}`);
+
+// ---------------------------------------------------------------- theme
+const browserDark = matchMedia('(prefers-color-scheme: dark)');
+const browserTheme = () => (browserDark.matches ? 'dark' : 'light');
+const root = document.documentElement;
+const themeSwitch = el('button', { className: 'theme', onclick: () => {
+	const next = (root.dataset.theme ?? browserTheme()) === 'dark' ? 'light' : 'dark';
+	// Back on the browser's own theme there is nothing to override: follow the browser again.
+	const own = next === browserTheme();
+	if (own) delete root.dataset.theme; else root.dataset.theme = next;
+	try {
+		if (own) localStorage.removeItem('copilot-hidden-costs-theme'); else localStorage.setItem('copilot-hidden-costs-theme', next);
+	} catch { /* storage is blocked: the choice lasts until the page closes */ }
+	showTheme();
+} }, el('i'), 'Dark theme');
+themeSwitch.setAttribute('role', 'switch');
+const showTheme = () => themeSwitch.setAttribute('aria-checked', (root.dataset.theme ?? browserTheme()) === 'dark');
+browserDark.addEventListener('change', showTheme);
+showTheme();
+document.getElementById('title-tools').append(themeSwitch);
 
 // ---------------------------------------------------------------- tooltip
 const tip = el('div', { className: 'tip', hidden: true });
@@ -171,12 +191,36 @@ function monthLine(records, outlook) {
 	return root;
 }
 
-function legend(items) {
-	return el('div', { className: 'legend' }, ...items.map(([label, color, cls]) => {
-		const key = el('i', { className: cls ?? '' });
-		if (cls) key.style.borderColor = color; else key.style.background = color;
-		return el('span', {}, key, label);
-	}));
+/** Sources are buttons that switch a source on or off in the Source filter; `lines` ([label, color, class]) only explain the chart. */
+function legend(sources, lines = []) {
+	const swatch = (color, className) => {
+		const key = el('i', { className });
+		key.style.color = color;
+		return key;
+	};
+	const buttons = sources.map(({ kind, pressed, shown }) => {
+		const button = el('button', { title: pressed ? 'Remove this source from the filter' : 'Show this source, next to the others you picked', onclick: () => toggleSource(kind) },
+			swatch(KINDS[kind][1], shown ? '' : 'off'), kindName(kind), pressed ? el('span', { textContent: ' ✓', ariaHidden: 'true' }) : null);
+		button.dataset.kind = kind;
+		button.setAttribute('aria-pressed', pressed);
+		return button;
+	});
+	const group = el('div', { className: 'sources' }, ...buttons);
+	group.setAttribute('role', 'group');
+	group.setAttribute('aria-label', 'Filter by source');
+	return el('div', { className: 'legend' }, group, ...lines.map(([label, color, cls]) => el('span', {}, swatch(color, cls), label)));
+}
+
+const legendButton = kind => output.querySelector(`.legend button[data-kind="${kind}"]`);
+/** The legend shares `chosen` with the Source filter. Without any source left, all are shown. */
+function toggleSource(kind) {
+	const top = legendButton(kind).getBoundingClientRect().top;
+	if (!chosen.delete(kind)) chosen.add(kind);
+	render();
+	// render() replaced the button: keep keyboard focus and the scroll position on its successor.
+	const button = legendButton(kind);
+	(button ?? inputs.kind).focus({ preventScroll: Boolean(button) });
+	if (button) scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
 }
 const card = (title, sub, body, wide) => el('section', { className: wide ? 'card wide' : 'card' }, el('h3', { textContent: title }), el('div', { className: 'sub', textContent: sub }), ...body);
 
@@ -240,6 +284,9 @@ const PERIODS = [
 	['last', 'Last month', (t, iso) => iso.slice(0, 7) === new Date(Date.UTC(new Date(now).getUTCFullYear(), new Date(now).getUTCMonth() - 1, 1)).toISOString().slice(0, 7)],
 ];
 const inputs = {};
+/** The chosen sources, empty for all. The Source list and the chart legend both show and change this. */
+const chosen = new Set();
+const MANY = 'many';
 function filter(id, label, options) {
 	inputs[id] = el('select', { onchange: () => render() }, ...options.map(([value, text]) => el('option', { value, textContent: text })));
 	return el('label', {}, label, inputs[id]);
@@ -250,12 +297,20 @@ const bar = el('div', { className: 'filters' },
 	filter('repo', 'Repository', [['', 'All repositories'], ...present(r => r.repo).map(r => [r, r])]),
 	filter('kind', 'Source', [['', 'All sources'], ...present(r => r.kind).map(k => [k, kindName(k)])]),
 	filter('model', 'Model', [['', 'All models'], ...present(r => r.models.map(m => m.model)).map(m => [m, m])]),
-	el('button', { textContent: 'Reset', onclick: () => { for (const s of Object.values(inputs)) s.selectedIndex = 0; render(); } }),
+	el('button', { textContent: 'Reset', onclick: () => { chosen.clear(); for (const s of Object.values(inputs)) s.selectedIndex = 0; render(); } }),
 	el('button', { textContent: 'Download CSV', onclick: () => download() }),
 );
-/** Records for the chosen repository, source and model; the period is applied separately. */
-const scoped = () => data.records.filter(r => (!inputs.repo.value || r.repo === inputs.repo.value)
-	&& (!inputs.kind.value || r.kind === inputs.kind.value)
+// The list picks one source; this entry only shows that the legend picked more.
+const manyOption = el('option', { value: MANY, hidden: true });
+inputs.kind.append(manyOption);
+inputs.kind.onchange = () => {
+	chosen.clear();
+	if (inputs.kind.value) chosen.add(inputs.kind.value);
+	render();
+};
+/** Records for the chosen repository, sources and model; the period is applied separately. */
+const scoped = (kinds = chosen) => data.records.filter(r => (!inputs.repo.value || r.repo === inputs.repo.value)
+	&& (kinds.size === 0 || kinds.has(r.kind))
 	&& (!inputs.model.value || r.models.some(m => m.model === inputs.model.value)));
 const inPeriod = records => {
 	const test = PERIODS.find(p => p[0] === inputs.period.value)[2];
@@ -284,11 +339,17 @@ function tile(label, value, sub, hero) {
 }
 
 function render() {
+	manyOption.textContent = `${chosen.size} sources`;
+	inputs.kind.value = chosen.size > 1 ? MANY : [...chosen][0] ?? '';
 	const all = scoped();
 	const records = inPeriod(all);
 	output.replaceChildren();
 	const add = (title, sub, ...nodes) => output.append(el('h2', { textContent: title }), el('p', { className: 'sub', textContent: sub }), ...nodes);
-	if (records.length === 0) { output.append(el('div', { className: 'card', textContent: 'No AI activity found for these filters.' })); return; }
+	const sourceItems = legendSources(inPeriod(scoped(new Set())), data, Object.keys(KINDS), chosen);
+	if (records.length === 0) {
+		output.append(el('div', { className: 'card' }, 'No AI activity found for these filters.', sourceItems.length ? legend(sourceItems) : null));
+		return;
+	}
 
 	const total = group(records, data, () => 'all')[0];
 	const pulls = group(records, data, prKey).sort((a, b) => b.usd - a.usd);
@@ -322,8 +383,8 @@ function render() {
 			: `Trend: ${trend.slope > 0 ? 'up' : 'down'} about ${usd(Math.abs(trend.slope))} per week, over ${full.length} full weeks.`;
 	const prAverage = priced ? prCost / priced : null;
 	output.append(el('div', { className: 'charts' },
-		card('Cost per week', `${slope}${spike} Faded weeks are incomplete and not used for the average or trend.`, [
-			legend([...kinds.map(k => [kindName(k), KINDS[k][1]]), ['Average', 'var(--ink-2)', 'line dashed'], ...(trend ? [['Trend', 'var(--ink)', 'line']] : [])]),
+		card('Cost per week', `${slope}${spike} Faded weeks are incomplete and not used for the average or trend. Click sources to show only those, and click one again to remove it.`, [
+			legend(sourceItems, [['Average', 'var(--ink-2)', 'line dashed'], ...(trend ? [['Trend', 'var(--ink)', 'line']] : [])]),
 			columns(weeks, {
 				wide: true, avg, trend,
 				parts: w => kinds.map(k => ({ value: w.kinds[k] ?? 0, color: KINDS[k][1] })),

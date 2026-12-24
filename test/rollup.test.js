@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { byModel, forecast, group, linearTrend, recordCost, weekly, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
+import { byModel, forecast, group, legendSources, linearTrend, recordCost, weekly, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
 
 const data = {
 	generatedAt: '2026-12-17T00:00:00Z',
@@ -35,6 +35,17 @@ test('weekly fills empty weeks and marks incomplete ones', () => {
 	assert.deepEqual(weeks.map(w => [w.start, w.usd, w.partial]), [
 		['2026-11-23', 0, true], ['2026-11-30', 0, false], ['2026-12-07', 1, false], ['2026-12-14', 0, true],
 	]);
+});
+
+test('the legend keeps sources that are filtered out, in a fixed order', () => {
+	const order = ['code-review', 'agentic-workflow', 'code-quality', 'cloud-agent'];
+	const records = [record({ kind: 'agentic-workflow' }), record(), record({ kind: 'code-quality', aic: null })];
+	const states = selected => legendSources(records, data, order, new Set(selected)).map(s => [s.kind, s.pressed, s.shown]);
+	assert.deepEqual(states([]), [['code-review', false, true], ['agentic-workflow', false, true]]);
+	assert.deepEqual(states(['agentic-workflow']), [['code-review', false, false], ['agentic-workflow', true, true]]);
+	assert.deepEqual(states(['agentic-workflow', 'code-review']), [['code-review', true, true], ['agentic-workflow', true, true]]);
+	// Without a cost it is not in the chart, but the active filter still has to be visible.
+	assert.deepEqual(states(['code-quality']).at(-1), ['code-quality', true, true]);
 });
 
 test('linearTrend needs four points', () => {

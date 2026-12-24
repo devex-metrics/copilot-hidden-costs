@@ -1,22 +1,25 @@
+/* Follows the browser; the theme switch sets data-theme to override that. */
 :root {
-	color-scheme: light;
-	--plane: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
-	--grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11, 11, 11, .1); --accent: #257de0; --warn: #fbb315;
-	--c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17; --c7: #6a4ce2; --c8: #ec4647;
+	color-scheme: light dark;
+	--plane: light-dark(#f9f9f9, #0b0b0b); --surface: light-dark(#ffffff, #191919); --ink: light-dark(#191919, #efefef); --ink-2: light-dark(#666666, #9c9c9c);
+	--grid: light-dark(#e7e7e7, #303030); --axis: light-dark(#c2c2c2, #474747); --border: light-dark(rgba(11, 11, 11, .1), rgba(255, 255, 255, .1)); --accent: light-dark(#257de0, #338ced);
+	--warn: #fbb315; --c1: light-dark(#257de0, #338ced); --c2: light-dark(#f47230, #e76624); --c3: light-dark(#00b894, #00a888);
+	--c4: light-dark(#f2a600, #d28e05); --c5: light-dark(#ee7fac, #e24d8b); --c6: light-dark(#008a17, #0aac23); --c7: light-dark(#6a4ce2, #9887ef);
+	--c8: light-dark(#ec4647, #eb6263);
 }
-@media (prefers-color-scheme: dark) {
-	:root {
-		color-scheme: dark;
-		--plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
-		--grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, .1); --accent: #338ced;
-		--c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef; --c8: #eb6263;
-	}
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--plane); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; }
 h1 { font-size: 24px; margin: 0; }
 .title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; padding-right: clamp(0px, 80px - (100vw - 1240px) / 2, 72px); }
+.title div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.theme { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 4px 0; }
+.theme i { width: 32px; height: 18px; padding: 2px; border: 1px solid var(--ink-2); border-radius: 9px; }
+.theme i::before { content: ""; display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--ink-2); }
+.theme[aria-checked="true"] i { background: var(--accent); border-color: var(--accent); }
+.theme[aria-checked="true"] i::before { background: #fff; margin-left: 14px; }
 h2 { font-size: 18px; margin: 40px 0 4px; }
 h3 { font-size: 14px; margin: 0; }
 p { margin: 4px 0 12px; max-width: 80ch; }
@@ -33,9 +36,15 @@ button { cursor: pointer; }
 .tiles .hero .value { font-size: 48px; line-height: 1.1; }
 .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 12px; margin-top: 12px; }
 .charts .wide { grid-column: 1 / -1; }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0; font-size: 12px; color: var(--ink-2); }
-.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
-.legend i.line { height: 0; width: 16px; border-top: 2px solid; border-radius: 0; vertical-align: middle; }
+.legend, .legend .sources { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.legend { margin: 8px 0; font-size: 12px; color: var(--ink-2); }
+.legend > span { margin-left: 8px; }
+.legend button { color: inherit; padding: 3px 9px; border-color: var(--border); border-radius: 999px; }
+.legend button:hover { border-color: var(--ink-2); }
+.legend button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+.legend i { display: inline-block; width: 10px; height: 10px; border: 2px solid; border-radius: 2px; margin-right: 6px; }
+.legend i:not(.off, .line) { background: currentColor; }
+.legend i.line { height: 0; width: 16px; border-width: 2px 0 0; border-radius: 0; vertical-align: middle; }
 .legend i.dashed { border-top-style: dashed; }
 svg { display: block; width: 100%; height: auto; overflow: visible; }
 svg text { fill: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
