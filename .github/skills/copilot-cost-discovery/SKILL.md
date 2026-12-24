@@ -5,7 +5,9 @@ description: Discover what GitHub Copilot spends on repositories outside the edi
 
 # Copilot cost discovery
 
-Two scripts, no dependencies, Node 22 or later. Both only read from GitHub.
+Run these on the user's machine, with the login of the `gh` CLI. That is the only way to get the cost, model and effort
+level of Copilot code reviews without storing a user token: a workflow with its own token, a PAT or a GitHub App only
+sees that a review happened. Node 22 or later, no dependencies. These two scripts only read from GitHub:
 
 ```bash
 node .github/skills/copilot-cost-discovery/discover.mjs --repo owner/name --days 30

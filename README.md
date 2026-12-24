@@ -4,7 +4,7 @@ Find out what GitHub Copilot spends on your repositories outside the editor. Cop
 agentic workflows and AI security scans all use AI Credits and Actions minutes, and GitHub's billing
 pages do not show that per pull request.
 
-Point this at one or more repositories and you get a JSON file and an HTML report with:
+Point this skill at one or more repositories and you get a JSON file and an HTML report with:
 
 - what stands out, in a few sentences based on your own data
 - every Copilot code review as a dot, per pull request: how big the cost was and which effort level it had
@@ -16,25 +16,51 @@ Point this at one or more repositories and you get a JSON file and an HTML repor
 - Copilot code review next to agentic workflows and your own AI review workflows
 - what the data does not cover, and why
 
-## Run it on your machine
+## How it works
 
-You need Node 22 or later and the [GitHub CLI](https://cli.github.com/), signed in.
+This is an agent skill, not a GitHub Action: there is nothing to add to your workflows with `uses:`. You run the skill
+on your own machine. This repository also has a workflow that keeps a published report up to date.
+
+You need your own machine for the reviews. GitHub only gives the cost of a Copilot code review to a signed-in user,
+not to a workflow. Even then it has no cost for some reviews: the report counts those separately.
+
+| | Skill, on your machine | Workflow, in GitHub Actions |
+|---|---|---|
+| Agentic workflows, your own AI workflows, AI security scan: cost and model | yes | yes |
+| Copilot code review: number of reviews, rounds and Actions minutes | yes | yes |
+| Copilot code review: **cost, model and effort level** | **yes** | **no**, unless you [store a user token](#which-access-do-i-need) |
+| Creates the `gh-pages` branch and updates it every night | no | yes |
+
+- **Only want to see the numbers?** [Run the skill](#run-the-skill-on-your-machine). You don't need the workflow.
+- **Want a published report?** [Set up the workflow](#publish-the-report-with-github-actions) once, and then
+  [add the review costs from your machine](#add-the-review-costs-from-your-machine) as often as you like.
+
+## Run the skill on your machine
+
+You need Node 22 or later and the [GitHub CLI](https://cli.github.com/), signed in. Clone this repository, open it in
+Copilot and ask, for example:
+
+> What did Copilot code review cost in owner/name in the last 30 days?
+
+To use the skill in another repository, copy the folder
+[.github/skills/copilot-cost-discovery](.github/skills/copilot-cost-discovery/SKILL.md) to the same place there.
+
+You can also run the scripts yourself:
 
 ```bash
 node .github/skills/copilot-cost-discovery/discover.mjs --repo owner/name --days 30
 node .github/skills/copilot-cost-discovery/report.mjs
 ```
 
-Open `site/index.html`. Repeat `--repo` for more repositories, or use `owner/*` for all of them.
+Open `site/index.html`. It includes the review costs, because the scripts use your `gh` login. Nothing is published.
+Repeat `--repo` for more repositories, or use `owner/*` for all of them.
 
-The filters are part of the address, so you can share a view by copying the link.
+The filters are part of the address, so you can share a view of a published report by copying the link.
 
-A link to the report shows an image of your own reviews in chat apps. That image needs the address of the page.
-In GitHub Actions the report uses the `github.io` address of the repository. When you host it somewhere else, add
-`--url https://example.com/costs/` to `report.mjs`.
+### Keep your settings
 
-To keep your settings, copy [config.example.json](config.example.json) to `config.local.json` and put your
-own repositories in it. Git ignores that file. Then run:
+Copy [config.example.json](config.example.json) to `config.local.json` and put your own repositories in it. Git
+ignores that file in this repository. Then run:
 
 ```bash
 npm run discover
@@ -42,18 +68,23 @@ npm run report
 ```
 
 `workflows` lists [your own AI workflows](#compare-with-your-own-ai-review-workflow); leave it empty if you have
-none. Per setting, a flag wins over an environment variable, and that wins over the file.
+none. Per setting, a flag wins over an environment variable, and that wins over the file. The workflow does not read
+this file: it uses the repository variables below.
 
-## Run it in GitHub Actions
+## Publish the report with GitHub Actions
 
-[cost-report.yml](.github/workflows/cost-report.yml) runs every night and on demand. It publishes the
-report to the `gh-pages` branch, which also stores the history.
+[cost-report.yml](.github/workflows/cost-report.yml) runs every night and on demand. It finds the AI runs and reviews,
+and publishes the report to the `gh-pages` branch, which also stores the history. The reviews show without a cost until
+you [add it from your machine](#add-the-review-costs-from-your-machine).
 
-1. Under **Settings > Secrets and variables > Actions > Variables**, set `COPILOT_COST_REPOS`. Without repositories the
+1. Fork this repository, with **Copy the `main` branch only** selected. Otherwise your report starts with our data.
+   Then open **Copilot cost report** in the **Actions** tab and enable it: GitHub turns nightly runs off in a fork.
+2. Under **Settings > Secrets and variables > Actions > Variables**, set `COPILOT_COST_REPOS`. Without repositories the
    workflow fails before it scans anything.
-2. Configure access, see below.
-3. Run the workflow **Copilot cost report** once. It creates the `gh-pages` branch.
-4. Under **Settings > Pages**, choose **Deploy from a branch** and `gh-pages`.
+3. Configure access, see [below](#which-access-do-i-need).
+4. Run the workflow **Copilot cost report** once. It creates the `gh-pages` branch.
+5. Under **Settings > Pages**, choose **Deploy from a branch** and `gh-pages`.
+6. In a clone of your fork, run `npm run publish-reviews` to add the review costs.
 
 | Setting | Type | Use |
 |---|---|---|
@@ -67,13 +98,17 @@ report to the `gh-pages` branch, which also stores the history.
 
 Pull requests build the report as an artifact. They get no App or token and only scan the repository they are in.
 
+A link to the report shows an image of your own reviews in chat apps. That image needs the address of the page. The
+workflow uses the `github.io` address of the repository. When you host the report somewhere else, add
+`--url https://example.com/costs/` to `report.mjs`.
+
 ### Which access do I need?
 
 | | GitHub App | PAT | OAuth user token |
 |---|---|---|---|
 | Agentic workflows, own AI workflows, AI security scan | yes | yes | yes |
 | Reviews: count, rounds and Actions minutes | yes | yes | yes |
-| Reviews: **AI Credits and model** | **no** | **no** | yes |
+| Reviews: **AI Credits, model and effort level** | **no** | **no** | yes |
 
 The cost of your own workflows, agentic workflows and the AI security scan is in the log or artifacts of
 the run. Copilot code review does not write its cost to the log: that only comes from the Copilot API
@@ -108,8 +143,8 @@ has 1,000 API calls an hour, shared with all other workflows in the repository.
 
 ### Add the review costs from your machine
 
-The workflow cannot read the cost of Copilot code reviews without a user token as a secret. You can add
-them from your own machine instead. In a clone of this repository, run:
+The workflow knows which reviews there were, but not what they cost. This adds the cost, model and effort level to the
+report that the workflow published. In a clone of the repository with that report, run:
 
 ```bash
 npm run publish-reviews -- --dry-run   # writes the report to site/, pushes nothing
@@ -179,12 +214,6 @@ Set what differs from the list prices, in US dollars. In GitHub Actions, put thi
 ```
 
 On your machine, add the same keys to `config.local.json`.
-
-## Use it as a skill
-
-The scripts are an agent skill in
-[.github/skills/copilot-cost-discovery](.github/skills/copilot-cost-discovery/SKILL.md). Copy that folder
-into another repository to ask Copilot about costs there.
 
 ## Development
 
