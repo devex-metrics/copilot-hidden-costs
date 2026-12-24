@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createVerify, generateKeyPairSync } from 'node:crypto';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -8,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { mergeRecords, options, parseWorkflows, useRepoName } from '../.github/skills/copilot-cost-discovery/discover.mjs';
 import { appJwt, resolveAuth } from '../.github/skills/copilot-cost-discovery/lib/auth.mjs';
 import { attributePullRequest, classifyPath, collectRepo, isSettled } from '../.github/skills/copilot-cost-discovery/lib/collect.mjs';
-import { createClient } from '../.github/skills/copilot-cost-discovery/lib/github.mjs';
+import { COPILOT, createClient, REST } from '../.github/skills/copilot-cost-discovery/lib/github.mjs';
 import { renderHtml } from '../.github/skills/copilot-cost-discovery/report.mjs';
 
 test('classifyPath knows the GitHub and gh-aw workflows', () => {
@@ -185,6 +186,56 @@ test('without an App the user token is used for everything', async () => {
 	assert.deepEqual(seen, ['Bearer gho_user', 'Bearer gho_user']);
 });
 
+test('a client sends its token to the exact origin it is for, and nothing to another one', async () => {
+	const seen = [];
+	let tokens = 0;
+	const fetchFn = async (url, { headers }) => {
+		seen.push([url, headers.Authorization]);
+		return Response.json([], { headers: { link: '<https://api.github.com.example.org/x?page=2>; rel="next"' } });
+	};
+	const client = only => createClient(async () => { tokens++; return 't'; }, { only, fetchFn, sleep: async () => {} });
+	const lookalikes = host => [
+		`https://${host}.example.org/x`, `https://${host}@example.org/x`, `https://${host}:x@example.org/x`,
+		`https://${host}:8443/x`, `http://${host}/x`, `https://example.org/${host}/`,
+	];
+	// `undefined` is a client without `only`: it must not be open to every host.
+	for (const only of [REST, COPILOT, undefined]) {
+		for (const url of [...lookalikes('api.github.com'), ...lookalikes('api.githubcopilot.com'), '//example.org/x', '\\\\example.org/x']) {
+			await assert.rejects(client(only).json(url), /only for/, `${only}: ${url}`);
+		}
+	}
+	await assert.rejects(client(undefined).json(`${COPILOT}/x`), /only for/);
+	assert.deepEqual([seen, tokens], [[], 0], 'refused before a token is read or a request is made');
+
+	await client(REST).json('/repos/o/r?a=b%2Fc');
+	await client(REST).json(`${REST}/x`);
+	await client(COPILOT).json(`${COPILOT}/x?page_size=1`);
+	// Pages are counted, so a `Link` header cannot send the client elsewhere.
+	await client(REST).all('/y');
+	assert.deepEqual(seen, [
+		[`${REST}/repos/o/r?a=b%2Fc`, 'Bearer t'], [`${REST}/x`, 'Bearer t'], [`${COPILOT}/x?page_size=1`, 'Bearer t'],
+		[`${REST}/y?per_page=100&page=1`, 'Bearer t'],
+	]);
+});
+
+test('a download follows a redirect to another host without the token', async () => {
+	const seen = [];
+	const serve = async handler => {
+		const server = http.createServer((req, res) => { seen.push([req.url, req.headers.authorization]); handler(res); });
+		await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+		return { server, origin: `http://127.0.0.1:${server.address().port}` };
+	};
+	const storage = await serve(res => res.end('the log'));
+	const api = await serve(res => res.writeHead(302, { location: `${storage.origin}/blob` }).end());
+	try {
+		const client = createClient(async () => 't', { only: api.origin });
+		assert.equal(await client.text(`${api.origin}/logs`), 'the log');
+		assert.deepEqual(seen, [['/logs', 'Bearer t'], ['/blob', undefined]]);
+	} finally {
+		for (const { server } of [api, storage]) { server.closeAllConnections(); server.close(); }
+	}
+});
+
 /** A fake GitHub with one PR, one Copilot review and its run. */
 const fakeGitHub = (task, isPrivate = false) => async url => {
 	const { pathname } = new URL(url);
@@ -202,8 +253,8 @@ const fakeGitHub = (task, isPrivate = false) => async url => {
 	return routes[pathname] ? Response.json(routes[pathname]) : new Response('', { status: 404 });
 };
 const collect = (fetchFn, withUser, extra) => {
-	const client = createClient(async () => 't', { fetchFn, sleep: async () => {} });
-	return collectRepo({ rest: client, userClient: withUser ? client : null, repo: 'o/r', since: '2026-12-08T00:00:00Z', now: Date.parse('2026-12-12T00:00:00Z'), ...extra });
+	const client = only => createClient(async () => 't', { only, fetchFn, sleep: async () => {} });
+	return collectRepo({ rest: client(REST), userClient: withUser ? client(COPILOT) : null, repo: 'o/r', since: '2026-12-08T00:00:00Z', now: Date.parse('2026-12-12T00:00:00Z'), ...extra });
 };
 
 test('a review is one record with cost from its task and minutes from its run', async () => {
@@ -271,10 +322,10 @@ test('the nightly scan keeps reviews that were added from a machine, without rea
 test('a throttled Copilot API is retried until it answers', async () => {
 	let calls = 0;
 	const fetchFn = async () => (++calls < 10 ? new Response('', { status: 429, headers: { 'retry-after': '1' } }) : Response.json({ ok: true }));
-	const client = createClient(async () => 't', { fetchFn, sleep: async () => {} });
-	assert.deepEqual(await client.json('https://api.githubcopilot.com/x'), { ok: true });
+	const client = only => createClient(async () => 't', { only, fetchFn, sleep: async () => {} });
+	assert.deepEqual(await client(COPILOT).json('https://api.githubcopilot.com/x'), { ok: true });
 	calls = 0;
-	await assert.rejects(client.json('/x'), { status: 429 });
+	await assert.rejects(client(REST).json('/x'), { status: 429 });
 });
 
 test('publicOnly refuses a private repository', async () => {
