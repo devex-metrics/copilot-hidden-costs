@@ -107,6 +107,17 @@ export function weekly(records, data, from, to) {
 	return weeks;
 }
 
+/**
+ * Sources to list in the chart legend, in the fixed `order`: `records` is not filtered on source,
+ * so the ones left out by the filter stay listed. The `selected` one is always there, even when it
+ * cost nothing, so the filter can be undone from the legend.
+ */
+export function legendSources(records, data, order, selected) {
+	const paid = new Set(records.filter(r => recordCost(r, data).usd > 0).map(r => r.kind));
+	return order.filter(kind => paid.has(kind) || kind === selected)
+		.map(kind => ({ kind, pressed: kind === selected, shown: !selected || kind === selected }));
+}
+
 export const average = values => (values.length ? values.reduce((a, b) => a + b, 0) / values.length : null);
 
 /** Least-squares line through equally spaced values; null below four points. */
