@@ -214,3 +214,11 @@ test('renderHtml keeps repository text out of the markup', () => {
 	assert.ok(html.includes('href="https://github.com/devops-actions/copilot-hidden-costs"'), 'links back to this repository');
 	assert.ok(!/^(import|export) /m.test(html), 'inlined script must be free of module syntax');
 });
+
+test('the page follows the browser theme unless one was chosen, and applies that before the first paint', () => {
+	const html = renderHtml({ generatedAt: '2026-12-17T00:00:00Z', repos: [], records: [], creditUsd: 0.01 });
+	assert.match(html, /<html lang="en">/, 'no theme is forced');
+	assert.match(html, /color-scheme: light dark;/);
+	const applied = html.indexOf('dataset.theme = theme');
+	assert.ok(applied > 0 && applied < html.indexOf('<body>'));
+});

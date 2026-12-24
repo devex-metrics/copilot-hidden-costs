@@ -58,13 +58,15 @@ export function renderHtml(data) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
 <link rel="icon" href="data:,">
 <title>Copilot hidden costs</title>
+<script>/* Before the first paint, so a chosen theme does not flash. */
+try { const theme = localStorage.getItem('copilot-hidden-costs-theme'); if (theme) document.documentElement.dataset.theme = theme; } catch { /* storage is blocked */ }</script>
 <style>
 ${lib('page.css')}</style>
 </head>
 <body>
 ${GITHUB_CORNER}
 <main>
-<div class="title"><h1>Copilot hidden costs</h1><a href="https://github.com/rajbos">Made with ❤️ by rajbos</a></div>
+<div class="title"><h1>Copilot hidden costs</h1><div id="title-tools"><a href="https://github.com/rajbos">Made with ❤️ by rajbos</a></div></div>
 <p class="sub">What GitHub Copilot spends on your repositories outside the editor. Updated ${escapeHtml(time)} UTC.${reviews} Raw data: <a href="cost-data.json">records</a>, <a href="rollups.json">totals</a>.</p>
 ${warnings.length ? `<div class="note"><b>⚠ Some data is missing</b><ul>${warnings.join('')}</ul></div>` : ''}
 <div id="app"><noscript>This report needs JavaScript. The raw data is linked above.</noscript></div>
