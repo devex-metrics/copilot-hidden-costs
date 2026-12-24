@@ -109,7 +109,17 @@ npm run publish-reviews
 
 This uses your `gh` login, only reads pull requests that changed since the last time, and pushes the result
 to `gh-pages`. The nightly workflow keeps these costs. Newer reviews show without a cost until you run it
-again, and the report says until when they were read. You need push access to this repository.
+again, and the report says until when they were read.
+
+- **It publishes without asking.** Everyone can see the result when the repository is public. It first says
+  where it publishes to, and which repositories it reads as which login. Private names are not printed.
+- **You need** push access to the repository, and a `gh-pages` branch that the workflow **Copilot cost report**
+  made. It checks this before it reads any review. Without push access, use `--dry-run`, or run the workflow in
+  your own fork and publish there from a clone of it.
+- **It reads** the repositories in the published report. To add more, list them under `repos` in
+  `config.local.json`, which git ignores, or pass another file with `--config`.
+- **Exit code 1** means that nothing was published, or that some reviews could not be read. What could be
+  read is still published. The last message says which.
 
 To run it every day on Windows, run this once in PowerShell, in a clone that you keep. It catches up when
 the machine was off:
