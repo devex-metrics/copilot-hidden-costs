@@ -121,6 +121,99 @@ export function effortSequence(records) {
 	return steps.map(s => (s.count > 1 ? `${s.name} ×${s.count}` : s.name)).join(', ');
 }
 
+/**
+ * One entry per pull request with a Copilot code review, its reviews in order. `usd` is the AI cost of
+ * the `known` reviews only, and null when none of them has a known cost.
+ */
+export function reviewTimeline(records, data) {
+	const pulls = new Map();
+	for (const record of records) {
+		if (record.kind !== 'code-review' || record.pr === null) continue;
+		const key = prKey(record);
+		if (!pulls.has(key)) pulls.set(key, { key, repo: record.repo, pr: record.pr, title: record.prTitle, reviews: [] });
+		pulls.get(key).reviews.push(record);
+	}
+	return [...pulls.values()].map(pull => {
+		const reviews = pull.reviews.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+		const priced = reviews.filter(r => r.aic !== null);
+		const usd = priced.length ? priced.reduce((sum, r) => sum + r.aic, 0) * data.creditUsd : null;
+		return { ...pull, reviews, known: priced.length, last: reviews.at(-1).createdAt, usd };
+	});
+}
+
+/** Orders for the timeline. Pull requests without a known cost come last, not first as if they were free. */
+export const TIMELINE_ORDERS = {
+	cost: (a, b) => (b.usd ?? -1) - (a.usd ?? -1) || b.reviews.length - a.reviews.length,
+	reviews: (a, b) => b.reviews.length - a.reviews.length || (b.usd ?? -1) - (a.usd ?? -1),
+	newest: (a, b) => b.last.localeCompare(a.last),
+};
+
+/** The findings need this many runs with a known cost: a share of three reviews says nothing. */
+export const FINDING_MIN = 10;
+
+/**
+ * Up to three plain sentences about the records, most telling first. In `parts`, every second entry is a
+ * figure to stress. `pull` is the pull request a sentence is about. Only known costs count, and a
+ * sentence is left out when there is too little data behind it.
+ */
+export function findings(records, data) {
+	const money = v => `$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+	const percentage = v => `${Math.round(100 * v)}%`;
+	const found = [];
+	const reviews = records.filter(r => r.kind === 'code-review');
+	const priced = reviews.filter(r => r.aic !== null);
+	const enough = priced.length >= FINDING_MIN;
+
+	const max = enough ? reviewChoices(reviews, data).levels.find(g => g.level === 'max') : null;
+	if (max?.known >= 3 && max.reviewShare < 0.5 && max.costShare >= 1.5 * max.reviewShare) {
+		found.push({ id: 'max', parts: ['', percentage(max.costShare), ' of the review cost came from ', percentage(max.reviewShare), ' of the reviews: the ones at effort level Max.'] });
+	}
+
+	const [pull] = reviewTimeline(reviews, data)
+		.filter(p => p.known === p.reviews.length && p.known >= 3 && p.usd >= 0.01)
+		.sort(TIMELINE_ORDERS.cost);
+	if (pull) found.push({ id: 'pull', pull: { repo: pull.repo, pr: pull.pr }, parts: ['One pull request was reviewed ', `${pull.known} times`, ' for ', money(pull.usd), '.'] });
+
+	const spread = (list, one, many) => {
+		const costs = list.map(r => r.aic * data.creditUsd).sort((a, b) => a - b);
+		const median = (costs[(costs.length - 1) >> 1] + costs[costs.length >> 1]) / 2;
+		if (costs.at(-1) < 3 * median || median < 0.01) return;
+		found.push({ id: 'spread', parts: [`The most expensive ${one} cost `, money(costs.at(-1)), `. Half of the ${many} cost `, money(median), ' or less.'] });
+	};
+	const runs = records.filter(r => r.aic !== null && !isIdle(r));
+	if (enough) spread(priced, 'review', 'reviews');
+	else if (!priced.length && runs.length >= FINDING_MIN) spread(runs, 'run', 'runs');
+	return found;
+}
+
+/**
+ * Where to cut the axis when one value dwarfs the rest, or null when nothing needs cutting. Only a single
+ * value above three times the next one is cut; the chart has to mark that column and print its value.
+ */
+export function axisCut(values) {
+	const [first, second, third] = [...values].sort((a, b) => b - a);
+	return third > 0 && first > 3 * second ? second * 1.5 : null;
+}
+
+/** Filters from a query string. Anything that is not in `allowed` (an array per filter) is ignored. */
+export function filtersFromQuery(query, allowed) {
+	const params = new URLSearchParams(query);
+	const one = (name, fallback) => (allowed[name].includes(params.get(name)) ? params.get(name) : fallback);
+	const source = (params.get('source') ?? '').split(',').filter(kind => allowed.source.includes(kind));
+	return { period: one('period', 'all'), repo: one('repo', ''), model: one('model', ''), source: [...new Set(source)] };
+}
+
+/** `query` with these filters in it: defaults are left out and other parameters are kept. */
+export function queryFromFilters(query, { period, repo, model, source }) {
+	const params = new URLSearchParams(query);
+	const values = { period: period === 'all' ? '' : period, repo, source: [...source].join(','), model };
+	for (const [name, value] of Object.entries(values)) {
+		if (value) params.set(name, value); else params.delete(name);
+	}
+	const text = params.toString().replaceAll('%2F', '/').replaceAll('%2C', ',');
+	return text ? `?${text}` : '';
+}
+
 /** AI Credits per model; a run that used several models is split over them. */
 export function byModel(records, data) {
 	const groups = new Map();
@@ -161,7 +254,7 @@ export function weekly(records, data, from, to) {
 			kinds[record.kind] = (kinds[record.kind] ?? 0) + cost;
 		}
 		const prs = pricedPrs(list);
-		weeks.push({ start, usd, kinds, prs, perPr: prs ? prUsd / prs : null, partial: t < Date.parse(from) || t + WEEK > Date.parse(to) });
+		weeks.push({ start, usd, kinds, prs, unknown: list.filter(r => r.aic === null).length, perPr: prs ? prUsd / prs : null, partial: t < Date.parse(from) || t + WEEK > Date.parse(to) });
 	}
 	return weeks;
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { byModel, forecast, group, legendSources, linearTrend, missingCost, pricedPrs, recordCost, weekly, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
+import { axisCut, byModel, filtersFromQuery, findings, forecast, group, legendSources, linearTrend, missingCost, pricedPrs, queryFromFilters, recordCost, reviewTimeline, TIMELINE_ORDERS, weekly, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
 
 const data = {
 	generatedAt: '2026-12-17T00:00:00Z',
@@ -86,4 +86,63 @@ test('forecast adds cost per PR x PRs per week and other weekly cost', () => {
 	// 15 days left in December.
 	assert.ok(Math.abs(f.projected - (5 + (15 / 7) * 2.5)) < 1e-9);
 	assert.equal(f.lowConfidence, true);
+});
+
+const reviews = (count, over) => Array.from({ length: count }, (_, i) => record({ createdAt: `2026-12-10T10:${String(i).padStart(2, '0')}:00Z`, review: { level: 'balanced' }, ...over }));
+const sentences = list => Object.fromEntries(findings(list, data).map(f => [f.id, f.parts.join('')]));
+
+test('findings are sentences about reviews with a known cost', () => {
+	const list = [...reviews(9), ...reviews(3, { pr: 2, aic: 900, review: { level: 'max' } }), ...reviews(20, { pr: 3, aic: null })];
+	assert.deepEqual(sentences(list), {
+		max: '75% of the review cost came from 25% of the reviews: the ones at effort level Max.',
+		pull: 'One pull request was reviewed 3 times for $27.00.',
+		spread: 'The most expensive review cost $9.00. Half of the reviews cost $1.00 or less.',
+	});
+	assert.deepEqual(findings(list, data).find(f => f.id === 'pull').pull, { repo: 'o/pub', pr: 2 });
+});
+
+test('findings are left out when there is too little data or nothing stands out', () => {
+	assert.deepEqual(findings([], data), []);
+	assert.deepEqual(findings([record({ aic: null })], data), []);
+	assert.deepEqual(sentences(reviews(2, { aic: 5000, review: { level: 'max' } })), {});
+	// All the same level and price: only the number of rounds is worth telling.
+	assert.deepEqual(Object.keys(sentences(reviews(12, { review: { level: 'max' } }))), ['pull']);
+});
+
+test('no total is given for a pull request with a review of unknown cost', () => {
+	assert.equal(sentences([...reviews(5), record({ aic: null })]).pull, undefined);
+});
+
+test('findings fall back to other runs without reviews', () => {
+	const runs = [...reviews(10, { kind: 'agentic-workflow', pr: null }), record({ kind: 'agentic-workflow', pr: null, aic: 1000 })];
+	assert.deepEqual(sentences(runs), { spread: 'The most expensive run cost $10.00. Half of the runs cost $1.00 or less.' });
+});
+
+test('reviewTimeline keeps reviews in order and unknown costs unknown', () => {
+	const list = reviewTimeline([
+		record({ createdAt: '2026-12-11T00:00:00Z', aic: null }), record({ createdAt: '2026-12-10T00:00:00Z' }),
+		record({ pr: 2, aic: null, createdAt: '2026-12-12T00:00:00Z' }), record({ pr: 3, kind: 'agentic-workflow' }), record({ pr: null }),
+	], data);
+	assert.deepEqual(list.map(p => [p.pr, p.reviews.map(r => r.aic), p.known, p.usd]), [[1, [100, null], 1, 1], [2, [null], 0, null]]);
+	assert.deepEqual([...list].sort(TIMELINE_ORDERS.cost).map(p => p.pr), [1, 2]);
+	assert.deepEqual([...list].sort(TIMELINE_ORDERS.newest).map(p => p.pr), [2, 1]);
+});
+
+test('the axis is only cut for one value far above the rest', () => {
+	assert.equal(axisCut([10, 900, 20, 5]), 30);
+	assert.equal(axisCut([10, 50, 20, 5]), null);
+	assert.equal(axisCut([900, 850, 5]), null);
+	assert.equal(axisCut([900, 0, 5]), null, 'two weeks with a cost need no cut');
+	assert.equal(axisCut([]), null);
+});
+
+test('filters survive a round trip through the URL and unknown values are ignored', () => {
+	const allowed = { period: ['all', '30'], repo: ['', 'o/a&b'], model: ['', 'm+1'], source: ['code-review', 'cloud-agent'] };
+	const none = { period: 'all', repo: '', model: '', source: [] };
+	const chosen = { period: '30', repo: 'o/a&b', model: 'm+1', source: ['cloud-agent', 'code-review'] };
+	const query = queryFromFilters('?ref=x', chosen);
+	assert.equal(query, '?ref=x&period=30&repo=o/a%26b&source=cloud-agent,code-review&model=m%2B1');
+	assert.deepEqual(filtersFromQuery(query, allowed), chosen);
+	assert.equal(queryFromFilters(query, none), '?ref=x');
+	assert.deepEqual(filtersFromQuery('?period=__proto__&repo=%3Cimg%3E&model=x&source=evil,cloud-agent,cloud-agent&%ZZ', allowed), { ...none, source: ['cloud-agent'] });
 });
