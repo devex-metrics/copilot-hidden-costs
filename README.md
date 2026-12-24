@@ -33,24 +33,39 @@ A link to the report shows an image of your own reviews in chat apps. That image
 In GitHub Actions the report uses the `github.io` address of the repository. When you host it somewhere else, add
 `--url https://example.com/costs/` to `report.mjs`.
 
+To keep your settings, copy [config.example.json](config.example.json) to `config.local.json` and put your
+own repositories in it. Git ignores that file. Then run:
+
+```bash
+npm run discover
+npm run report
+```
+
+`workflows` lists [your own AI workflows](#compare-with-your-own-ai-review-workflow); leave it empty if you have
+none. Per setting, a flag wins over an environment variable, and that wins over the file.
+
 ## Run it in GitHub Actions
 
 [cost-report.yml](.github/workflows/cost-report.yml) runs every night and on demand. It publishes the
 report to the `gh-pages` branch, which also stores the history.
 
-1. Set the repositories in [config.json](config.json), or in the variable `COPILOT_COST_REPOS`.
+1. Under **Settings > Secrets and variables > Actions > Variables**, set `COPILOT_COST_REPOS`. Without repositories the
+   workflow fails before it scans anything.
 2. Configure access, see below.
 3. Run the workflow **Copilot cost report** once. It creates the `gh-pages` branch.
 4. Under **Settings > Pages**, choose **Deploy from a branch** and `gh-pages`.
 
 | Setting | Type | Use |
 |---|---|---|
-| `COPILOT_COST_REPOS` | variable | Repositories, comma separated: `owner/name` or `owner/*`. Overrides `config.json` |
+| `COPILOT_COST_REPOS` | variable | Repositories, comma separated: `owner/name` or `owner/*`. Required, unless you only set `COPILOT_COST_WORKFLOWS` |
 | `COPILOT_COST_WORKFLOWS` | variable | Your own AI workflows, comma separated: `owner/repo/.github/workflows/review.yml` |
+| `COPILOT_COST_PRICES` | variable | Other prices than the list prices, [as JSON](#use-other-prices) |
 | `COPILOT_COST_APP_ID` | variable | GitHub App ID or client ID |
 | `COPILOT_COST_APP_PRIVATE_KEY` | secret | Private key of the App |
 | `COPILOT_COST_TOKEN` | secret | User token. With an App it is only used for the Copilot API, which does not accept a PAT |
 | `COPILOT_COST_ALLOW_PRIVATE` | variable | `true` to include private repositories |
+
+Pull requests build the report as an artifact. They get no App or token and only scan the repository they are in.
 
 ### Which access do I need?
 
@@ -103,7 +118,17 @@ npm run publish-reviews
 
 This uses your `gh` login, only reads pull requests that changed since the last time, and pushes the result
 to `gh-pages`. The nightly workflow keeps these costs. Newer reviews show without a cost until you run it
-again, and the report says until when they were read. You need push access to this repository.
+again, and the report says until when they were read.
+
+- **It publishes without asking.** Everyone can see the result when the repository is public. It first says
+  where it publishes to, and which repositories it reads as which login. Private names are not printed.
+- **You need** push access to the repository, and a `gh-pages` branch that the workflow **Copilot cost report**
+  made. It checks this before it reads any review. Without push access, use `--dry-run`, or run the workflow in
+  your own fork and publish there from a clone of it.
+- **It reads** the repositories in the published report. To add more, list them under `repos` in
+  `config.local.json`, which git ignores, or pass another file with `--config`.
+- **Exit code 1** means that nothing was published, or that some reviews could not be read. What could be
+  read is still published. The last message says which.
 
 To run it every day on Windows, run this once in PowerShell, in a clone that you keep. It catches up when
 the machine was off:
@@ -140,10 +165,20 @@ that use a Copilot token are found without listing them. If they report no cost,
 - GitHub deletes logs and artifacts after the retention period, 90 days by default. The first scan cannot
   look back further for costs that are stored there. Later scans keep what was already found.
 - Prices are list prices: $0.01 per AI Credit, and Actions minutes at the rate for standard hosted
-  runners in private repositories. Credits and minutes included in your plan are not subtracted. Set
-  `creditUsd` and `actionsMinuteUsd` in `config.json` to use other prices.
+  runners in private repositories. Credits and minutes included in your plan are not subtracted. You can
+  [use other prices](#use-other-prices).
 - Copilot in the IDE, chat and the CLI on a developer's machine is not included. GitHub does not link
   that to a repository.
+
+### Use other prices
+
+Set what differs from the list prices, in US dollars. In GitHub Actions, put this in the variable `COPILOT_COST_PRICES`:
+
+```json
+{ "creditUsd": 0.01, "actionsMinuteUsd": { "linux": 0.006, "windows": 0.01, "macos": 0.062 } }
+```
+
+On your machine, add the same keys to `config.local.json`.
 
 ## Use it as a skill
 

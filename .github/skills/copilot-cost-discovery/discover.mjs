@@ -13,6 +13,7 @@ const HELP = `Usage: node discover.mjs --repo owner/name [--repo owner/*] [optio
   --workflows <csv>           own AI workflows that print the usage block, as
                               owner/repo/path/to/workflow.yml,... (or env COPILOT_COST_WORKFLOWS)
   --config <file>             JSON: { "repos": [], "workflows": [], "days": 90 }
+                              (default config.local.json, when it exists)
   --days <n>                  look back this many days (default 90)
   --since <YYYY-MM-DD>        look back to this day instead
   --out <file>                output JSON (default data/cost-data.json)
@@ -22,7 +23,17 @@ const HELP = `Usage: node discover.mjs --repo owner/name [--repo owner/*] [optio
   --app-id <id>               GitHub App id or client id (or env COPILOT_COST_APP_ID)
   --app-private-key-file <f>  App private key (or env COPILOT_COST_APP_PRIVATE_KEY)
   --credit-usd <n>            price of one AI Credit (default 0.01)
+
+Flags win over environment variables, and those win over the configuration file. The variable
+COPILOT_COST_PRICES sets prices as JSON: { "creditUsd": 0.01, "actionsMinuteUsd": { "linux": 0.006 } }
 `;
+
+const LOCAL_CONFIG = 'config.local.json';
+const ACTIONS_MINUTE_USD = { linux: 0.006, windows: 0.01, macos: 0.062 };
+const NO_REPOS = `No repositories configured. Set them in one of these ways:
+  - pass --repo owner/name
+  - copy config.example.json to ${LOCAL_CONFIG} and list them there
+  - set the variable COPILOT_COST_REPOS (in GitHub Actions: a repository variable)`;
 
 const REPO = /^[\w.-]+\/(?:[\w.-]+|\*)$/;
 
@@ -40,7 +51,26 @@ export function parseWorkflows(entries) {
 	return byRepo;
 }
 
-export function options(argv, env = process.env) {
+function parseSettings(text, source) {
+	let settings;
+	try {
+		settings = JSON.parse(text.replace(/^\uFEFF/, ''));
+	} catch (error) {
+		throw new Error(`${source} is not valid JSON: ${error.message}`);
+	}
+	if (settings === null || typeof settings !== 'object' || Array.isArray(settings)) throw new Error(`${source} must be a JSON object`);
+	return settings;
+}
+
+/** An explicitly named file must exist; the default one is optional. */
+function readConfig(file, localConfig) {
+	if (file === undefined && !fs.existsSync(localConfig)) return {};
+	const name = file ?? localConfig;
+	if (!fs.existsSync(name)) throw new Error(`Configuration file not found: "${name}"`);
+	return parseSettings(fs.readFileSync(name, 'utf8'), name);
+}
+
+export function options(argv, env = process.env, localConfig = LOCAL_CONFIG) {
 	const { values } = parseArgs({
 		args: argv,
 		options: {
@@ -59,7 +89,9 @@ export function options(argv, env = process.env) {
 			help: { type: 'boolean', short: 'h' },
 		},
 	});
-	const config = values.config ? JSON.parse(fs.readFileSync(values.config, 'utf8')) : {};
+	if (values.help) return values;
+	const config = readConfig(values.config, localConfig);
+	const prices = env.COPILOT_COST_PRICES?.trim() ? parseSettings(env.COPILOT_COST_PRICES, 'COPILOT_COST_PRICES') : {};
 	const fromEnv = (env.COPILOT_COST_REPOS ?? '').split(/[\s,]+/).filter(Boolean);
 	const repos = values.repo?.length ? values.repo : fromEnv.length ? fromEnv : config.repos ?? [];
 	for (const repo of repos) {
@@ -68,12 +100,19 @@ export function options(argv, env = process.env) {
 	const csv = text => text.split(/[,\n]+/).map(t => t.trim()).filter(Boolean);
 	const workflows = parseWorkflows(csv(values.workflows || env.COPILOT_COST_WORKFLOWS || '').length
 		? csv(values.workflows || env.COPILOT_COST_WORKFLOWS) : config.workflows ?? []);
+	if (repos.length === 0 && workflows.size === 0) throw new Error(NO_REPOS);
 	const days = Number(values.days ?? config.days ?? 90);
 	if (!Number.isInteger(days) || days < 1) throw new Error('--days must be a positive whole number');
 	const since = values.since ?? new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
 	if (!/^\d{4}-\d{2}-\d{2}$/.test(since) || Number.isNaN(Date.parse(since))) throw new Error('--since must be YYYY-MM-DD');
-	const creditUsd = Number(values['credit-usd'] ?? config.creditUsd ?? 0.01);
-	if (!(creditUsd >= 0)) throw new Error('--credit-usd must be a number');
+	const creditUsd = Number(values['credit-usd'] ?? prices.creditUsd ?? config.creditUsd ?? 0.01);
+	if (!(creditUsd >= 0)) throw new Error('The price of an AI Credit (--credit-usd or creditUsd) must be a number');
+	const actionsMinuteUsd = { ...ACTIONS_MINUTE_USD, ...config.actionsMinuteUsd, ...prices.actionsMinuteUsd };
+	for (const [os, price] of Object.entries(actionsMinuteUsd)) {
+		if (!Object.hasOwn(ACTIONS_MINUTE_USD, os) || typeof price !== 'number' || price < 0) {
+			throw new Error('actionsMinuteUsd must have a number for linux, windows or macos');
+		}
+	}
 	const out = values.out ?? 'data/cost-data.json';
 	return {
 		...values,
@@ -83,7 +122,7 @@ export function options(argv, env = process.env) {
 		merge: values.merge ?? out,
 		workflows,
 		creditUsd,
-		actionsMinuteUsd: { linux: 0.006, windows: 0.01, macos: 0.062, ...config.actionsMinuteUsd },
+		actionsMinuteUsd,
 	};
 }
 
@@ -155,7 +194,6 @@ export function mergeRecords(previous, current) {
 export async function main(argv, log = message => process.stderr.write(`${message}\n`)) {
 	const opts = options(argv);
 	if (opts.help) { process.stdout.write(HELP); return; }
-	if (opts.repos.length === 0 && opts.workflows.size === 0) throw new Error(`No repositories given.\n\n${HELP}`);
 	const auth = resolveAuth(opts);
 	log(`Authentication: ${auth.mode}`);
 	let previous = readPrevious(opts.merge);

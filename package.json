@@ -7,7 +7,7 @@
   "license": "MIT",
   "engines": { "node": ">=22" },
   "scripts": {
-    "discover": "node .github/skills/copilot-cost-discovery/discover.mjs --config config.json",
+    "discover": "node .github/skills/copilot-cost-discovery/discover.mjs",
     "report": "node .github/skills/copilot-cost-discovery/report.mjs",
     "publish-reviews": "node .github/skills/copilot-cost-discovery/publish-reviews.mjs",
     "test": "node --test"
