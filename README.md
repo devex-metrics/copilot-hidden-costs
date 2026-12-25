@@ -75,7 +75,8 @@ this file: it uses the repository variables below.
 
 [cost-report.yml](.github/workflows/cost-report.yml) runs every night and on demand. It finds the AI runs and reviews,
 and publishes the report to the `gh-pages` branch, which also stores the history. The reviews show without a cost until
-you [add it from your machine](#add-the-review-costs-from-your-machine).
+you [add it from your machine](#add-the-review-costs-from-your-machine). A merge that changes the page
+publishes it again with the data it already has.
 
 1. Fork this repository, with **Copy the `main` branch only** selected. Otherwise your report starts with our data.
    Then open **Copilot cost report** in the **Actions** tab and enable it: GitHub turns nightly runs off in a fork.
