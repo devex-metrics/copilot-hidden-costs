@@ -2,6 +2,7 @@ name: Copilot cost report
 
 # Discovers the Copilot spend of the configured repositories, renders the HTML report and
 # publishes both to the gh-pages branch. Pull requests only build the report as an artifact.
+# A merge that changes the page publishes it again from the stored data, without a new scan.
 #
 # Settings, see README.md:
 #   variables  COPILOT_COST_REPOS, COPILOT_COST_WORKFLOWS, COPILOT_COST_PRICES, COPILOT_COST_APP_ID,
@@ -21,6 +22,12 @@ on:
         default: '90'
         type: string
   pull_request:
+  push:
+    branches: [main]
+    paths:
+      - .github/skills/copilot-cost-discovery/report.mjs
+      - .github/skills/copilot-cost-discovery/lib/**
+      - .github/workflows/cost-report.yml
 
 permissions:
   contents: read
@@ -32,6 +39,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    outputs:
+      rendered: ${{ steps.render.outcome == 'success' }}
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
@@ -47,6 +56,7 @@ jobs:
           node-version: 22
 
       - name: Restore the history from gh-pages
+        id: history
         run: |
           mkdir -p data
           # Fail on a network error: starting without history would overwrite it.
@@ -54,10 +64,12 @@ jobs:
             git fetch --depth 1 origin gh-pages
             if git cat-file -e FETCH_HEAD:cost-data.json; then
               git show FETCH_HEAD:cost-data.json > data/cost-data.json
+              echo "found=true" >> "$GITHUB_OUTPUT"
             fi
           fi
 
       - name: Discover costs
+        if: github.event_name != 'push'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           # Pull requests run changed code, so they never get the configured credentials.
@@ -85,10 +97,14 @@ jobs:
           if [ "$ALLOW_PRIVATE" != "true" ]; then args+=(--public-only); fi
           node .github/skills/copilot-cost-discovery/discover.mjs "${args[@]}"
 
+      # Without stored data, such as in a new fork, a push has nothing to render.
       - name: Render the report
+        id: render
+        if: github.event_name != 'push' || steps.history.outputs.found == 'true'
         run: node .github/skills/copilot-cost-discovery/report.mjs --in data/cost-data.json --out site
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.render.outcome == 'success'
         with:
           name: cost-report
           path: site
@@ -96,7 +112,9 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    if: >-
+      github.event_name != 'pull_request' && needs.build.outputs.rendered == 'true' &&
+      github.ref_name == github.event.repository.default_branch
     needs: build
     runs-on: ubuntu-latest
     permissions:
