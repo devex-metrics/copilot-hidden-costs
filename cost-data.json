@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-24T11:46:34.983Z",
- "since": "2026-09-25T00:00:00Z",
+ "generatedAt": "2026-12-25T11:41:41.450Z",
+ "since": "2026-09-26T00:00:00Z",
  "authMode": "app",
  "creditUsd": 0.01,
  "actionsMinuteUsd": {
@@ -44,6 +44,108 @@
   }
  ],
  "records": [
+  {
+   "id": "run:51745729584",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "runId": 51745729584,
+   "pr": 3251,
+   "prTitle": "chore(desktop): remove the unused DesktopSharePlatform type",
+   "createdAt": "2026-12-25T07:14:46Z",
+   "status": "success",
+   "aic": null,
+   "models": [],
+   "costSource": "none",
+   "reason": "no-usage-reported",
+   "workflow": "GitHub Advanced Security",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 4,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51745729584"
+  },
+  {
+   "id": "run:51745721705",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "custom-workflow",
+   "runId": 51745721705,
+   "pr": 3251,
+   "prTitle": "chore(desktop): remove the unused DesktopSharePlatform type",
+   "createdAt": "2026-12-25T07:14:42Z",
+   "status": "success",
+   "aic": 7.6651,
+   "models": [
+    {
+     "model": "claude-sonnet-5.5",
+     "effort": "medium",
+     "aic": 7.6651,
+     "input": 112186,
+     "output": 1164,
+     "cacheRead": 89770,
+     "cacheWrite": 22404
+    }
+   ],
+   "costSource": "usage-log",
+   "reason": null,
+   "workflow": "PR Risk Review",
+   "event": "pull_request",
+   "attempt": 1,
+   "actionsMinutes": 2,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51745721705",
+   "modelCallChecked": true
+  },
+  {
+   "id": "run:51709232825",
+   "repo": "rajbos/Jarvis",
+   "kind": "agentic-workflow",
+   "runId": 51709232825,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-25T02:26:06Z",
+   "status": "success",
+   "aic": 107.50109,
+   "models": [
+    {
+     "model": "claude-sonnet-5",
+     "effort": null,
+     "aic": 107.50109,
+     "input": 28013,
+     "output": 20422,
+     "cacheRead": 2315787,
+     "cacheWrite": 140643
+    }
+   ],
+   "costSource": "usage-artifact",
+   "reason": null,
+   "workflow": "Repository Quality Improver",
+   "event": "schedule",
+   "attempt": 1,
+   "actionsMinutes": 12,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/Jarvis/actions/runs/51709232825"
+  },
+  {
+   "id": "run:51685793228",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "custom-workflow",
+   "runId": 51685793228,
+   "pr": 3249,
+   "prTitle": "build(deps-dev): Bump electron from 45.7.0 to 45.8.0 in /desktop in the minor-and-patch-updates group",
+   "createdAt": "2026-12-24T23:23:50Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "PR Risk Review",
+   "event": "pull_request",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51685793228",
+   "modelCallChecked": true
+  },
   {
    "id": "run:51575157364",
    "repo": "rajbos/ai-engineering-fluency",
@@ -110425,5 +110527,6 @@
    "runnerOs": "linux",
    "url": "https://github.com/rajbos/Jarvis/actions/runs/35948072669"
   }
- ]
+ ],
+ "pageUrl": "https://devex-metrics.github.io/copilot-hidden-costs/"
 }
