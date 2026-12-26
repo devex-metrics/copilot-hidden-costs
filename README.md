@@ -182,7 +182,8 @@ Remove it with `Unregister-ScheduledTask -TaskName 'Copilot review costs'`.
 
 A GitHub Pages site is public unless your plan supports access control, and so are the logs and
 artifacts of a public repository. The workflow therefore skips private repositories, and `publish-reviews` skips
-those that are not in the published report. To include them,
+those that are not in the published report. A repository that was made private later is also removed from the
+data that was already stored, but the history of the `gh-pages` branch still has it. To include private repositories,
 run this from a private copy, check who can see its Pages site, and then set
 `COPILOT_COST_ALLOW_PRIVATE` to `true`.
 

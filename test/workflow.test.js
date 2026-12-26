@@ -60,8 +60,12 @@ test('calledNoModel only says so when nothing that ran can have called a model',
 	assert.equal(calledNoModel([gate], null), false, 'the workflow file could not be judged');
 });
 
-/** Runs 1 (gate said no), 2 (model called, no usage printed) and 3 (no jobs) of one workflow. */
-async function scan({ previous, source = SOURCE } = {}) {
+/**
+ * Runs 1 (gate said no), 2 (model called, no usage printed) and 3 (no jobs) of one workflow.
+ * @param versions the workflow file per commit, where it differs from `source`; null when it did not exist
+ * @param commits commits on the default branch that changed the workflow file, newest first
+ */
+async function scan({ previous, source = SOURCE, versions = {}, commits = [], log = 'nothing' } = {}) {
 	const calls = [];
 	const jobs = {
 		1: [ran(step('Check contributor')), { conclusion: 'skipped', steps: [] }],
@@ -70,15 +74,20 @@ async function scan({ previous, source = SOURCE } = {}) {
 	};
 	const run = id => ({ id, status: 'completed', conclusion: 'success', event: 'pull_request', created_at: '2026-12-01T10:00:00Z', head_branch: 'b', head_sha: 's', html_url: 'https://github.com/o/r' });
 	const fetchFn = async url => {
-		const { pathname } = new URL(url);
+		const { pathname, searchParams } = new URL(url);
 		calls.push(pathname);
 		const id = /runs\/(\d+)\/jobs$/.exec(pathname)?.[1];
 		if (id) return Response.json({ jobs: jobs[id] });
-		if (pathname.endsWith('/logs')) return new Response('nothing');
-		if (pathname.includes('/contents/')) return source === null ? new Response('', { status: 404 }) : new Response(source);
+		if (pathname.endsWith('/logs')) return new Response(log);
+		if (pathname.includes('/contents/')) {
+			const ref = searchParams.get('ref');
+			const file = ref in versions ? versions[ref] : source;
+			return file === null ? new Response('', { status: 404 }) : new Response(file);
+		}
 		const routes = {
 			'/repos/o/r': { private: false },
 			'/repos/o/r/pulls': [],
+			'/repos/o/r/commits': commits.map(([sha, date]) => ({ sha, commit: { committer: { date } } })),
 			'/repos/o/r/actions/workflows': { workflows: [{ id: 9, name: 'Review', path: '.github/workflows/review.yml', state: 'active' }] },
 			'/repos/o/r/actions/workflows/9/runs': { workflow_runs: [run(1), run(2), run(3)] },
 		};
@@ -112,4 +121,25 @@ test('stored runs without a cost are checked once, without reading their logs ag
 test('without the workflow file only a run without jobs is known to have called no model', async () => {
 	const { results } = await scan({ source: null });
 	assert.deepEqual(results.map(r => r[1]), [null, null, 0]);
+});
+
+/** The gate step of an older version of the workflow, which did call a model. */
+const OLDER = SOURCE.replace('        run: echo ok', '        run: npx @github/copilot -p hi');
+const usageLog = 'Copilot usage:\n  total: 1 input, 1 output, 0 cache-read, 0 cache-write, 2.5 AI credits\n';
+
+test('a run is judged by the workflow file of its own commit, not by the one of today', async () => {
+	assert.notEqual(OLDER, SOURCE);
+	const { results, logCalls } = await scan({ versions: { s: OLDER }, log: usageLog });
+	assert.deepEqual(results, [[1, 2.5, 'usage-log', null], [2, 2.5, 'usage-log', null], [3, 0, 'no-model-call', null]]);
+	assert.equal(logCalls, 2);
+	assert.deepEqual((await scan({ versions: { s: OLDER } })).results[0], [1, null, 'none', 'no-usage-reported']);
+	assert.deepEqual((await scan({ versions: { s: null } })).results[0], [1, null, 'none', 'no-usage-reported'], 'no file at that commit');
+});
+
+test('a run is also judged by the file that was on the default branch at that time', async () => {
+	const versions = { old: OLDER };
+	const at = commits => scan({ versions, commits }).then(({ results }) => results[0][2]);
+	assert.equal(await at([['new', '2026-12-05T00:00:00Z'], ['old', '2026-11-01T00:00:00Z']]), 'none');
+	assert.equal(await at([['new', '2026-11-20T00:00:00Z'], ['old', '2026-11-01T00:00:00Z']]), 'no-model-call');
+	assert.equal(await at([['old', '2026-12-05T00:00:00Z']]), 'no-model-call', 'a later change says nothing about the run');
 });
