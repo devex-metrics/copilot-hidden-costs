@@ -504,3 +504,90 @@ test('a workflow that runs the Copilot CLI with GH_TOKEN is found without config
 	assert.deepEqual(await scan('copilot -p hi'), [5]);
 	assert.deepEqual(await scan('gh pr edit 1 --add-reviewer copilot'), []);
 });
+
+/** Scans one run of a workflow that GitHub adds itself. `copilot` answers the Copilot API by path. */
+async function dynamicRun(path, { log = '', jobs = [job(1)], copilot = {}, user = true, previous } = {}) {
+	const calls = [];
+	const { records } = await collect(async url => {
+		const { origin, pathname } = new URL(url);
+		calls.push(pathname);
+		if (origin === COPILOT) {
+			if (copilot[pathname] === 500) return new Response('', { status: 400 });
+			return copilot[pathname] ? Response.json(copilot[pathname]) : new Response('', { status: 404 });
+		}
+		if (pathname.endsWith('/logs')) return log === null ? new Response('', { status: 410 }) : new Response(log);
+		const routes = {
+			'/repos/o/r': { private: false },
+			'/repos/o/r/pulls': [],
+			'/repos/o/r/actions/workflows': { workflows: [{ id: 9, name: 'Dynamic', path, state: 'active' }] },
+			'/repos/o/r/actions/workflows/9/runs': { workflow_runs: [{ id: 7, status: 'completed', conclusion: 'success', event: 'dynamic', created_at: '2026-12-08T10:00:00Z', head_branch: 'b', head_sha: 's', html_url: 'u' }] },
+			'/repos/o/r/actions/runs/7/jobs': { jobs },
+		};
+		return routes[pathname] ? Response.json(routes[pathname]) : new Response('', { status: 404 });
+	}, user, { previous: new Map((previous ?? []).map(r => [r.id, r])) });
+	return { record: records[0], records, calls };
+}
+const SESSION = '6c07a900-3d67-4786-bec5-c1e52f87fa5d';
+const OTHER = '11111111-3d67-4786-bec5-c1e52f87fa5d';
+const AGENT = 'dynamic/copilot-swe-agent/copilot';
+const agentLog = `x   COPILOT_AGENT_SESSION_ID: ${SESSION}\nx   COPILOT_AGENT_RESUME_SESSION_ID: \nx   COPILOT_AGENT_SESSION_ID: ${SESSION}\n`;
+const agentApi = (usage, over) => ({
+	[`/agents/sessions/${SESSION}`]: { id: SESSION, task_id: 't1', workflow_run_id: 7, model: 'x:gpt', ...over },
+	'/agents/tasks/t1': { sessions: [{ id: OTHER, usage: { type: 'ai_credits', amount: 5e9 } }, { id: SESSION, model: 'x:gpt[ReasoningEffort=high]', usage }] },
+});
+const USAGE = { type: 'ai_credits', amount: 9660332500 };
+
+test('the cost of an agent run without a pull request is found by the session in its log', async () => {
+	const { record, records, calls } = await dynamicRun(AGENT, { log: agentLog, copilot: agentApi(USAGE) });
+	assert.equal(records.length, 1);
+	assert.deepEqual([record.id, record.kind, record.pr, record.aic, record.costSource, record.reason], ['run:7', 'cloud-agent', null, 9.660333, 'agent-task', null]);
+	assert.deepEqual(record.models, [{ model: 'gpt', effort: 'high', aic: 9.660333 }]);
+	assert.equal(calls.filter(c => c.startsWith('/agents/sessions/')).length, 1, 'the same id is read once');
+	assert.ok(!('session' in record));
+	const review = await dynamicRun('dynamic/agents/copilot-pull-request-reviewer', { log: agentLog, copilot: agentApi(USAGE, { resource_type: 'pull', resource_number: 3 }) });
+	assert.deepEqual([review.record.pr, review.record.aic, review.record.review], [3, 9.660333, null]);
+});
+
+test('a session in the log only counts when GitHub ties it to the run, and never as a guess', async () => {
+	const result = async options => { const { record } = await dynamicRun(AGENT, { log: agentLog, ...options }); return [record.aic, record.reason]; };
+	assert.deepEqual(await result({ copilot: agentApi(USAGE, { workflow_run_id: 8 }) }), [null, 'no-usage-reported'], 'the session of another run');
+	assert.deepEqual(await result({ copilot: {} }), [null, 'no-usage-reported'], 'an unknown session');
+	assert.deepEqual(await result({ copilot: agentApi(undefined) }), [null, 'not-in-api']);
+	assert.deepEqual(await result({ copilot: { ...agentApi(USAGE), '/agents/tasks/t1': 500 } }), [null, 'read-failed']);
+	assert.deepEqual(await result({ log: null, copilot: agentApi(USAGE) }), [null, 'expired']);
+	assert.deepEqual(await result({ user: false, copilot: agentApi(USAGE) }), [null, 'no-user-token']);
+	const both = `${agentLog}COPILOT_AGENT_SESSION_ID: ${OTHER}\n`;
+	const second = { [`/agents/sessions/${OTHER}`]: { id: OTHER, task_id: 't2', workflow_run_id: 7 } };
+	assert.deepEqual(await result({ log: both, copilot: { ...agentApi(USAGE), ...second } }), [null, 'not-in-api'], 'a part of the cost is not the cost');
+	const priced = { '/agents/tasks/t2': { sessions: [{ id: OTHER, usage: { type: 'ai_credits', amount: 1e9 } }] } };
+	assert.deepEqual(await result({ log: both, copilot: { ...agentApi(USAGE), ...second, ...priced } }), [10.660333, null]);
+});
+
+test('stored agent runs without a cost are searched for their session once', async () => {
+	const { record } = await dynamicRun(AGENT, { log: agentLog, copilot: agentApi(USAGE) });
+	const { sessionChecked, ...rest } = record;
+	const stored = { ...rest, aic: null, models: [], costSource: 'none', reason: 'no-usage-reported' };
+	const again = previous => dynamicRun(AGENT, { log: agentLog, copilot: agentApi(USAGE), previous: [previous] });
+	assert.equal((await again(stored)).record.aic, 9.660333);
+	const checked = await again({ ...stored, sessionChecked: true });
+	assert.deepEqual([checked.record.aic, checked.calls.some(c => c.endsWith('/jobs'))], [null, false]);
+	const nightly = await dynamicRun(AGENT, { user: false, previous: [stored] });
+	assert.deepEqual([nightly.record.reason, nightly.calls.some(c => c.endsWith('/jobs'))], ['no-usage-reported', false], 'needs the user token');
+});
+
+test('a code quality run is only free when all its steps are known CodeQL steps', async () => {
+	const names = ['Set up job', 'Checkout repository', 'Setup proxy for registries', 'Initialize CodeQL', 'Perform CodeQL Analysis', 'Post Initialize CodeQL', 'Complete job'];
+	const codeql = (extra = []) => [job(1, { steps: [...names, ...extra].map(name => ({ name, conclusion: 'success' })) })];
+	const scan = async options => (await dynamicRun('dynamic/github-code-quality/codeql', options)).record;
+	const result = async options => { const r = await scan(options); return [r.aic, r.costSource, r.reason]; };
+	const free = [0, 'no-model-call', null];
+	assert.deepEqual(await result({ jobs: codeql() }), free);
+	assert.deepEqual(await result({ jobs: codeql(), log: null }), free, 'also when the log is gone');
+	assert.deepEqual(await result({ jobs: codeql(['Suggest fixes']) }), [null, 'none', 'no-usage-reported']);
+	assert.deepEqual(await result({ jobs: [...codeql(), job(2, { name: 'Adjust Configuration', steps: [] })] }), [null, 'none', 'no-usage-reported'], 'a job without steps says nothing');
+	const log = 'Copilot usage:\n  total: 1 input, 1 output, 0 cache-read, 0 cache-write, 2 AI credits\n';
+	assert.deepEqual(await result({ jobs: codeql(), log }), [2, 'usage-log', null]);
+	const { modelCallChecked, ...old } = await scan({ jobs: codeql() });
+	const previous = [{ ...old, aic: null, costSource: 'none', reason: 'no-usage-reported' }];
+	assert.deepEqual(await result({ jobs: codeql(), previous }), free, 'stored before this check');
+});
