@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { collectRepo } from '../.github/skills/copilot-cost-discovery/lib/collect.mjs';
 import { createClient } from '../.github/skills/copilot-cost-discovery/lib/github.mjs';
-import { calledNoModel, stepsWithoutModel } from '../.github/skills/copilot-cost-discovery/lib/workflow.mjs';
+import { calledNoModel, looksLikeAiWorkflow, stepsWithoutModel } from '../.github/skills/copilot-cost-discovery/lib/workflow.mjs';
 
 const SOURCE = `name: Review
 # COPILOT_GITHUB_TOKEN in a comment does not count
@@ -65,7 +65,7 @@ test('calledNoModel only says so when nothing that ran can have called a model',
  * @param versions the workflow file per commit, where it differs from `source`; null when it did not exist
  * @param commits commits on the default branch that changed the workflow file, newest first
  */
-async function scan({ previous, source = SOURCE, versions = {}, commits = [], log = 'nothing' } = {}) {
+async function scan({ previous, source = SOURCE, versions = {}, commits = [], log = 'nothing', gate = '' } = {}) {
 	const calls = [];
 	const jobs = {
 		1: [ran(step('Check contributor')), { conclusion: 'skipped', steps: [] }],
@@ -79,6 +79,7 @@ async function scan({ previous, source = SOURCE, versions = {}, commits = [], lo
 		const id = /runs\/(\d+)\/jobs$/.exec(pathname)?.[1];
 		if (id) return Response.json({ jobs: jobs[id] });
 		if (pathname.endsWith('/logs')) return new Response(log);
+		if (pathname.endsWith('/git/blobs/g')) return new Response(gate);
 		if (pathname.includes('/contents/')) {
 			const ref = searchParams.get('ref');
 			const file = ref in versions ? versions[ref] : source;
@@ -87,6 +88,7 @@ async function scan({ previous, source = SOURCE, versions = {}, commits = [], lo
 		const routes = {
 			'/repos/o/r': { private: false },
 			'/repos/o/r/pulls': [],
+			'/repos/o/r/git/trees/s': { tree: [{ path: 'scripts/gate.sh', type: 'blob', sha: 'g' }] },
 			'/repos/o/r/commits': commits.map(([sha, date]) => ({ sha, commit: { committer: { date } } })),
 			'/repos/o/r/actions/workflows': { workflows: [{ id: 9, name: 'Review', path: '.github/workflows/review.yml', state: 'active' }] },
 			'/repos/o/r/actions/workflows/9/runs': { workflow_runs: [run(1), run(2), run(3)] },
@@ -105,7 +107,7 @@ const EXPECTED = [[1, 0, 'no-model-call', null], [2, null, 'none', 'no-usage-rep
 test('runs that ended before the AI step are recorded apart from runs without a reported cost', async () => {
 	const { results, logCalls } = await scan();
 	assert.deepEqual(results, EXPECTED);
-	assert.equal(logCalls, 1, 'only the log of the run that may have called a model is read');
+	assert.equal(logCalls, 2, 'the log of a run that looks free is read too');
 });
 
 test('stored runs without a cost are checked once, without reading their logs again', async () => {
@@ -158,4 +160,28 @@ test('a step that names the Copilot CLI is not safe, whatever token it uses', ()
 		assert.equal(safe(`run: ${command}`), true, command);
 	}
 	assert.equal(safe('uses: actions/checkout@v7'), true);
+});
+
+test('a cost in the log counts, also when the steps look free', async () => {
+	const { results } = await scan({ log: usageLog });
+	assert.deepEqual(results.map(r => r[1]), [2.5, 2.5, 0]);
+	assert.equal((await scan({ log: usageLog.replace('2.5 AI', '0 AI') })).results[0][2], 'no-model-call', 'an empty block is no cost');
+});
+
+test('workflows that run the Copilot CLI are found without configuration, ones that only mention it are not', () => {
+	for (const line of ['run: copilot -p hi', 'run: cat x | copilot --silent', 'run: cat x | copilot', '"$HOME/bin/copilot" --model x', 'copilot \\', 'gh copilot -p hi', 'copilot.exe -p hi',
+		'uses: actions/ai-inference@v2', 'uses: o/run-copilot-action@v1', 'run: npm i @github/copilot-sdk', 'COPILOT_GITHUB_TOKEN: x']) {
+		assert.equal(looksLikeAiWorkflow(`      - ${line}\n`), true, line);
+	}
+	for (const line of ['environment: copilot', 'echo "_@copilot: work on this_"', 'gh issue edit 1 --add-assignee "@copilot" --repo x', 'gh pr edit 1 --add-reviewer copilot --repo x',
+		"grep -iE '(claude|copilot|gpt)'", 'cat .github/copilot-instructions.md', 'git push origin copilot/fix', '# copilot -p hi', 'uses: actions/checkout@v7']) {
+		assert.equal(looksLikeAiWorkflow(`      ${line}\n`), false, line);
+	}
+});
+
+test('a run is only free when the scripts its steps started do not name Copilot', async () => {
+	const source = SOURCE.replace('        run: echo ok', '        run: bash scripts/gate.sh');
+	assert.notEqual(source, SOURCE);
+	assert.equal((await scan({ source, gate: 'echo ok' })).results[0][2], 'no-model-call');
+	assert.deepEqual((await scan({ source, gate: 'copilot -p hi' })).results[0], [1, null, 'none', 'no-usage-reported']);
 });

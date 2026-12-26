@@ -486,3 +486,21 @@ test('an agentic workflow is only free when its model jobs were skipped, or noth
 	assert.equal((await run(agent('renamed', skipped))).source, 'no-model-call');
 	assert.equal((await run()).source, 'no-model-call');
 });
+
+test('a workflow that runs the Copilot CLI with GH_TOKEN is found without configuration', async () => {
+	const scan = command => collect(async url => {
+		const { pathname } = new URL(url);
+		if (pathname.endsWith('/logs')) return new Response('Copilot usage:\n  total: 1 input, 1 output, 0 cache-read, 0 cache-write, 5 AI credits\n');
+		if (pathname.includes('/contents/')) return new Response(`jobs:\n  a:\n    steps:\n      - name: Ask\n        env:\n          GH_TOKEN: x\n        run: ${command}\n`);
+		const routes = {
+			'/repos/o/r': { private: false },
+			'/repos/o/r/pulls': [],
+			'/repos/o/r/actions/workflows': { workflows: [{ id: 9, name: 'Own', path: '.github/workflows/own.yml', state: 'active' }] },
+			'/repos/o/r/actions/workflows/9/runs': { workflow_runs: [{ id: 7, status: 'completed', conclusion: 'success', event: 'schedule', created_at: '2026-12-10T10:00:00Z', head_sha: 's', html_url: 'u' }] },
+			'/repos/o/r/actions/runs/7/jobs': { jobs: [job(1)] },
+		};
+		return routes[pathname] ? Response.json(routes[pathname]) : new Response('', { status: 404 });
+	}, false).then(({ records }) => records.map(r => r.aic));
+	assert.deepEqual(await scan('copilot -p hi'), [5]);
+	assert.deepEqual(await scan('gh pr edit 1 --add-reviewer copilot'), []);
+});
