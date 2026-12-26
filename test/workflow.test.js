@@ -168,6 +168,42 @@ test('a cost in the log counts, also when the steps look free', async () => {
 	assert.equal((await scan({ log: usageLog.replace('2.5 AI', '0 AI') })).results[0][2], 'no-model-call', 'an empty block is no cost');
 });
 
+/** Scans a detected workflow with 12 runs, of which only `costly` (1 is the newest) reports a cost. */
+const scanDetected = costly => collectRepo({
+	repo: 'o/r', since: '2026-12-08T00:00:00Z', now: Date.parse('2026-12-12T00:00:00Z'),
+	rest: {
+		json: async () => ({ private: false }),
+		async *pages() {},
+		all: async path => {
+			if (path.includes('/runs?')) {
+				return Array.from({ length: 12 }, (_, i) => ({
+					id: i + 1, status: 'completed', conclusion: 'success', event: 'push', head_sha: 's', html_url: 'u',
+					created_at: new Date(Date.parse('2026-12-11T00:00:00Z') - i * 3_600_000).toISOString(),
+				}));
+			}
+			const run = /\/runs\/(\d+)\/jobs/.exec(path);
+			if (run) return [{ id: Number(run[1]), name: 'review', ...ran(step('Review')) }];
+			return path.endsWith('/workflows') ? [{ id: 1, name: 'Found', path: '.github/workflows/found.yml', state: 'active' }] : [];
+		},
+		text: async path => (path.includes('/contents/') ? 'jobs:\n  review:\n    steps:\n      - name: Review\n        run: copilot -p hi\n'
+			: path.includes(`/jobs/${costly}/logs`) ? usageLog : 'nothing'),
+	},
+});
+
+test('a detected workflow keeps all its runs when only an old one reports a cost', async () => {
+	for (const costly of [1, 11, 12]) {
+		const { repo, records } = await scanDetected(costly);
+		assert.deepEqual([records.length, records.find(r => r.runId === costly)?.aic, records.filter(r => r.aic === null).length], [12, 2.5, 11]);
+		assert.deepEqual(repo.blindSpots, []);
+	}
+});
+
+test('a detected workflow of which no run reports a cost is named, with the number of runs', async () => {
+	const { repo, records } = await scanDetected(null);
+	assert.deepEqual(records, []);
+	assert.deepEqual(repo.blindSpots, [{ workflow: 'Found', path: '.github/workflows/found.yml', runs: 12 }]);
+});
+
 test('workflows that run the Copilot CLI are found without configuration, ones that only mention it are not', () => {
 	for (const line of ['run: copilot -p hi', 'run: cat x | copilot --silent', 'run: cat x | copilot', '"$HOME/bin/copilot" --model x', 'copilot \\', 'gh copilot -p hi', 'copilot.exe -p hi',
 		'uses: actions/ai-inference@v2', 'uses: o/run-copilot-action@v1', 'run: npm i @github/copilot-sdk', 'COPILOT_GITHUB_TOKEN: x']) {
