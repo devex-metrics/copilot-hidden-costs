@@ -55,6 +55,7 @@ nav a:focus-visible { outline-offset: -2px; }
 .filters label { flex: 0 1 200px; min-width: 0; } .filters button { flex: none; }
 .filters label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .open-filters { display: none; }
+.period { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 24px; } .period + div > #findings { margin-top: 20px; }
 
 /* Findings */
 .lead { font-size: clamp(18px, 2vw, 21px); font-weight: 500; line-height: 1.4; letter-spacing: -.01em; color: var(--ink-2); }
