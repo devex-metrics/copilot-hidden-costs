@@ -40,10 +40,11 @@ not to a workflow. Even then it has no cost for some reviews: the report counts 
 You need Node 22 or later and the [GitHub CLI](https://cli.github.com/), signed in. Clone this repository, open it in
 Copilot and ask, for example:
 
+
 > What did Copilot code review cost in owner/name in the last 30 days?
 
-To ask the same question from another repository, [install the skill](#install-the-skill-in-another-repository)
-there.
+To ask the same question from another repository, or in Claude Code,
+[install the skill](#install-the-skill-in-another-repository) there. Claude Code does not read `.github/skills`.
 
 You can also run the scripts yourself:
 
@@ -73,7 +74,7 @@ this file: it uses the repository variables below.
 
 ## Install the skill in another repository
 
-The skill is one folder with a `SKILL.md` and the scripts it runs. It has no dependencies, so there is nothing
+This works for GitHub Copilot and for Claude Code. The skill is one folder with a `SKILL.md` and the scripts it runs. It has no dependencies, so there is nothing
 to build. Install it by hand or with Microsoft's [APM](https://microsoft.github.io/apm/) (Agent Package Manager).
 
 ### By hand
@@ -97,6 +98,10 @@ Copy-Item -Recurse $env:TEMP\copilot-hidden-costs\.github\skills\copilot-cost-di
 
 Copy the whole folder, not only `SKILL.md`: the scripts and `lib/` belong to it. To update, copy it again.
 
+For Claude Code, copy the folder to `.claude/skills/copilot-cost-discovery` instead: replace `.github` with
+`.claude` in the last two commands. To have the skill in all your repositories, copy it to
+`~/.claude/skills/copilot-cost-discovery`. Then ask Claude the same question, or type `/copilot-cost-discovery`.
+
 ### With APM
 
 [Install APM](https://microsoft.github.io/apm/getting-started/installation/) and run this in the root of your
@@ -109,10 +114,13 @@ apm install devex-metrics/copilot-hidden-costs/.github/skills/copilot-cost-disco
 APM copies the whole folder to `.agents/skills/copilot-cost-discovery/`, adds the skill to `apm.yml` and records
 the commit in `apm.lock.yaml`. Commit those. It adds its download folder `apm_modules/` to `.gitignore`.
 
-- **`No harness detected`** means that APM could not tell which agent you use. Add `--target copilot`, or
-  another name from `apm targets`.
+- **For Claude Code**, APM installs to `.claude/skills/copilot-cost-discovery/` instead. It does that by itself
+  when your repository has a `.claude` folder or a `CLAUDE.md`. Otherwise add `--target claude`.
+- **`No harness detected`** means that APM could not tell which agent you use. Add `--target copilot`,
+  `--target claude`, or another name from `apm targets`.
 - **The scripts are in another folder** than the examples in this README show. Use
-  `node .agents/skills/copilot-cost-discovery/discover.mjs`, and the same for `report.mjs`.
+  `node .agents/skills/copilot-cost-discovery/discover.mjs`, and the same for `report.mjs`. For Claude Code
+  that is `.claude/skills/copilot-cost-discovery/`.
 - **To stay on one version**, add a commit to the end, such as `#7cbf12a`. Without it, `apm.lock.yaml` keeps you
   on the commit you installed until you update.
 - **To install it for all your repositories**, add `-g`. APM then installs to your user folder instead.
