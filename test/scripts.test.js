@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { childCommands, scriptCheck, startedBy } from '../.github/skills/copilot-cost-discovery/lib/scripts.mjs';
+import { childCommands, isUnclear } from '../.github/skills/copilot-cost-discovery/lib/launches.mjs';
+import { scriptCheck, startedBy } from '../.github/skills/copilot-cost-discovery/lib/scripts.mjs';
 
 /** Whether a step with this command can have called a model, in a repository with these files. */
 async function check(command, files = {}, { truncated = false } = {}) {
@@ -102,7 +103,7 @@ test('a command that is only known at runtime may call a model', async () => {
 
 test('file names that are only mentioned do not make a script suspect', async () => {
 	for (const line of ["spawnSync('git', ['diff', '--', 'gone.js'], { encoding: 'utf8' })", "execFileSync('tsc', ['--outFile', 'out/gone.js'])", "execSync('git status --short')", "fs.writeFileSync('gone.js', '')", '/^(.*)\\.js$/.exec(name)',
-		"spawnSync('gh', ['pr', 'view', number])", "console.log('run node')", 'function spawn(command) {}', "spawnSync('node', ['-e', code])", "const file = 'review.mjs';"]) {
+		"spawnSync('gh', ['pr', 'view', number])", "console.log('run node')", 'function spawn(command) {}', "spawnSync('node', ['-e', 'console.log(1)'])", "const file = 'review.mjs';"]) {
 		assert.equal(await paid('node a.mjs', { 'a.mjs': line }), false, line);
 	}
 });
@@ -116,5 +117,86 @@ test('local modules of Python and Ruby are followed', async () => {
 });
 
 test('childCommands copes with code that ends in the middle of a call', () => {
-	for (const code of ["spawn('node", 'spawn(', "spawn('node', [path.join('a'", 'spawn({ a: "', 'run(x', 'spawn("a", b = {']) assert.ok(Array.isArray(childCommands(code, 'a.mjs')), code);
+	for (const code of ["spawn('node", 'spawn(', "spawn('node', [path.join('a'", 'spawn({ a: "', 'run(x', 'spawn("a", b = {', 'spawn("a"))', 'spawn("a" +', 'spawn(...', "spawn('a'].b(", 'spawn(a ? ', '$`a']) assert.ok(Array.isArray(childCommands(code, 'a.mjs')), code);
+});
+
+test('the command is read from named arguments, lists, paths and aliases', () => {
+	const commands = {
+		'a.py': {
+			"subprocess.run(args=['python', 'review.py'], check=True)": 'python review.py',
+			"subprocess.run(check=True, cwd='x', args=('python', 'review.py'))": 'python review.py',
+			"asyncio.create_subprocess_shell(cmd='node a.mjs')": 'node a.mjs',
+			"os.system(command='node a.mjs')": 'node a.mjs',
+			"subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'review.py')])": 'python $X/review.py',
+			"subprocess.run(['node'] + ['a.mjs'])": 'node a.mjs',
+			"subprocess.run('node '\n  'a.mjs', shell=True)": 'node a.mjs',
+			"subprocess.run('git diff'.split())": 'git diff',
+			"subprocess.run(f'node {folder}/a.mjs', shell=True)": 'node $X/a.mjs',
+			"subprocess.run('git show %s' % sha, shell=True)": 'git show $X',
+			"import subprocess as sp\nsp.run(['node', 'a.mjs'])": 'node a.mjs',
+			"from subprocess import run\nrun(['node', 'a.mjs'])": 'node a.mjs',
+			"from subprocess import (\n  check_output as out,\n)\nout(['node', 'a.mjs'])": 'node a.mjs',
+		},
+		'a.mjs': {
+			"spawnSync('git', ['diff', ...files], { cwd: a('node', 'b.mjs') })": 'git diff $X',
+			"exec('git status', (error, out) => { log('x'); })": 'git status $X',
+			"spawn('git', ['log'] as string[])": 'git log',
+			"spawn('git', ['log'].concat(args))": 'git log $X',
+			"execSync(['git', 'log'].join(' '))": 'git log',
+			"import { spawnSync as start } from 'node:child_process';\nstart('node', ['b.mjs'])": 'node b.mjs',
+			"const { execFile: start } = require('child_process');\nstart('node', ['b.mjs'])": 'node b.mjs',
+			"const start = promisify(execFile);\nawait start('node', ['b.mjs'])": 'node b.mjs',
+			"import * as child from 'node:child_process';\nchild.spawnSync('node', ['b.mjs'])": 'node b.mjs',
+			"export function main({ start = spawnSync } = {}) {\n  start('node', ['b.mjs']);\n}": 'node b.mjs',
+		},
+		'a.rb': { "system 'node a.mjs' or exit 1": 'node a.mjs', 'system "node #{dir}/a.mjs"': 'node $X/a.mjs', "system(*%w[node a.mjs])": null, 'x = %x(node a.mjs)': 'node a.mjs' },
+		'a.pl': { 'system("node $dir/a.mjs");': 'node $X/a.mjs', "system('node ' . 'a.mjs');": 'node a.mjs', 'my $x = qx{node a.mjs};': 'node a.mjs' },
+	};
+	for (const [file, lines] of Object.entries(commands)) {
+		for (const [code, command] of Object.entries(lines)) {
+			const [first] = childCommands(code, file);
+			if (command === null) assert.ok(isUnclear(first), code); else assert.equal(first, command, code);
+		}
+	}
+});
+
+test('a call whose program is not clear leaves the cost unknown', async () => {
+	const lines = {
+		'a.py': ['subprocess.run(get_args())', 'subprocess.run(args=get_args())', 'subprocess.run(args=command)', 'subprocess.run(**options)', "subprocess.run(build('git', 'diff'))", 'subprocess.run([tool, "x"])', "subprocess.run(f'{tool} x', shell=True)",
+			"subprocess.run('{} x'.format(tool), shell=True)", "subprocess.run(' '.join(command), shell=True)", "subprocess.run(['bash', '-c', script])", "subprocess.run([sys.executable, '-c', code])", "import subprocess\nstart(subprocess)"],
+		'a.mjs': ['execSync(commandForRun())', "execSync(build('git', 'diff'))", "spawnSync(isWindows ? 'npx.cmd' : 'npx', ['tsc'])", "spawnSync('npx', ['--yes', tool])", "spawn('sh', ['-c', line])", "spawn('sh', ['-c', `cd x && ${tool} y`])", "spawnSync('node', ['-e', code])", 'execSync(`${tool} x`)', 'execSync(`cd x && ${tool} y`)',
+			"spawn(tools[0], ['x'])", "spawn('git'.replace('git', tool))", 'spawn({ cmd })', "spawnSync('env', ['A=1', tool])", "spawnSync('node', [first ? 'a.mjs' : 'b.mjs'])", "import cp from 'node:child_process';\nstart(cp);"],
+		'a.rb': ['system command', 'system(command)', 'system "#{tool} x"', '`#{tool} x`'],
+		'a.pl': ['system($command);', 'system "$tool x";'],
+	};
+	for (const [file, all] of Object.entries(lines)) {
+		const start = { mjs: 'node', py: 'python', rb: 'ruby', pl: 'perl' }[file.split('.')[1]];
+		for (const line of all) assert.equal(await paid(`${start} ${file}`, { [file]: line }), true, line);
+	}
+});
+
+test('a clear command with unclear arguments is still free', async () => {
+	const lines = {
+		'a.py': ["subprocess.run(['git', 'show', get_sha()], check=True, env=make_env('node', 'x.mjs'))", "subprocess.run(args=['gh', 'pr', 'view', number], cwd=folder)", "check_output(['git', *arguments])", "subprocess.run(f'git show {sha}', shell=True)", 'import json\nrun(command)'],
+		'a.mjs': ["execSync(`git show ${sha}`)", "spawnSync('git', build('node', 'x.mjs'))", "spawnSync('git', ['commit', '-m', `a; ${text}`])", "class A {\n  exec(command) {\n    return 1;\n  }\n}", '/a/.exec(line)', "import { spawnSync } from 'node:child_process';\nspawnSync('git', ['diff']);"],
+		'a.rb': ['system "git show #{sha}"', "puts 'a system of files'"],
+	};
+	for (const [file, all] of Object.entries(lines)) {
+		const start = { mjs: 'node', py: 'python', rb: 'ruby' }[file.split('.')[1]];
+		for (const line of all) assert.equal(await paid(`${start} ${file}`, { [file]: line }), false, line);
+	}
+});
+
+test('modules that Python imports by name are followed', async () => {
+	const review = "run(['copilot'])";
+	const run = (code, files) => paid('python x/a.py', { 'x/a.py': `${code}\n`, ...files });
+	for (const [code, file] of [['from pkg import review', 'x/pkg/review.py'], ['from pkg import other, review as r', 'x/pkg/review.py'], ['from pkg import (\n  other,  # first\n  review,\n)', 'x/pkg/review.py'], ['from pkg import review', 'pkg/review/__init__.py'],
+		['from . import review', 'x/review.py'], ['from .. import review', 'review.py'], ['from ..lib import review', 'lib/review.py'], ['from .lib.review import go', 'x/lib/review.py'], ['import pkg.review', 'x/pkg/review.py'], ['import pkg.sub.other', 'x/pkg/__init__.py'], ['from . import go', 'x/__init__.py']]) {
+		assert.equal(await run(code, { [file]: review }), true, code);
+		if (!code.includes('sub')) assert.equal(await run(code, { [file]: 'x = 1' }), false, `${code}, harmless`);
+	}
+	assert.equal(await run('from . import gone'), true, 'its own module is missing');
+	assert.equal(await run('from ..lib import review', { 'x/lib/review.py': 'x = 1' }), true, 'the dots count');
+	assert.equal(await run('from . import name', { 'x/__init__.py': 'name = 1' }), false, 'a name of the package');
+	assert.equal(await run('from yaml import load\nimport os.path'), false, 'a package that is not here');
 });
