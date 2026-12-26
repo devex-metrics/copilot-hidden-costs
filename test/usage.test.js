@@ -59,3 +59,49 @@ test('unzip reads deflated entries', () => {
 	assert.equal(unzip(Buffer.concat([local, name, body, central, name, end])).get('agent/a.txt').toString(), 'hello');
 	assert.throws(() => unzip(Buffer.from('nope')));
 });
+
+/** A zip with these files, deflated unless `stored`. */
+function zipOf(contents, stored = false) {
+	const parts = [];
+	const directory = [];
+	let offset = 0;
+	contents.forEach((content, i) => {
+		const name = Buffer.from(`f${i}`);
+		const body = stored ? content : zlib.deflateRawSync(content);
+		const local = Buffer.alloc(30);
+		local.writeUInt32LE(0x04034b50, 0);
+		local.writeUInt16LE(name.length, 26);
+		const central = Buffer.alloc(46);
+		central.writeUInt32LE(0x02014b50, 0);
+		central.writeUInt16LE(stored ? 0 : 8, 10);
+		central.writeUInt32LE(body.length, 20);
+		central.writeUInt16LE(name.length, 28);
+		central.writeUInt32LE(offset, 42);
+		parts.push(local, name, body);
+		directory.push(central, name);
+		offset += local.length + name.length + body.length;
+	});
+	const end = Buffer.alloc(22);
+	end.writeUInt32LE(0x06054b50, 0);
+	end.writeUInt16LE(contents.length, 10);
+	end.writeUInt32LE(offset, 16);
+	return Buffer.concat([...parts, ...directory, end]);
+}
+
+test('unzip limits the size of all files together', () => {
+	const file = size => Buffer.alloc(size, 'a');
+	for (const stored of [false, true]) {
+		assert.equal(unzip(zipOf([file(40), file(60)], stored), 100).size, 2, 'exactly the limit');
+		assert.equal(unzip(zipOf([file(100), file(0)], stored), 100).size, 2, 'an empty file still fits');
+		for (const sizes of [[40, 61], [100, 1], [101], [40, 40, 40]]) {
+			assert.throws(() => unzip(zipOf(sizes.map(file), stored), 100), /larger than 100 bytes/, `${sizes}, stored: ${stored}`);
+		}
+	}
+});
+
+test('unzip gives zlib only the room that is left, so a file is never unpacked past the limit', t => {
+	const inflate = t.mock.method(zlib, 'inflateRawSync');
+	const zip = zipOf([Buffer.alloc(40), Buffer.alloc(30), Buffer.alloc(1000)]);
+	assert.throws(() => unzip(zip, 100), /larger than 100 bytes/);
+	assert.deepEqual(inflate.mock.calls.map(call => call.arguments[1].maxOutputLength), [100, 60, 30]);
+});

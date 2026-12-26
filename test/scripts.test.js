@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { scriptCheck, startedBy } from '../.github/skills/copilot-cost-discovery/lib/scripts.mjs';
+import { childCommands, scriptCheck, startedBy } from '../.github/skills/copilot-cost-discovery/lib/scripts.mjs';
 
 /** Whether a step with this command can have called a model, in a repository with these files. */
 async function check(command, files = {}, { truncated = false } = {}) {
@@ -73,4 +73,48 @@ test('files are read once, however many commits share them', async () => {
 
 test('startedBy ignores comments', () => {
 	assert.deepEqual(startedBy('run: |\n  # node a.mjs\n  echo').required, []);
+});
+
+test('a script that another script starts is followed, with or without a folder in its name', async () => {
+	const launchers = {
+		'a.mjs': ["execFileSync('node', ['review.mjs'])", "spawn('node', ['--no-warnings', 'review.mjs'], { cwd: dir, stdio: 'inherit' })", 'execSync("node review.mjs")', 'exec(`node ${dir}/review.mjs --x`)',
+			"spawnSync(process.execPath, [path.join(__dirname, 'tools', 'review.mjs')])", "spawnSync('node', [__dirname + '/review.mjs'])", "child_process.fork('review.mjs')", "new Worker('review.mjs')",
+			"spawn('sh', ['-c', 'cd x && node review.mjs'])", 'await $`node review.mjs`', "execFileSync('node', [fileURLToPath(new URL('./review.mjs', import.meta.url))])", "await exec.exec('node', ['review.mjs'])"],
+		'a.py': ["subprocess.run(['node', 'review.mjs'], check=True)", 'subprocess.run(["node", "review.mjs"], cwd="x", env={"A": "b"})', "os.system('node review.mjs')", "Popen(['node', os.path.join(HERE, 'review.mjs')])"],
+		'a.rb': ["system('node', 'review.mjs')", "system 'node review.mjs'", 'out = `node review.mjs`'],
+		'a.pl': ["system('node review.mjs');"],
+	};
+	for (const [file, lines] of Object.entries(launchers)) {
+		const start = { mjs: 'node', py: 'python', rb: 'ruby', pl: 'perl' }[file.split('.')[1]];
+		for (const line of lines) {
+			assert.equal(await paid(`${start} ${file}`, { [file]: line, 'tools/review.mjs': CALLS }), true, line);
+			assert.equal(await paid(`${start} ${file}`, { [file]: line, 'tools/review.mjs': HARMLESS }), false, line);
+			assert.equal(await paid(`${start} ${file}`, { [file]: line }), true, `${line}, not in the repository`);
+		}
+	}
+});
+
+test('a command that is only known at runtime may call a model', async () => {
+	for (const line of ['spawnSync(command, args)', "spawn('node', args)", 'execSync(line)', "spawnSync('npm', ['run', 'gone'])", "execFileSync('bash', ['scripts/gone.sh'])"]) {
+		assert.equal(await paid('node a.mjs', { 'a.mjs': line }), true, line);
+	}
+});
+
+test('file names that are only mentioned do not make a script suspect', async () => {
+	for (const line of ["spawnSync('git', ['diff', '--', 'gone.js'], { encoding: 'utf8' })", "execFileSync('tsc', ['--outFile', 'out/gone.js'])", "execSync('git status --short')", "fs.writeFileSync('gone.js', '')", '/^(.*)\\.js$/.exec(name)',
+		"spawnSync('gh', ['pr', 'view', number])", "console.log('run node')", 'function spawn(command) {}', "spawnSync('node', ['-e', code])", "const file = 'review.mjs';"]) {
+		assert.equal(await paid('node a.mjs', { 'a.mjs': line }), false, line);
+	}
+});
+
+test('local modules of Python and Ruby are followed', async () => {
+	assert.equal(await paid('python x/a.py', { 'x/a.py': 'import os, review\n', 'x/review.py': "run(['copilot'])" }), true);
+	assert.equal(await paid('python x/a.py', { 'x/a.py': 'from .lib.review import go\n', 'x/lib/review.py': "run(['copilot'])" }), true);
+	assert.equal(await paid('python x/a.py', { 'x/a.py': 'import os, json\nfrom pathlib import Path\n' }), false);
+	assert.equal(await paid('ruby a.rb', { 'a.rb': "require_relative 'review'\n", 'review.rb': "system('copilot')" }), true);
+	assert.equal(await paid('ruby a.rb', { 'a.rb': "require_relative 'gone'\n" }), true);
+});
+
+test('childCommands copes with code that ends in the middle of a call', () => {
+	for (const code of ["spawn('node", 'spawn(', "spawn('node', [path.join('a'", 'spawn({ a: "', 'run(x', 'spawn("a", b = {']) assert.ok(Array.isArray(childCommands(code, 'a.mjs')), code);
 });
