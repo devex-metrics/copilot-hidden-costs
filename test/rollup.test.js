@@ -137,14 +137,24 @@ test('the axis is only cut for one value far above the rest', () => {
 });
 
 test('filters survive a round trip through the URL and unknown values are ignored', () => {
-	const allowed = { period: ['all', '30'], repo: ['', 'o/a&b'], model: ['', 'm+1'], source: ['code-review', 'cloud-agent'] };
-	const none = { period: 'all', repo: '', model: '', source: [] };
+	const allowed = { period: ['month', 'all', '30'], repo: ['', 'o/a&b'], model: ['', 'm+1'], source: ['code-review', 'cloud-agent'] };
+	const none = { period: 'month', repo: '', model: '', source: [] };
 	const chosen = { period: '30', repo: 'o/a&b', model: 'm+1', source: ['cloud-agent', 'code-review'] };
 	const query = queryFromFilters('?ref=x', chosen);
 	assert.equal(query, '?ref=x&period=30&repo=o/a%26b&source=cloud-agent,code-review&model=m%2B1');
 	assert.deepEqual(filtersFromQuery(query, allowed), chosen);
 	assert.equal(queryFromFilters(query, none), '?ref=x');
 	assert.deepEqual(filtersFromQuery('?period=__proto__&repo=%3Cimg%3E&model=x&source=evil,cloud-agent,cloud-agent&%ZZ', allowed), { ...none, source: ['cloud-agent'] });
+});
+
+test('without a period in the address it is the current month, and all data has to be asked for', () => {
+	const allowed = { period: ['month', 'all', 'last'], repo: [], model: [], source: [] };
+	const period = query => filtersFromQuery(query, allowed).period;
+	const address = (query, value) => queryFromFilters(query, { period: value, repo: '', model: '', source: [] });
+	assert.deepEqual(['', '?period=', '?period=nonsense', '?period=month', '?period=all', '?period=last'].map(period), ['month', 'month', 'month', 'month', 'all', 'last']);
+	assert.equal(address('', 'all'), '?period=all');
+	assert.equal(address('?period=all', 'all'), '?period=all');
+	assert.equal(address('?period=all&ref=x', 'month'), '?ref=x');
 });
 
 test('compareRepos only counts reviews with a known cost, highest average first', () => {
