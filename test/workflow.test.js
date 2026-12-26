@@ -185,3 +185,27 @@ test('a run is only free when the scripts its steps started do not name Copilot'
 	assert.equal((await scan({ source, gate: 'echo ok' })).results[0][2], 'no-model-call');
 	assert.deepEqual((await scan({ source, gate: 'copilot -p hi' })).results[0], [1, null, 'none', 'no-usage-reported']);
 });
+
+/** Before the gate step got its current name. */
+const RENAMED = SOURCE.replace('- name: Check contributor', '- name: Verify contributor');
+
+test('a run is judged by the file of its own time when steps were renamed since', async () => {
+	assert.notEqual(RENAMED, SOURCE);
+	// Today's file does not have the step that run 1 executed.
+	const older = { source: RENAMED, versions: { s: SOURCE, old: SOURCE }, commits: [['new', '2026-12-05T00:00:00Z'], ['old', '2026-11-01T00:00:00Z']] };
+	assert.deepEqual((await scan(older)).results, EXPECTED);
+	assert.equal((await scan({ ...older, versions: { s: SOURCE, old: OLDER } })).results[0][2], 'none', 'the default branch called a model');
+	assert.equal((await scan({ ...older, versions: { s: OLDER, old: SOURCE } })).results[0][2], 'none', 'the commit of the run called a model');
+	assert.equal((await scan({ ...older, versions: { s: RENAMED, old: RENAMED } })).results[0][2], 'none', 'no version has the step');
+});
+
+test('runs that an earlier version of the check left unknown are looked at once more', async () => {
+	const older = { source: RENAMED, versions: { s: SOURCE } };
+	const { records } = await scan(older);
+	const stored = records.map(r => ({ ...r, aic: null, costSource: 'none', reason: 'no-usage-reported', modelCallChecked: true }));
+	const byId = list => new Map(list.map(r => [r.id, r]));
+	const second = await scan({ ...older, previous: byId(stored) });
+	assert.deepEqual([second.results, second.jobCalls, second.logCalls], [EXPECTED, 3, 0]);
+	const third = await scan({ ...older, previous: byId(second.records) });
+	assert.deepEqual([third.results, third.jobCalls], [EXPECTED, 0]);
+});
