@@ -6,9 +6,9 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { mergeRecords, options, parseWorkflows, useRepoName } from '../.github/skills/copilot-cost-discovery/discover.mjs';
+import { main, mergeRecords, options, parseWorkflows, publicHistory, useRepoName } from '../.github/skills/copilot-cost-discovery/discover.mjs';
 import { appJwt, resolveAuth } from '../.github/skills/copilot-cost-discovery/lib/auth.mjs';
-import { attributePullRequest, classifyPath, collectRepo, isSettled } from '../.github/skills/copilot-cost-discovery/lib/collect.mjs';
+import { attributePullRequest, classifyPath, collectRepo, distinctJobs, isSettled, jobMinutes } from '../.github/skills/copilot-cost-discovery/lib/collect.mjs';
 import { COPILOT, createClient, REST } from '../.github/skills/copilot-cost-discovery/lib/github.mjs';
 import { renderHtml } from '../.github/skills/copilot-cost-discovery/report.mjs';
 
@@ -118,6 +118,21 @@ test('mergeRecords replaces "no model called" when a later attempt did call one'
 	const base = { id: 'run:1', createdAt: '2026-12-01', models: [] };
 	const [merged] = mergeRecords([{ ...base, aic: 0, costSource: 'no-model-call', reason: null }], [{ ...base, aic: null, costSource: 'none', reason: 'no-usage-reported' }]);
 	assert.deepEqual([merged.aic, merged.reason], [null, 'no-usage-reported']);
+});
+
+test('mergeRecords drops the cost of an earlier attempt when the new one is unknown', () => {
+	const base = { id: 'run:1', createdAt: '2026-12-01', models: [], costSource: 'usage-log' };
+	const merge = (old, now) => mergeRecords([{ ...base, aic: 5, reason: null, ...old }], [{ ...base, aic: null, costSource: 'none', reason: 'expired', ...now }])[0];
+	assert.deepEqual([merge({ attempt: 1 }, { attempt: 2 }).aic, merge({ attempt: 1 }, { attempt: 2 }).reason], [null, 'expired']);
+	assert.equal(merge({ attempt: 2 }, { attempt: 2 }).aic, 5);
+	assert.equal(merge({}, { attempt: 1 }).aic, 5);
+});
+
+test('mergeRecords moves the minutes per operating system to the session of the run', () => {
+	const minutes = { actionsMinutes: 5, minutesByOs: { linux: 3, macos: 2 }, runnerOs: 'macos' };
+	const base = { createdAt: '2026-12-01', models: [], runId: 1 };
+	const [merged] = mergeRecords([{ ...base, id: 'run:1', aic: null, attempt: 1, ...minutes }], [{ ...base, id: 'session:s', aic: 9, actionsMinutes: 0 }]);
+	assert.deepEqual([merged.id, merged.minutesByOs], ['session:s', minutes.minutesByOs]);
 });
 
 test('records missing a token are retried, reported ones are not', () => {
@@ -350,4 +365,106 @@ test('the page follows the browser theme unless one was chosen, and applies that
 	assert.match(html, /color-scheme: light dark;/);
 	const applied = html.indexOf('dataset.theme = theme');
 	assert.ok(applied > 0 && applied < html.indexOf('<body>'));
+});
+
+const job = (id, over = {}) => ({
+	id, name: 'review', run_attempt: 1, conclusion: 'success', runner_id: 1, steps: [{ name: 'Ask', conclusion: 'success' }],
+	started_at: '2026-12-10T10:00:00Z', completed_at: '2026-12-10T10:04:30Z', labels: ['ubuntu-latest'], ...over,
+});
+
+test('jobs listed again by "Re-run failed jobs" are copies, equal jobs of one attempt are not', () => {
+	const ids = jobs => distinctJobs(jobs).map(copies => copies.map(j => j.id));
+	assert.deepEqual(ids([job(1), job(2, { run_attempt: 2 }), job(3, { run_attempt: 3 })]), [[1, 2, 3]]);
+	assert.deepEqual(ids([job(1), job(2), job(3, { run_attempt: 2 }), job(4, { run_attempt: 2 })]), [[1, 3], [2, 4]]);
+	assert.deepEqual(ids([job(1), job(2, { run_attempt: 2, started_at: '2026-12-10T11:00:00Z' })]), [[1], [2]], 'really ran again');
+	assert.deepEqual(ids([job(1, { conclusion: 'skipped' })]), []);
+});
+
+test('Actions minutes are kept per operating system', () => {
+	const mixed = jobMinutes([job(1), job(2, { name: 'w', labels: ['windows-latest'] }), job(3, { name: 'm', labels: ['macos-15'] }), job(4, { name: 's', labels: ['self-hosted', 'macos'] }), job(5, { run_attempt: 2 })]);
+	assert.deepEqual(mixed, { actionsMinutes: 15, minutesByOs: { linux: 5, windows: 5, macos: 5 }, runnerOs: 'macos' });
+	assert.deepEqual(jobMinutes([]), { actionsMinutes: 0, minutesByOs: {}, runnerOs: 'linux' });
+});
+
+/** The record of one run of an own workflow with these jobs. `logs` has the credits per job id; other logs are gone. */
+async function ownRun(jobs, logs) {
+	const read = [];
+	const fetchFn = async url => {
+		const { pathname } = new URL(url);
+		const id = /jobs\/(\d+)\/logs$/.exec(pathname)?.[1];
+		if (id) {
+			read.push(Number(id));
+			if (!(id in logs)) return new Response('', { status: 410 });
+			return new Response(logs[id] === null ? 'no usage' : `Copilot usage:\n  total: 1 input, 1 output, 0 cache-read, 0 cache-write, ${logs[id]} AI credits\n`);
+		}
+		const routes = {
+			'/repos/o/r': { private: false },
+			'/repos/o/r/pulls': [],
+			'/repos/o/r/actions/workflows': { workflows: [{ id: 9, name: 'Own', path: '.github/workflows/own.yml', state: 'active' }] },
+			'/repos/o/r/actions/workflows/9/runs': { workflow_runs: [{ id: 7, run_attempt: 2, status: 'completed', conclusion: 'success', event: 'schedule', created_at: '2026-12-10T10:00:00Z', head_sha: 's', html_url: 'u' }] },
+			'/repos/o/r/actions/runs/7/jobs': { jobs },
+		};
+		return routes[pathname] ? Response.json(routes[pathname]) : new Response('', { status: 404 });
+	};
+	const { records: [record] } = await collect(fetchFn, false, { configured: ['own.yml'] });
+	return { result: [record.aic, record.reason], read };
+}
+
+test('the cost of a job that was not run again counts once', async () => {
+	const jobs = [job(1), job(2, { name: 'flaky', conclusion: 'failure' }), job(3, { run_attempt: 2 }), job(4, { name: 'flaky', run_attempt: 2, started_at: '2026-12-10T11:00:00Z', completed_at: '2026-12-10T11:01:00Z' })];
+	assert.deepEqual(await ownRun(jobs, { 1: 5, 2: 1, 3: 5, 4: 2 }), { result: [8, null], read: [1, 2, 4] });
+	assert.deepEqual(await ownRun(jobs, { 2: 1, 3: 5, 4: 2 }), { result: [8, null], read: [1, 3, 2, 4] }, 'the copy still has the log');
+});
+
+test('a cost is unknown when the log of one of the jobs is gone', async () => {
+	assert.deepEqual((await ownRun([job(1), job(2, { name: 'other' })], { 1: 5 })).result, [null, 'expired']);
+	assert.deepEqual((await ownRun([job(1), job(2, { name: 'other' })], { 1: 5, 2: null })).result, [5, null]);
+	const never = job(2, { name: 'other', conclusion: 'cancelled', runner_id: 0, steps: [] });
+	assert.deepEqual(await ownRun([job(1), never], { 1: 5 }), { result: [5, null], read: [1] }, 'a job that never started has no log to miss');
+});
+
+const HISTORY = {
+	schemaVersion: 1,
+	repos: [['o/r', false], ['o/opened', false], ['o/hidden', true], ['o/unknown', null], ['o/closed', false], ['o/gone', false]]
+		.map(([name, isPrivate]) => ({ name, private: isPrivate, coverageSince: '2026-01-01T00:00:00Z', blindSpots: [], warnings: [] })),
+	records: ['o/r', 'o/opened', 'o/hidden', 'o/unknown', 'o/closed', 'o/gone', 'o/unlisted']
+		.map((repo, i) => ({ id: `run:${100 + i}`, repo, prTitle: `Title of ${repo}`, createdAt: '2026-01-02T00:00:00Z', aic: 1, models: [], costSource: 'usage-log' })),
+};
+
+test('publicHistory keeps only what is recorded as public', () => {
+	const kept = publicHistory(HISTORY, name => name === 'o/closed');
+	assert.deepEqual([kept.repos.map(r => r.name), kept.records.map(r => r.repo)], [['o/r', 'o/opened', 'o/gone'], ['o/r', 'o/opened', 'o/gone']]);
+});
+
+test('--public-only leaves private repositories out of the history and the log too', async t => {
+	const { file } = configFolder(t, { 'history.json': HISTORY, 'config.json': {} });
+	const original = { fetch: globalThis.fetch, token: process.env.COPILOT_COST_TOKEN };
+	t.after(() => {
+		globalThis.fetch = original.fetch;
+		if (original.token === undefined) delete process.env.COPILOT_COST_TOKEN; else process.env.COPILOT_COST_TOKEN = original.token;
+	});
+	process.env.COPILOT_COST_TOKEN = 'ghp_test';
+	globalThis.fetch = async url => {
+		const { pathname } = new URL(url);
+		const routes = {
+			'/repos/o/r': { full_name: 'o/r', private: false },
+			'/repos/o/r/pulls': [],
+			'/repos/o/r/actions/workflows': { workflows: [] },
+			'/repos/o/closed': { full_name: 'o/closed', private: true },
+		};
+		return routes[pathname] ? Response.json(routes[pathname]) : new Response('', { status: 404 });
+	};
+	const run = async (names, ...flags) => {
+		const log = [];
+		const repos = names.flatMap(repo => ['--repo', repo]);
+		await main([...repos, '--config', file('config.json'), '--merge', file('history.json'), '--out', file('out.json'), ...flags], m => log.push(m));
+		return { data: JSON.parse(fs.readFileSync(file('out.json'), 'utf8')), output: fs.readFileSync(file('out.json'), 'utf8') + log.join('\n') };
+	};
+	const all = ['o/r', 'o/closed', 'o/gone'];
+	const { data, output } = await run(all, '--public-only');
+	assert.deepEqual([data.repos.map(r => r.name), data.records.map(r => r.repo)], [['o/opened', 'o/r'], ['o/r', 'o/opened']]);
+	for (const name of ['hidden', 'unknown', 'closed', 'gone', 'unlisted']) assert.ok(!output.includes(`o/${name}`), name);
+	const alone = await run(['o/r'], '--public-only');
+	for (const name of ['hidden', 'unknown', 'unlisted']) assert.ok(!alone.output.includes(`o/${name}`), `${name}, which this scan does not read`);
+	assert.equal((await run(all)).data.records.length, HISTORY.records.length, 'without the flag everything stays');
 });

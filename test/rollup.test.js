@@ -171,3 +171,11 @@ test('the finding about repositories needs enough reviews in each and a clear di
 	assert.equal(sentences([...reviews(10), ...other(9, 240)]).repos, undefined);
 	assert.equal(sentences([...reviews(10), ...other(10, 120)]).repos, undefined);
 });
+
+test('minutes on different operating systems each have their own price', () => {
+	const data = { repos: [{ name: 'o/priv', private: true }, { name: 'o/pub', private: false }], creditUsd: 0.01, actionsMinuteUsd: { linux: 1, windows: 10, macos: 100 } };
+	const mixed = { actionsMinutes: 6, minutesByOs: { linux: 3, windows: 2, macos: 1 }, runnerOs: 'macos', aic: 0 };
+	assert.equal(recordCost(record({ repo: 'o/priv', ...mixed }), data).actionsUsd, 123);
+	assert.equal(recordCost(record({ repo: 'o/pub', ...mixed }), data).actionsUsd, 0);
+	assert.equal(recordCost(record({ repo: 'o/priv', actionsMinutes: 6, runnerOs: 'windows' }), data).actionsUsd, 60, 'stored before the split');
+});
