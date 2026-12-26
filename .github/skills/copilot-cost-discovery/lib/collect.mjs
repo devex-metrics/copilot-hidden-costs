@@ -6,8 +6,6 @@ import { mergeModels, parseModel, parseUsageArtifact, parseUsageLog, round, sess
 import { calledNoModel, executedSteps, looksLikeAiWorkflow, neverStarted, safeSteps } from './workflow.mjs';
 
 const CONCURRENCY = 6;
-/** Runs sampled to see whether an auto-detected workflow reports its cost at all. */
-const SAMPLE = 10;
 const NO_MODEL_CALL = { aic: 0, models: [], costSource: 'no-model-call', reason: null };
 const reportsCost = record => record.aic !== null && record.costSource !== 'no-model-call';
 const DAY_MS = 86_400_000;
@@ -421,10 +419,11 @@ async function collectRuns({ rest, repo, pulls, since, now, previous, sessionRec
 			.filter(run => run.status === 'completed' && run.conclusion !== 'skipped')
 			.sort((a, b) => b.created_at.localeCompare(a.created_at));
 		log(`  ${workflow.name} (${workflow.kind}): ${runs.length} run(s)`);
-		if (!workflow.detected) { records.push(...await readRuns(workflow, runs)); continue; }
-		const sample = await readRuns(workflow, runs.slice(0, SAMPLE));
-		if (sample.some(reportsCost)) {
-			records.push(...sample, ...await readRuns(workflow, runs.slice(SAMPLE)));
+		const found = await readRuns(workflow, runs);
+		// A detected workflow may only look like it calls a model, so without any cost it is named instead of
+		// counted. That takes all of its runs: the only one with a cost can be an old one.
+		if (!workflow.detected || found.some(reportsCost)) {
+			records.push(...found);
 		} else if (runs.length > 0) {
 			blindSpots.push({ workflow: workflow.name, path: workflow.path, runs: runs.length });
 		}
