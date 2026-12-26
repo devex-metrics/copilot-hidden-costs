@@ -1,6 +1,6 @@
 /* Browser code of the report. Inlined after rollup.mjs, whose functions it uses.
    Names and titles come from repositories, so they only reach the page through textContent. */
-/* global FINDING_MIN, REVIEW_LEVELS, TIMELINE_ORDERS, average, axisCut, byModel, compareRepos, effortSequence, filtersFromQuery, findings, forecast, group, isIdle, legendSources, linearTrend, missingCost, modelLabel, pricedPrs, prKey, queryFromFilters, recordCost, repoLabels, reviewChoices, reviewTimeline, reviewersLabel, weekStart, weekly */
+/* global FINDING_MIN, REVIEW_LEVELS, TIMELINE_ORDERS, average, axisCut, byModel, compareRepos, effortSequence, filtersFromQuery, findings, forecast, group, isIdle, legendSources, linearTrend, missingCost, modelLabel, pricedPrs, prKey, queryFromFilters, recordCost, repoLabels, reviewChoices, reviewTimeline, reviewersLabel, silentWorkflows, weekStart, weekly */
 const data = JSON.parse(document.getElementById('data').textContent);
 const now = Date.parse(data.generatedAt);
 const DAY_MS = 86_400_000;
@@ -819,6 +819,7 @@ function content() {
 	if (records.length === 0) {
 		nodes.push(el('section', { id: 'findings' }, el('div', { className: 'lead' }, el('p', {}, data.records.length ? 'No AI activity found for these filters.' : 'No AI activity found yet.')), sourceItems.length ? legend(sourceItems) : ''));
 		repoSection(inPeriod(scoped(chosen, '')), add);
+		if (silent().length) missingSection(records, { idle: 0 }, add);
 		return nodes;
 	}
 
@@ -856,17 +857,21 @@ function content() {
 	return nodes;
 }
 
+const silent = () => silentWorkflows(data.repos, { repo: inputs.repo.value, sources: chosen, model: inputs.model.value });
+
 /** Which costs are not in the numbers, and why, from what the collector actually saw. */
 function missingSection(records, total, add) {
 	const missing = missingCost(records);
+	const unreported = silent();
 	const why = new Map(missing.map(m => [m.kind, m.reasons]));
 	const reason = m => `${m.reasons.length > 1 ? 'mostly: ' : ''}${REASONS[m.reasons[0][0]] ?? 'unknown'}`;
 	const lines = [
 		...missing.map(m => `${kindName(m.kind)}: ${num(m.runs)} without a known cost (${reason(m)})`),
+		...unreported.map(w => `${w.workflow} in ${w.repo}: looks like it uses Copilot, but none of its ${num(w.runs)} run${w.runs === 1 ? '' : 's'} in the whole scan reported a cost. Not included in the numbers`),
 		...(total.idle ? [`${num(total.idle)} runs ended before calling a model, so they have no AI cost`] : []),
 	];
 	const repos = data.repos.filter(r => !inputs.repo.value || r.name === inputs.repo.value);
-	add('missing', 'What is missing from these numbers', missing.length ? 'A run without a known cost is never counted as free. The real total is the same or higher.' : 'Every run here reports its cost.',
+	add('missing', 'What is missing from these numbers', missing.length || unreported.length ? 'A run without a known cost is never counted as free. The real total is the same or higher.' : 'Every run here reports its cost.',
 		lines.length ? el('ul', {}, ...lines.map(textContent => el('li', { textContent }))) : null,
 		el('details', {}, el('summary', { textContent: 'Coverage per source and repository' }),
 			el('p', { className: 'sub', textContent: 'How many runs reported a cost, and why the rest did not. Runs that ended before calling a model are left out of the percentage.' }),

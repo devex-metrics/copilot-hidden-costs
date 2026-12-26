@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { axisCut, byModel, compareRepos, filtersFromQuery, findings, forecast, group, legendSources, linearTrend, missingCost, pricedPrs, queryFromFilters, recordCost, repoLabels, reviewTimeline, TIMELINE_ORDERS, weekly, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
+import { axisCut, byModel, compareRepos, filtersFromQuery, findings, forecast, group, legendSources, linearTrend, missingCost, pricedPrs, queryFromFilters, recordCost, repoLabels, reviewTimeline, silentWorkflows, TIMELINE_ORDERS, weekly, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
 
 const data = {
 	generatedAt: '2026-12-17T00:00:00Z',
@@ -30,6 +30,16 @@ test('runs that called no model are neither known nor unknown, and do not lower 
 	const [g] = group(list, data, () => 'all');
 	assert.deepEqual([g.runs, g.known, g.unknown, g.idle, g.avgAic], [3, 1, 1, 1, 100]);
 	assert.equal(pricedPrs(list), 1);
+});
+
+test('silentWorkflows lists workflows without any cost for the chosen filters', () => {
+	const repos = [{ name: 'o/a', blindSpots: [{ workflow: 'W', path: 'w.yml', runs: 3 }] }, { name: 'o/b', blindSpots: [] }];
+	const found = [{ repo: 'o/a', workflow: 'W', runs: 3 }];
+	assert.deepEqual(silentWorkflows(repos), found);
+	assert.deepEqual(silentWorkflows(repos, { repo: 'o/a', sources: new Set(['custom-workflow']) }), found);
+	assert.deepEqual(silentWorkflows(repos, { repo: 'o/b' }), []);
+	assert.deepEqual(silentWorkflows(repos, { sources: new Set(['code-review']) }), []);
+	assert.deepEqual(silentWorkflows(repos, { model: 'm' }), []);
 });
 
 test('missingCost counts runs without a cost per kind and reason, most first', () => {
