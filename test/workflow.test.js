@@ -143,3 +143,19 @@ test('a run is also judged by the file that was on the default branch at that ti
 	assert.equal(await at([['new', '2026-11-20T00:00:00Z'], ['old', '2026-11-01T00:00:00Z']]), 'no-model-call');
 	assert.equal(await at([['old', '2026-12-05T00:00:00Z']]), 'no-model-call', 'a later change says nothing about the run');
 });
+
+test('a step that names the Copilot CLI is not safe, whatever token it uses', () => {
+	const safe = step => stepsWithoutModel(`jobs:\n  a:\n    steps:\n      - name: Step\n        env:\n          GH_TOKEN: x\n        ${step}\n`).has('Step');
+	for (const command of [
+		'copilot -p hi', 'copilot', 'sudo copilot -p hi', 'cat x | copilot --silent', 'X=1 copilot -p hi', 'out="$(copilot -p hi)"', '"copilot" -p hi',
+		'/usr/local/bin/copilot -p hi', 'copilot.exe -p hi', 'gh copilot -p hi', 'npx copilot@1 -p hi', 'npm i @github/copilot-sdk',
+	]) {
+		assert.equal(safe(`run: ${command}`), false, command);
+		assert.equal(safe(`run: |\n          echo start\n          ${command}`), false, `${command}, in a block`);
+	}
+	for (const uses of ['actions/ai-inference@v2', 'some/run-copilot-action@v1', "'./local'"]) assert.equal(safe(`uses: ${uses}`), false, uses);
+	for (const command of ['cat /tmp/copilot-prompt.md', 'cat .github/copilot-instructions.md', 'git push origin copilot/fix', 'ls ~/.copilot', 'node copilot.mjs.txt', 'gh pr view']) {
+		assert.equal(safe(`run: ${command}`), true, command);
+	}
+	assert.equal(safe('uses: actions/checkout@v7'), true);
+});

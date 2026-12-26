@@ -387,7 +387,7 @@ test('Actions minutes are kept per operating system', () => {
 });
 
 /** The record of one run of an own workflow with these jobs. `logs` has the credits per job id; other logs are gone. */
-async function ownRun(jobs, logs) {
+async function ownRun(jobs, logs, file = 'own.yml') {
 	const read = [];
 	const fetchFn = async url => {
 		const { pathname } = new URL(url);
@@ -400,27 +400,28 @@ async function ownRun(jobs, logs) {
 		const routes = {
 			'/repos/o/r': { private: false },
 			'/repos/o/r/pulls': [],
-			'/repos/o/r/actions/workflows': { workflows: [{ id: 9, name: 'Own', path: '.github/workflows/own.yml', state: 'active' }] },
+			'/repos/o/r/actions/workflows': { workflows: [{ id: 9, name: 'Own', path: `.github/workflows/${file}`, state: 'active' }] },
 			'/repos/o/r/actions/workflows/9/runs': { workflow_runs: [{ id: 7, run_attempt: 2, status: 'completed', conclusion: 'success', event: 'schedule', created_at: '2026-12-10T10:00:00Z', head_sha: 's', html_url: 'u' }] },
 			'/repos/o/r/actions/runs/7/jobs': { jobs },
+			'/repos/o/r/actions/runs/7/artifacts': { artifacts: [] },
 		};
 		return routes[pathname] ? Response.json(routes[pathname]) : new Response('', { status: 404 });
 	};
-	const { records: [record] } = await collect(fetchFn, false, { configured: ['own.yml'] });
-	return { result: [record.aic, record.reason], read };
+	const { records: [record] } = await collect(fetchFn, false, { configured: [file] });
+	return { result: [record.aic, record.reason], source: record.costSource, read };
 }
 
 test('the cost of a job that was not run again counts once', async () => {
 	const jobs = [job(1), job(2, { name: 'flaky', conclusion: 'failure' }), job(3, { run_attempt: 2 }), job(4, { name: 'flaky', run_attempt: 2, started_at: '2026-12-10T11:00:00Z', completed_at: '2026-12-10T11:01:00Z' })];
-	assert.deepEqual(await ownRun(jobs, { 1: 5, 2: 1, 3: 5, 4: 2 }), { result: [8, null], read: [1, 2, 4] });
-	assert.deepEqual(await ownRun(jobs, { 2: 1, 3: 5, 4: 2 }), { result: [8, null], read: [1, 3, 2, 4] }, 'the copy still has the log');
+	assert.deepEqual(await ownRun(jobs, { 1: 5, 2: 1, 3: 5, 4: 2 }), { result: [8, null], source: 'usage-log', read: [1, 2, 4] });
+	assert.deepEqual(await ownRun(jobs, { 2: 1, 3: 5, 4: 2 }), { result: [8, null], source: 'usage-log', read: [1, 3, 2, 4] }, 'the copy still has the log');
 });
 
 test('a cost is unknown when the log of one of the jobs is gone', async () => {
 	assert.deepEqual((await ownRun([job(1), job(2, { name: 'other' })], { 1: 5 })).result, [null, 'expired']);
 	assert.deepEqual((await ownRun([job(1), job(2, { name: 'other' })], { 1: 5, 2: null })).result, [5, null]);
 	const never = job(2, { name: 'other', conclusion: 'cancelled', runner_id: 0, steps: [] });
-	assert.deepEqual(await ownRun([job(1), never], { 1: 5 }), { result: [5, null], read: [1] }, 'a job that never started has no log to miss');
+	assert.deepEqual(await ownRun([job(1), never], { 1: 5 }), { result: [5, null], source: 'usage-log', read: [1] }, 'a job that never started has no log to miss');
 });
 
 const HISTORY = {
@@ -467,4 +468,21 @@ test('--public-only leaves private repositories out of the history and the log t
 	const alone = await run(['o/r'], '--public-only');
 	for (const name of ['hidden', 'unknown', 'unlisted']) assert.ok(!alone.output.includes(`o/${name}`), `${name}, which this scan does not read`);
 	assert.equal((await run(all)).data.records.length, HISTORY.records.length, 'without the flag everything stays');
+});
+
+test('an agentic workflow is only free when its model jobs were skipped, or nothing ran', async () => {
+	const gate = job(1, { name: 'activation' });
+	const agent = (name, over) => job(2, { name, ...over });
+	const skipped = { conclusion: 'skipped' };
+	const run = (...jobs) => ownRun(jobs, { 1: null, 2: 5 }, 'own.lock.yml');
+	for (const name of ['agent', 'detection', 'agent (linux)', 'review / agent', 'review / agent (a, b)', 'renamed']) {
+		assert.deepEqual((await run(gate, agent(name))).result, [5, null], `${name} ran`);
+	}
+	for (const name of ['agent', 'agent (linux)', 'review / agent']) {
+		assert.equal((await run(gate, agent(name, skipped))).source, 'no-model-call', `${name} was skipped`);
+	}
+	assert.deepEqual((await run(gate, agent('renamed', skipped))).result, [null, 'no-usage-reported'], 'no known model job');
+	assert.deepEqual((await run(gate, agent('agent (linux)'), job(3, { name: 'agent (windows)', ...skipped }))).result, [5, null]);
+	assert.equal((await run(agent('renamed', skipped))).source, 'no-model-call');
+	assert.equal((await run()).source, 'no-model-call');
 });
