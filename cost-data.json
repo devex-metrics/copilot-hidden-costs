@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-26T11:08:32.683Z",
+ "generatedAt": "2026-12-26T15:57:29.673Z",
  "since": "2026-09-27T00:00:00Z",
  "authMode": "app",
  "creditUsd": 0.01,
@@ -17,8 +17,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-24T11:25:20.817Z",
-    "since": "2026-09-25T00:00:00Z"
+    "at": "2026-12-26T15:56:52.858Z",
+    "since": "2026-09-27T00:00:00Z"
    },
    "blindSpots": [
     {
@@ -36,8 +36,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-24T11:26:16.475Z",
-    "since": "2026-09-25T00:00:00Z"
+    "at": "2026-12-26T15:57:26.236Z",
+    "since": "2026-09-27T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -45,24 +45,3475 @@
  ],
  "records": [
   {
-   "id": "run:51937427753",
+   "id": "session:45b24451-8cc6-4860-8cb3-403036d3a422",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51971467810,
+   "pr": 3271,
+   "prTitle": "chore: bump versions for release (desktop 0.4.1)",
+   "createdAt": "2026-12-26T15:55:57.446474018Z",
+   "status": "in_progress",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3271"
+  },
+  {
+   "id": "session:174a5d72-b42e-49b3-a05a-2925cd046404",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "runId": 51937427753,
-   "pr": 3228,
-   "prTitle": "refactor: decompose scheduleServerMemoriesRefresh into focused helpers",
-   "createdAt": "2026-12-26T10:53:41Z",
-   "status": "success",
+   "workflow": null,
+   "runId": 51971456779,
+   "pr": 3271,
+   "prTitle": "chore: bump versions for release (desktop 0.4.1)",
+   "createdAt": "2026-12-26T15:55:51.116668695Z",
+   "status": "in_progress",
    "aic": null,
-   "models": [],
    "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 3,
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51937427753"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3271"
+  },
+  {
+   "id": "session:fd77bc9d-8217-4df2-8799-1572ab4ef7f1",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51969965870,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T15:43:08.56883036Z",
+   "status": "completed",
+   "aic": 105.51757,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 105.51757
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:089d3354-8029-41a2-a55c-d0eb7e0bd1ff",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51969956114,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T15:43:03.86446611Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:792cee30-a3aa-4da8-8d77-ca1b79a0ec71",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51969527281,
+   "pr": 3261,
+   "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
+   "createdAt": "2026-12-26T15:39:26.453118488Z",
+   "status": "completed",
+   "aic": 126.17982,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 126.17982
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
+  },
+  {
+   "id": "session:c1ef7d50-d306-4516-a894-60f775034f8f",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51969520373,
+   "pr": 3261,
+   "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
+   "createdAt": "2026-12-26T15:39:22.926339694Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
+  },
+  {
+   "id": "session:7c501891-8d83-43d4-86ac-c9817880dce7",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51969010917,
+   "pr": 3259,
+   "prTitle": "fix(sharing-server): revoke admins when the last configured one is removed",
+   "createdAt": "2026-12-26T15:34:59.527737743Z",
+   "status": "completed",
+   "aic": 16.690996,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 16.690996
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3259"
+  },
+  {
+   "id": "session:0aa41ea9-f64a-425b-af00-cfda628b40fa",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51969004646,
+   "pr": 3259,
+   "prTitle": "fix(sharing-server): revoke admins when the last configured one is removed",
+   "createdAt": "2026-12-26T15:34:56.400759488Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3259"
+  },
+  {
+   "id": "session:291623f5-7ed5-4d78-a8bb-c48acecb82b2",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51968251048,
+   "pr": 3260,
+   "prTitle": "fix(security): bound Visual Studio session decoding and defuse CSV formulas",
+   "createdAt": "2026-12-26T15:28:34.727253041Z",
+   "status": "completed",
+   "aic": 147.597386,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 147.597386
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3260"
+  },
+  {
+   "id": "session:8d63ea46-d1c4-4665-aa75-41f67618dab4",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51968239082,
+   "pr": 3260,
+   "prTitle": "fix(security): bound Visual Studio session decoding and defuse CSV formulas",
+   "createdAt": "2026-12-26T15:28:27.897029801Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3260"
+  },
+  {
+   "id": "session:31205cdd-9306-46e3-8370-6d4937d8fab2",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51967826947,
+   "pr": 3258,
+   "prTitle": "fix(security): harden the PR AI-cost action against untrusted checkouts and comments",
+   "createdAt": "2026-12-26T15:24:52.350536437Z",
+   "status": "completed",
+   "aic": 69.712907,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 69.712907
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3258"
+  },
+  {
+   "id": "session:4b9e5f7d-a5eb-45aa-a9a8-3110d5306b15",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51967817381,
+   "pr": 3258,
+   "prTitle": "fix(security): harden the PR AI-cost action against untrusted checkouts and comments",
+   "createdAt": "2026-12-26T15:24:47.113010908Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3258"
+  },
+  {
+   "id": "session:365ca232-0b5b-481b-a7a4-9bfc44328d24",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51967766363,
+   "pr": 3270,
+   "prTitle": "fix(desktop): drop the view shortcuts from the tray menu",
+   "createdAt": "2026-12-26T15:24:20.816554101Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3270"
+  },
+  {
+   "id": "session:821d0560-bfcd-4263-abd9-d946c02c4399",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51967728663,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T15:24:01.964906604Z",
+   "status": "completed",
+   "aic": 160.197238,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 160.197238
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:b95139ce-6ca0-4614-8b3c-fb8d0c670c27",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51967717599,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T15:23:56.097074179Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:de1e16fb-2222-47a6-b386-c4bc642c83b3",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51967627099,
+   "pr": 3257,
+   "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
+   "createdAt": "2026-12-26T15:23:08.767695019Z",
+   "status": "completed",
+   "aic": 204.87852,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 204.87852
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
+  },
+  {
+   "id": "session:8f1f4751-43e5-4b71-9d43-88a7cbeb82ea",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51967619175,
+   "pr": 3257,
+   "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
+   "createdAt": "2026-12-26T15:23:04.754931015Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
+  },
+  {
+   "id": "session:9b65ef10-298e-4eff-ad9b-4377f2b38afd",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51967434095,
+   "pr": 3270,
+   "prTitle": "fix(desktop): drop the view shortcuts from the tray menu",
+   "createdAt": "2026-12-26T15:21:30.854643603Z",
+   "status": "completed",
+   "aic": 5.248012,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 5.248012
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3270"
+  },
+  {
+   "id": "session:e5d7628f-46f0-4628-8a64-5839fdaed25f",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51967414405,
+   "pr": 3270,
+   "prTitle": "fix(desktop): drop the view shortcuts from the tray menu",
+   "createdAt": "2026-12-26T15:21:22.252361059Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3270"
+  },
+  {
+   "id": "session:4f0c1c3c-4f17-442f-a564-461dd537c475",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51967354562,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T15:20:53.442715645Z",
+   "status": "completed",
+   "aic": 126.107333,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 126.107333
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:9747f2ed-5c47-4d07-a71a-c0ea51ccfd7c",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51966803616,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T15:16:17.898225168Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:ad3704d4-e5a9-489a-b849-7d144ccf66a4",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51966470544,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T15:13:28.169618251Z",
+   "status": "completed",
+   "aic": 31.535446,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 31.535446
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:461385af-b692-4665-bf99-f8a9cc70587b",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51966459986,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T15:13:23.611654387Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:cfaef325-a55d-4b2c-a7f4-b65ee1119b72",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51966207055,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T15:11:15.350593443Z",
+   "status": "completed",
+   "aic": 130.297682,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 130.297682
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:2b837fc9-4c4c-4dd3-adb1-d936e3e6548a",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51966194387,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T15:11:09.523949305Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:3c41327d-fe12-4765-a707-a9b3cddd10fc",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51965398855,
+   "pr": 3259,
+   "prTitle": "fix(sharing-server): revoke admins when the last configured one is removed",
+   "createdAt": "2026-12-26T15:04:35.930824485Z",
+   "status": "completed",
+   "aic": 93.439066,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 93.439066
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3259"
+  },
+  {
+   "id": "session:446dedbe-31df-43fd-b6de-03206a8c066e",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51965391299,
+   "pr": 3259,
+   "prTitle": "fix(sharing-server): revoke admins when the last configured one is removed",
+   "createdAt": "2026-12-26T15:04:31.841734773Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3259"
+  },
+  {
+   "id": "session:492df1ed-f833-4d0f-87b8-924f75c4941d",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51965277158,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T15:03:33.962036609Z",
+   "status": "completed",
+   "aic": 122.79445,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 122.79445
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:5314341f-1cc8-4988-9cc7-deb3b095213f",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51965267016,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T15:03:28.411043292Z",
+   "status": "completed",
+   "aic": 109.85088,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 109.85088
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:76cd77a8-b97e-4176-9d6b-48e118c907fd",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51965252950,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T15:03:20.889013054Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:7b641be8-8bec-47dc-8d81-b518ef91d4ae",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51964965927,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T15:00:58.011229109Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:9b28fa8b-623d-474b-b311-05aadfcfbb62",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51964374400,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:55:49.734293614Z",
+   "status": "completed",
+   "aic": 126.858685,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 126.858685
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:ab381bf9-0189-4b6d-bde5-71f959af1bde",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51963846491,
+   "pr": 3268,
+   "prTitle": "feat(ci): open an issue when the npm package lacks model updates",
+   "createdAt": "2026-12-26T14:51:09.997243685Z",
+   "status": "completed",
+   "aic": 15.227097,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 15.227097
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3268"
+  },
+  {
+   "id": "session:3fa0b054-2ea7-4106-94c0-bf48af1dbd82",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51963843326,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T14:51:08.64205705Z",
+   "status": "completed",
+   "aic": 174.329498,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 174.329498
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:00a204b0-2880-4c57-8458-9b5b96ff3f7a",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51963839981,
+   "pr": 3268,
+   "prTitle": "feat(ci): open an issue when the npm package lacks model updates",
+   "createdAt": "2026-12-26T14:51:06.886084005Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3268"
+  },
+  {
+   "id": "session:b5a01214-612f-4400-aeb9-afe771082649",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51963832666,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:51:03.523107767Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:bc6bf92d-7462-4f03-bf19-1ed89b4e3d33",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51963668288,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T14:49:38.944582834Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:7bb225ac-02c6-471d-88b2-7996110e648d",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51963254184,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:45:58.929718458Z",
+   "status": "completed",
+   "aic": 115.109416,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 115.109416
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:3570bc7b-2be3-44a7-8156-7bc036c78cde",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51963021003,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T14:43:57.472918Z",
+   "status": "completed",
+   "aic": 28.892285,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 28.892285
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:3662d487-87e5-484f-b0a8-c03d8201c7da",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51963008281,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T14:43:50.767960043Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:24075e57-0028-4d83-af69-b1241dcba456",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51963008378,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:43:50.653429021Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:24f5882b-bcec-4426-8184-fbef774ca5aa",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51962312112,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:37:40.858971993Z",
+   "status": "completed",
+   "aic": 179.206847,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 179.206847
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:aed6c8e5-3cf0-46a8-a02d-f785987dd931",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51962116559,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T14:35:55.820864301Z",
+   "status": "completed",
+   "aic": 148.253343,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 148.253343
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:3ed89947-689a-43f3-80eb-b6d98d03912c",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51962103224,
+   "pr": 3269,
+   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "createdAt": "2026-12-26T14:35:49.299043685Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:aa446312-c56f-4b95-b6fa-f07d8fd2a3b0",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51962000203,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:34:57.975841653Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:cdbdb732-a78f-4960-8539-8f650a8438a4",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51961559816,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:31:10.599653886Z",
+   "status": "completed",
+   "aic": 118.803163,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 118.803163
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:10094589-9e12-4671-a46f-b89e8217bc28",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51961550603,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:31:06.200938047Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:edb8a7e5-d634-49fa-bc4b-34e1b5afe5c3",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51961086298,
+   "pr": 3257,
+   "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
+   "createdAt": "2026-12-26T14:27:01.909702456Z",
+   "status": "completed",
+   "aic": 285.378258,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 285.378258
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
+  },
+  {
+   "id": "session:a493520a-b4b3-48db-8499-fadcfba712fd",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51961079377,
+   "pr": 3257,
+   "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
+   "createdAt": "2026-12-26T14:26:58.370541904Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
+  },
+  {
+   "id": "session:ac5ef589-076e-400f-a229-882acf357044",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51960764421,
+   "pr": 3267,
+   "prTitle": "docs(evals): record that the workflow token can run the evals pilot",
+   "createdAt": "2026-12-26T14:24:11.700472362Z",
+   "status": "completed",
+   "aic": 4.196722,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 4.196722
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3267"
+  },
+  {
+   "id": "session:88853e69-d2ad-4a78-a88e-663033463b0d",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51960754974,
+   "pr": 3267,
+   "prTitle": "docs(evals): record that the workflow token can run the evals pilot",
+   "createdAt": "2026-12-26T14:24:07.400433889Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3267"
+  },
+  {
+   "id": "session:bc400663-2424-4bc4-bcca-163c794f8bc5",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51960615973,
+   "pr": 3268,
+   "prTitle": "feat(ci): open an issue when the npm package lacks model updates",
+   "createdAt": "2026-12-26T14:22:53.738350014Z",
+   "status": "completed",
+   "aic": 73.572972,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 73.572972
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3268"
+  },
+  {
+   "id": "session:8e0290f0-ba4b-40a3-b8bc-cdf45985ed81",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51960605690,
+   "pr": 3268,
+   "prTitle": "feat(ci): open an issue when the npm package lacks model updates",
+   "createdAt": "2026-12-26T14:22:48.597471265Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3268"
+  },
+  {
+   "id": "session:ea6b002b-67aa-4c7c-acee-fbb23b4acba7",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51960424291,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:21:16.156075681Z",
+   "status": "completed",
+   "aic": 190.039179,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 190.039179
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:58a035b6-3261-4850-b295-958dae022d4a",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51960416088,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:21:11.857160644Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:a90108d1-bbc1-49f0-b4cd-56d3f8d3131b",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51959561813,
+   "pr": 3268,
+   "prTitle": "feat(ci): open an issue when the npm package lacks model updates",
+   "createdAt": "2026-12-26T14:13:51.49138627Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3268"
+  },
+  {
+   "id": "session:61ed7d81-78eb-42cb-9235-d22562ee79ca",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51959358977,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:12:03.843169859Z",
+   "status": "completed",
+   "aic": 155.341689,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 155.341689
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:d937c453-19f0-4b73-b567-2764253d4e71",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51959311238,
+   "pr": 3267,
+   "prTitle": "docs(evals): record that the workflow token can run the evals pilot",
+   "createdAt": "2026-12-26T14:11:38.970835121Z",
+   "status": "completed",
+   "aic": 4.785407,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 4.785407
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3267"
+  },
+  {
+   "id": "session:f10413dd-0fc5-4d0d-9720-53330ead8c76",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51959303490,
+   "pr": 3267,
+   "prTitle": "docs(evals): record that the workflow token can run the evals pilot",
+   "createdAt": "2026-12-26T14:11:34.958724317Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3267"
+  },
+  {
+   "id": "session:29c05942-024d-4517-97fd-cd6680b747c4",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51959218566,
+   "pr": 3268,
+   "prTitle": "feat(ci): open an issue when the npm package lacks model updates",
+   "createdAt": "2026-12-26T14:10:53.256581Z",
+   "status": "completed",
+   "aic": 83.716209,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 83.716209
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3268"
+  },
+  {
+   "id": "session:bb066702-a77f-4ea4-b488-cf19ddf475b8",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51959203668,
+   "pr": 3268,
+   "prTitle": "feat(ci): open an issue when the npm package lacks model updates",
+   "createdAt": "2026-12-26T14:10:45.768714909Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3268"
+  },
+  {
+   "id": "session:d124b4a8-c7a3-409b-8833-8ccd5ee6da21",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51959053435,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:09:29.956747358Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:e1180c62-2ba0-42fd-b7ed-fcd1f5b4ad13",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51958687147,
+   "pr": 3261,
+   "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
+   "createdAt": "2026-12-26T14:06:19.190711939Z",
+   "status": "completed",
+   "aic": 132.804253,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 132.804253
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
+  },
+  {
+   "id": "session:300cccaf-5eba-415e-a1f4-7bfbe5763e2e",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51958678519,
+   "pr": 3261,
+   "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
+   "createdAt": "2026-12-26T14:06:15.130602685Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
+  },
+  {
+   "id": "session:9dab93cb-9340-4f5a-8545-3845886a0541",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51958618283,
+   "pr": 3267,
+   "prTitle": "docs(evals): record that the workflow token can run the evals pilot",
+   "createdAt": "2026-12-26T14:05:42.952171829Z",
+   "status": "completed",
+   "aic": 5.716224,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 5.716224
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3267"
+  },
+  {
+   "id": "session:17ec4040-1a2e-4047-b596-838fa33a6506",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51958609872,
+   "pr": 3267,
+   "prTitle": "docs(evals): record that the workflow token can run the evals pilot",
+   "createdAt": "2026-12-26T14:05:39.120923851Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3267"
+  },
+  {
+   "id": "session:0edf0ec0-e081-4c8d-b5cd-e30ea33f5698",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51958303231,
+   "pr": 3263,
+   "prTitle": "fix(desktop): show About at once, no duplicate update toast, add a status bar",
+   "createdAt": "2026-12-26T14:03:01.522412665Z",
+   "status": "completed",
+   "aic": 52.192231,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 52.192231
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3263"
+  },
+  {
+   "id": "session:e8fa18f0-d4be-4cd4-87dd-d5d8a54f00dc",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51958291628,
+   "pr": 3263,
+   "prTitle": "fix(desktop): show About at once, no duplicate update toast, add a status bar",
+   "createdAt": "2026-12-26T14:02:55.946395122Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3263"
+  },
+  {
+   "id": "session:4d557fa3-8ead-479a-b6c7-c3fe6e628ff0",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51958288472,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:02:53.999637559Z",
+   "status": "completed",
+   "aic": 223.033979,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 223.033979
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:d1bee5af-58fe-45fc-9e8c-ab7c792639fb",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51958278084,
+   "pr": 3266,
+   "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
+   "createdAt": "2026-12-26T14:02:48.473110206Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
+  },
+  {
+   "id": "session:1b7c2f2d-3f0d-4ee2-a7e7-57f877af1263",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51958137400,
+   "pr": 3265,
+   "prTitle": "fix(wrapped,insights): show friendly model names in host-built payloads",
+   "createdAt": "2026-12-26T14:01:34.638422497Z",
+   "status": "completed",
+   "aic": 64.672993,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 64.672993
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3265"
+  },
+  {
+   "id": "session:8181de89-526a-4883-88ee-fec6fadcdc17",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51958127956,
+   "pr": 3265,
+   "prTitle": "fix(wrapped,insights): show friendly model names in host-built payloads",
+   "createdAt": "2026-12-26T14:01:29.627240222Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3265"
+  },
+  {
+   "id": "session:b6715fd4-b025-4f52-ae02-aef6365edca2",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51957652172,
+   "pr": 3264,
+   "prTitle": "fix(security): detect stateless GitHub App installation tokens in secret scanners",
+   "createdAt": "2026-12-26T13:57:21.374008373Z",
+   "status": "completed",
+   "aic": 30.433837,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 30.433837
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3264"
+  },
+  {
+   "id": "session:c0d72a83-144e-4a2f-96f0-d27923ea2e95",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51957638293,
+   "pr": 3264,
+   "prTitle": "fix(security): detect stateless GitHub App installation tokens in secret scanners",
+   "createdAt": "2026-12-26T13:57:14.258766585Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3264"
+  },
+  {
+   "id": "session:274a1af3-7830-4144-9be9-d5d277c92f10",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51957221507,
+   "pr": 3260,
+   "prTitle": "fix(security): bound Visual Studio session decoding and defuse CSV formulas",
+   "createdAt": "2026-12-26T13:53:23.011863459Z",
+   "status": "completed",
+   "aic": 123.135082,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 123.135082
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3260"
+  },
+  {
+   "id": "session:442fbb87-3fea-478a-b392-7c00fbd06d2b",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51957208945,
+   "pr": 3260,
+   "prTitle": "fix(security): bound Visual Studio session decoding and defuse CSV formulas",
+   "createdAt": "2026-12-26T13:53:16.340403668Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3260"
+  },
+  {
+   "id": "session:132d8bf3-47d6-4f21-9316-7d57b64211bb",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51956979326,
+   "pr": 3263,
+   "prTitle": "fix(desktop): show About at once, no duplicate update toast, add a status bar",
+   "createdAt": "2026-12-26T13:51:11.080869637Z",
+   "status": "completed",
+   "aic": 106.716559,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 106.716559
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3263"
+  },
+  {
+   "id": "session:995f975c-f546-44ec-9385-98b2dc769f47",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51956960006,
+   "pr": 3263,
+   "prTitle": "fix(desktop): show About at once, no duplicate update toast, add a status bar",
+   "createdAt": "2026-12-26T13:51:01.032837967Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3263"
+  },
+  {
+   "id": "session:e3f0648d-73c7-4095-ab37-50ae57347e8c",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51956764028,
+   "pr": 3258,
+   "prTitle": "fix(security): harden the PR AI-cost action against untrusted checkouts and comments",
+   "createdAt": "2026-12-26T13:49:16.834830926Z",
+   "status": "completed",
+   "aic": 135.622383,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 135.622383
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3258"
+  },
+  {
+   "id": "session:93bf44d5-b618-4065-bc6d-84d980d2d991",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51956756447,
+   "pr": 3258,
+   "prTitle": "fix(security): harden the PR AI-cost action against untrusted checkouts and comments",
+   "createdAt": "2026-12-26T13:49:12.693401508Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3258"
+  },
+  {
+   "id": "session:ebc586af-d322-4c46-bcdc-d1b791a617a7",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51955603538,
+   "pr": 3257,
+   "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
+   "createdAt": "2026-12-26T13:38:48.619261205Z",
+   "status": "completed",
+   "aic": 311.920743,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 311.920743
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
+  },
+  {
+   "id": "session:fe389e8f-4778-48aa-aa24-b45a69fadd45",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51955596916,
+   "pr": 3257,
+   "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
+   "createdAt": "2026-12-26T13:38:44.813679731Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
+  },
+  {
+   "id": "session:af9fc383-efb8-4cf5-a035-86150acd7525",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51954900619,
+   "pr": 3259,
+   "prTitle": "fix(sharing-server): revoke admins when the last configured one is removed",
+   "createdAt": "2026-12-26T13:32:30.791085491Z",
+   "status": "completed",
+   "aic": 139.067132,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 139.067132
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3259"
+  },
+  {
+   "id": "session:1fcb5ffd-b4e6-4461-b0ce-1957570f78a6",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51954892266,
+   "pr": 3259,
+   "prTitle": "fix(sharing-server): revoke admins when the last configured one is removed",
+   "createdAt": "2026-12-26T13:32:26.404535822Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3259"
+  },
+  {
+   "id": "session:89877fd3-fdb7-4227-998f-b331668dae88",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51954647289,
+   "pr": 3262,
+   "prTitle": "fix(security): do not contact network folders listed in workspace files (CWE-73)",
+   "createdAt": "2026-12-26T13:30:21.545725858Z",
+   "status": "completed",
+   "aic": 68.153351,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 68.153351
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3262"
+  },
+  {
+   "id": "session:e658bdc2-c0f2-448b-937b-d28a9f9ebdf9",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51954631766,
+   "pr": 3262,
+   "prTitle": "fix(security): do not contact network folders listed in workspace files (CWE-73)",
+   "createdAt": "2026-12-26T13:30:14.347995339Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3262"
+  },
+  {
+   "id": "session:54111479-bfe7-4c98-b4fe-bce1d2263a8c",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51952862522,
+   "pr": 3258,
+   "prTitle": "fix(security): harden the PR AI-cost action against untrusted checkouts and comments",
+   "createdAt": "2026-12-26T13:14:25.012895807Z",
+   "status": "completed",
+   "aic": 109.626894,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 109.626894
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3258"
+  },
+  {
+   "id": "session:26993f86-2a1a-46e0-813a-0bdad2369b74",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51952854174,
+   "pr": 3258,
+   "prTitle": "fix(security): harden the PR AI-cost action against untrusted checkouts and comments",
+   "createdAt": "2026-12-26T13:14:20.47803377Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3258"
+  },
+  {
+   "id": "session:f1e2b556-383a-450d-a5e0-0afa064bc11f",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51944151584,
+   "pr": 3261,
+   "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
+   "createdAt": "2026-12-26T11:55:58.949786698Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
+  },
+  {
+   "id": "session:12f15f0f-4614-4df0-82dd-3640cf9319d2",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51944144957,
+   "pr": 3261,
+   "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
+   "createdAt": "2026-12-26T11:55:55.26967645Z",
+   "status": "completed",
+   "aic": 186.215555,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 186.215555
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
+  },
+  {
+   "id": "session:6713e7dd-c03e-4129-be61-e14ea901eaa0",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51944131865,
+   "pr": 3261,
+   "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
+   "createdAt": "2026-12-26T11:55:47.720054975Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
+  },
+  {
+   "id": "session:9f2a4034-60c9-4719-b29d-6d152cf0aad5",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51944054853,
+   "pr": 3260,
+   "prTitle": "fix(security): bound Visual Studio session decoding and defuse CSV formulas",
+   "createdAt": "2026-12-26T11:55:04.443401404Z",
+   "status": "completed",
+   "aic": 133.364782,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 133.364782
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3260"
+  },
+  {
+   "id": "session:f4345dc0-9558-4c55-b3d0-6f5fc840e1ac",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51944041783,
+   "pr": 3260,
+   "prTitle": "fix(security): bound Visual Studio session decoding and defuse CSV formulas",
+   "createdAt": "2026-12-26T11:54:57.602866098Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3260"
+  },
+  {
+   "id": "session:7d4907c9-bb4b-47b6-aadc-7b0d82a181b6",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51943643230,
+   "pr": 3257,
+   "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
+   "createdAt": "2026-12-26T11:51:15.828215699Z",
+   "status": "completed",
+   "aic": 513.614284,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 513.614284
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
+  },
+  {
+   "id": "session:c49c1b1a-5976-4edc-92c7-f21bca013ed4",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51943638786,
+   "pr": 3257,
+   "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
+   "createdAt": "2026-12-26T11:51:13.065822475Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
+  },
+  {
+   "id": "session:65bc39ce-bcaf-40d9-9d72-eedcf6188134",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51943470488,
+   "pr": 3259,
+   "prTitle": "fix(sharing-server): revoke admins when the last configured one is removed",
+   "createdAt": "2026-12-26T11:49:36.32143188Z",
+   "status": "completed",
+   "aic": 124.824763,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 124.824763
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3259"
+  },
+  {
+   "id": "session:19bc94b2-8bc1-45fb-877f-49a3d65e039b",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51943458561,
+   "pr": 3259,
+   "prTitle": "fix(sharing-server): revoke admins when the last configured one is removed",
+   "createdAt": "2026-12-26T11:49:29.627571354Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3259"
+  },
+  {
+   "id": "session:3d3e4beb-9c2f-4936-81ae-ceb85d9f149c",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51942974570,
+   "pr": 3258,
+   "prTitle": "fix(security): harden the PR AI-cost action against untrusted checkouts and comments",
+   "createdAt": "2026-12-26T11:44:55.50142182Z",
+   "status": "completed",
+   "aic": 113.313847,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 113.313847
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3258"
+  },
+  {
+   "id": "session:ca0edc23-97b4-4331-97ac-290f70cf2643",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51942960279,
+   "pr": 3258,
+   "prTitle": "fix(security): harden the PR AI-cost action against untrusted checkouts and comments",
+   "createdAt": "2026-12-26T11:44:48.13540834Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3258"
+  },
+  {
+   "id": "session:7bef7729-14b6-4e5d-a777-a0b9d343b7b0",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51942279998,
+   "pr": 3257,
+   "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
+   "createdAt": "2026-12-26T11:38:26.360596473Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
+  },
+  {
+   "id": "session:28bc4124-b050-4e4d-808c-a4a1581900ef",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 51942060909,
+   "pr": 3257,
+   "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
+   "createdAt": "2026-12-26T11:36:20.762315233Z",
+   "status": "completed",
+   "aic": 11.925173,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 11.925173
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
+  },
+  {
+   "id": "session:e3b4e103-bcab-4921-8426-d45f8609d6fd",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51942050020,
+   "pr": 3257,
+   "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
+   "createdAt": "2026-12-26T11:36:14.558377083Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
+  },
+  {
+   "id": "session:e1508430-9c07-4c15-8453-85ca0e34f707",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 51940359540,
+   "pr": 3256,
+   "prTitle": "docs(security): mark AG-01 prompt-injection checks as Have",
+   "createdAt": "2026-12-26T11:20:35.372627367Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3256"
   },
   {
    "id": "run:51937426389",
@@ -96,24 +3547,30 @@
    "modelCallChecked": true
   },
   {
-   "id": "run:51936687062",
+   "id": "session:50279b11-3d02-4228-ac63-fe9e2aa1fc7a",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "runId": 51936687062,
-   "pr": 3255,
-   "prTitle": "fix(desktop): make pnpm test bundle again and run it in CI",
-   "createdAt": "2026-12-26T10:46:38Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
    "workflow": "GitHub Advanced Security",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 4,
+   "runId": 51937427753,
+   "pr": 3228,
+   "prTitle": "refactor: decompose scheduleServerMemoriesRefresh into focused helpers",
+   "createdAt": "2026-12-26T10:53:39.143178443Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 3,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51936687062"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51937427753",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:51936684054",
@@ -147,24 +3604,30 @@
    "modelCallChecked": true
   },
   {
-   "id": "run:51936284841",
+   "id": "session:f44c1935-a04f-4fa8-b66e-88f1bb273bb9",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "runId": 51936284841,
+   "workflow": "GitHub Advanced Security",
+   "runId": 51936687062,
    "pr": 3255,
    "prTitle": "fix(desktop): make pnpm test bundle again and run it in CI",
-   "createdAt": "2026-12-26T10:42:50Z",
-   "status": "success",
+   "createdAt": "2026-12-26T10:46:35.873604753Z",
+   "status": "completed",
    "aic": null,
-   "models": [],
    "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
-   "event": "dynamic",
-   "attempt": 1,
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
    "actionsMinutes": 4,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51936284841"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51936687062",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:51936281474",
@@ -198,24 +3661,56 @@
    "modelCallChecked": true
   },
   {
-   "id": "run:51935538848",
+   "id": "session:c1a39298-3194-4c29-ab39-7f914e63e286",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
+   "workflow": "GitHub Advanced Security",
+   "runId": 51936284841,
+   "pr": 3255,
+   "prTitle": "fix(desktop): make pnpm test bundle again and run it in CI",
+   "createdAt": "2026-12-26T10:42:48.19307306Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 4,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51936284841",
+   "event": "dynamic",
+   "attempt": 1
+  },
+  {
+   "id": "session:f2caa722-c2cf-43c3-a4c3-3163d4143330",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": "GitHub Advanced Security",
    "runId": 51935538848,
    "pr": 3254,
    "prTitle": "chore(desktop): bump to 0.4.0",
-   "createdAt": "2026-12-26T10:35:49Z",
-   "status": "success",
+   "createdAt": "2026-12-26T10:35:47.207697827Z",
+   "status": "completed",
    "aic": null,
-   "models": [],
    "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
-   "event": "dynamic",
-   "attempt": 1,
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
    "actionsMinutes": 3,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51935538848"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51935538848",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:51935532810",
@@ -348,24 +3843,30 @@
    "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51787751912"
   },
   {
-   "id": "run:51745729584",
+   "id": "session:06271938-c1bb-44af-ab2b-615a1cc3f0ad",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
+   "workflow": "GitHub Advanced Security",
    "runId": 51745729584,
    "pr": 3251,
    "prTitle": "chore(desktop): remove the unused DesktopSharePlatform type",
-   "createdAt": "2026-12-25T07:14:46Z",
-   "status": "success",
+   "createdAt": "2026-12-25T07:14:43.74131919Z",
+   "status": "completed",
    "aic": null,
-   "models": [],
    "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
-   "event": "dynamic",
-   "attempt": 1,
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
    "actionsMinutes": 4,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51745729584"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51745729584",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:51745721705",
@@ -450,26 +3951,6 @@
    "modelCallChecked": true
   },
   {
-   "id": "run:51575157364",
-   "repo": "rajbos/ai-engineering-fluency",
-   "kind": "security-agent",
-   "runId": 51575157364,
-   "pr": 3248,
-   "prTitle": "fix(ci): stop the VSIX webview check hanging after it prints OK",
-   "createdAt": "2026-12-24T11:26:28Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 3,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51575157364"
-  },
-  {
    "id": "run:51575150743",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "custom-workflow",
@@ -499,6 +3980,32 @@
    "runnerOs": "linux",
    "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51575150743",
    "modelCallChecked": true
+  },
+  {
+   "id": "session:1eb47fe2-a558-444c-b16e-f579d20df5fc",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": "GitHub Advanced Security",
+   "runId": 51575157364,
+   "pr": 3248,
+   "prTitle": "fix(ci): stop the VSIX webview check hanging after it prints OK",
+   "createdAt": "2026-12-24T11:26:26.224034494Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 3,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51575157364",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:51572351769",
@@ -535,7 +4042,7 @@
    "id": "session:238465f7-6ffb-419f-bca2-a26021ca4bfa",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51572358244,
    "pr": 3247,
    "prTitle": "refactor(diagnostics): split the tab rendering out of the webview's main.ts",
@@ -553,9 +4060,7 @@
    ],
    "actionsMinutes": 4,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51572358244",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3247"
   },
   {
    "id": "run:51491364213",
