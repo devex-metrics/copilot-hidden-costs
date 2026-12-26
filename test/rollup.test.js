@@ -154,8 +154,8 @@ test('compareRepos only counts reviews with a known cost, highest average first'
 		record({ aic: 900, review: null }), record({ repo: 'o/unknown', aic: null }),
 	], data);
 	assert.deepEqual(list, [
-		{ repo: 'o/pub', known: 1, usd: 9, average: 9, prs: 1, perPr: 9, reviewsPerPr: 1, levels: [{ level: null, known: 1, share: 1, average: 9 }] },
-		{ repo: 'o/priv', known: 2, usd: 4, average: 2, prs: 1, perPr: 4, reviewsPerPr: 2, levels: [{ level: 'lite', known: 1, share: 0.5, average: 1 }, { level: 'max', known: 1, share: 0.5, average: 3 }] },
+		{ repo: 'o/pub', known: 1, usd: 9, average: 9, prs: 1, perPr: 9, reviewsPerPr: 1, levels: [{ level: null, known: 1, share: 1, costShare: 1, average: 9 }] },
+		{ repo: 'o/priv', known: 2, usd: 4, average: 2, prs: 1, perPr: 4, reviewsPerPr: 2, levels: [{ level: 'lite', known: 1, share: 0.5, costShare: 0.25, average: 1 }, { level: 'max', known: 1, share: 0.5, costShare: 0.75, average: 3 }] },
 	]);
 	const [noPr] = compareRepos([record({ pr: null })], data);
 	assert.deepEqual([noPr.average, noPr.perPr, noPr.reviewsPerPr], [1, null, null]);

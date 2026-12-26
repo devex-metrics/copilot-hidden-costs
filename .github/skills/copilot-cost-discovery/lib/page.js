@@ -506,7 +506,7 @@ function repoRow(item, label, scale) {
 		el('div', { className: 'levels' }, ...item.levels.map(l => {
 			const fill = el('i');
 			fill.style.cssText = `width:${scale ? 100 * l.average / scale : 0}%;background:${LEVEL_COLORS[l.level] ?? 'var(--axis)'}`;
-			return el('div', {}, el('span', { textContent: levelName(l.level) }), el('div', {}, fill), el('b', { textContent: usd(l.average) }), el('span', { textContent: `${many(l.known, 'review')}, ${percent(l.share)}` }));
+			return el('div', {}, el('span', { textContent: levelName(l.level) }), el('div', {}, fill), el('b', { textContent: usd(l.average) }), el('span', { textContent: `${many(l.known, 'review')} (${percent(l.share)})` }), el('span', { textContent: l.costShare === null ? '' : `${percent(l.costShare)} of cost` }));
 		})));
 }
 
@@ -525,7 +525,7 @@ function repoSection(records, add) {
 	};
 	draw();
 	const without = new Set(records.filter(r => r.kind === 'code-review').map(r => r.repo)).size - repos.length;
-	add('repositories', 'Repositories side by side', `Copilot code reviews with a known cost, highest average first. The bars show the average cost per effort level, all on one scale, with the number of reviews and their share in the repository. An average of a few reviews says little. Choose a repository to filter the rest of the page.${without ? ` Left out, because no review has a known cost: ${num(without)} ${without === 1 ? 'repository' : 'repositories'}.` : ''}`, list, more);
+	add('repositories', 'Repositories side by side', `Copilot code reviews with a known cost, highest average first. The bars show the average cost per effort level, all on one scale, followed by how often the repository got that level and which part of its review cost that was. An average of a few reviews says little. Choose a repository to filter the rest of the page.${without ? ` Left out, because no review has a known cost: ${num(without)} ${without === 1 ? 'repository' : 'repositories'}.` : ''}`, list, more);
 }
 
 // ---------------------------------------------------------------- filters

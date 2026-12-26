@@ -159,7 +159,8 @@ export function repoLabels(names) {
 
 /**
  * What a Copilot code review costs per repository, highest average first. Everything is about the `known`
- * reviews with a known cost; repositories without one are left out. `usd` is AI cost only.
+ * reviews with a known cost; repositories without one are left out. `usd` is AI cost only. Per level,
+ * `share` is its part of the reviews and `costShare` its part of the cost, null when the cost is zero.
  */
 export function compareRepos(records, data) {
 	const repos = new Map();
@@ -171,9 +172,10 @@ export function compareRepos(records, data) {
 	return [...repos].map(([repo, reviews]) => {
 		const onPr = reviews.filter(r => r.pr !== null);
 		const prs = new Set(onPr.map(prKey)).size;
+		const total = cost(reviews);
 		const levels = [...Object.keys(REVIEW_LEVELS), null].map(level => {
 			const own = reviews.filter(r => (r.review?.level ?? null) === level);
-			return { level, known: own.length, share: own.length / reviews.length, average: own.length ? cost(own) / own.length : null };
+			return { level, known: own.length, share: own.length / reviews.length, costShare: total ? cost(own) / total : null, average: own.length ? cost(own) / own.length : null };
 		}).filter(l => l.known);
 		return { repo, known: reviews.length, usd: cost(reviews), average: cost(reviews) / reviews.length, prs, perPr: prs ? cost(onPr) / prs : null, reviewsPerPr: prs ? onPr.length / prs : null, levels };
 	}).sort((a, b) => b.average - a.average || a.repo.localeCompare(b.repo));
