@@ -42,8 +42,8 @@ Copilot and ask, for example:
 
 > What did Copilot code review cost in owner/name in the last 30 days?
 
-To use the skill in another repository, copy the folder
-[.github/skills/copilot-cost-discovery](.github/skills/copilot-cost-discovery/SKILL.md) to the same place there.
+To ask the same question from another repository, [install the skill](#install-the-skill-in-another-repository)
+there.
 
 You can also run the scripts yourself:
 
@@ -70,6 +70,55 @@ npm run report
 `workflows` lists [your own AI workflows](#compare-with-your-own-ai-review-workflow); leave it empty if you have
 none. Per setting, a flag wins over an environment variable, and that wins over the file. The workflow does not read
 this file: it uses the repository variables below.
+
+## Install the skill in another repository
+
+The skill is one folder with a `SKILL.md` and the scripts it runs. It has no dependencies, so there is nothing
+to build. Install it by hand or with Microsoft's [APM](https://microsoft.github.io/apm/) (Agent Package Manager).
+
+### By hand
+
+Copy the folder [.github/skills/copilot-cost-discovery](.github/skills/copilot-cost-discovery/SKILL.md) to
+`.github/skills/copilot-cost-discovery` in your repository. Run this in the root of your repository:
+
+```bash
+git clone --depth 1 https://github.com/devex-metrics/copilot-hidden-costs /tmp/copilot-hidden-costs
+mkdir -p .github/skills
+cp -r /tmp/copilot-hidden-costs/.github/skills/copilot-cost-discovery .github/skills/
+```
+
+Or in PowerShell:
+
+```powershell
+git clone --depth 1 https://github.com/devex-metrics/copilot-hidden-costs $env:TEMP\copilot-hidden-costs
+New-Item -ItemType Directory -Force .github\skills | Out-Null
+Copy-Item -Recurse $env:TEMP\copilot-hidden-costs\.github\skills\copilot-cost-discovery .github\skills\
+```
+
+Copy the whole folder, not only `SKILL.md`: the scripts and `lib/` belong to it. To update, copy it again.
+
+### With APM
+
+[Install APM](https://microsoft.github.io/apm/getting-started/installation/) and run this in the root of your
+repository:
+
+```bash
+apm install devex-metrics/copilot-hidden-costs/.github/skills/copilot-cost-discovery
+```
+
+APM copies the whole folder to `.agents/skills/copilot-cost-discovery/`, adds the skill to `apm.yml` and records
+the commit in `apm.lock.yaml`. Commit those. It adds its download folder `apm_modules/` to `.gitignore`.
+
+- **`No harness detected`** means that APM could not tell which agent you use. Add `--target copilot`, or
+  another name from `apm targets`.
+- **The scripts are in another folder** than the examples in this README show. Use
+  `node .agents/skills/copilot-cost-discovery/discover.mjs`, and the same for `report.mjs`.
+- **To stay on one version**, add a commit to the end, such as `#7cbf12a`. Without it, `apm.lock.yaml` keeps you
+  on the commit you installed until you update.
+- **To install it for all your repositories**, add `-g`. APM then installs to your user folder instead.
+
+The `npm run` commands and the workflow are part of this repository, not of the skill. For a published report,
+[fork this repository](#publish-the-report-with-github-actions).
 
 ## Publish the report with GitHub Actions
 
