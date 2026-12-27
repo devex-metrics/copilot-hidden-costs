@@ -209,7 +209,7 @@ li { max-width: 80ch; } .pulls li { max-width: none; }
 <details><summary>What this report can and cannot show</summary>
 <h3>Where each number comes from</h3>
 <div class="scroll"><table><thead><tr><th>Source</th><th>What you see</th><th>Read from</th><th>Limits</th></tr></thead>
-<tbody><tr><td>Copilot code review</td><td>Exact AI Credits, effort level and reviewer models per review</td><td>Copilot agent task API</td><td>No cost for reviews from before early November 2026. Needs an OAuth user token: a PAT or GitHub App shows the reviews and their Actions minutes, not their cost</td></tr><tr><td>Agentic workflows (gh-aw)</td><td>Exact AI Credits per model call, agent plus threat detection</td><td>&#34;usage&#34; artifact of the run</td><td>Until the artifact expires</td></tr><tr><td>Your own AI workflows</td><td>Exact AI Credits per model</td><td>&#34;Copilot usage:&#34; block in the job log</td><td>Only runs that print the block, until the log expires. Runs from before the workflow printed it stay without a cost</td></tr><tr><td>AI security scan</td><td>Exact AI Credits per model</td><td>Job log</td><td>Until the log expires</td></tr><tr><td>Security review on PRs, cloud agent, other agents</td><td>AI Credits when GitHub reports them</td><td>Copilot agent task API</td><td>Needs an OAuth user token. Some sessions have no cost in the API</td></tr><tr><td>Code quality</td><td>Runs and Actions minutes</td><td>Actions API</td><td>CodeQL based runs report no AI Credits</td></tr></tbody></table></div>
+<tbody><tr><td>Copilot code review</td><td>Exact AI Credits, effort level and reviewer models per review</td><td>Copilot agent task API</td><td>No cost for reviews from before early November 2026. Needs an OAuth user token: a PAT or GitHub App shows the reviews and their Actions minutes, not their cost</td></tr><tr><td>Agentic workflows (gh-aw)</td><td>Exact AI Credits per model call, agent plus threat detection</td><td>&#34;usage&#34; artifact of the run</td><td>Until the artifact expires</td></tr><tr><td>Your own AI workflows</td><td>Exact AI Credits per model</td><td>&#34;Copilot usage:&#34; block in the job log</td><td>Only runs that print the block, until the log expires. Runs from before the workflow printed it stay without a cost</td></tr><tr><td>AI security scan (&#34;AI Scan for repositories&#34;)</td><td>Exact AI Credits per model</td><td>Job log</td><td>Until the log expires</td></tr><tr><td>AI Scan on pull requests</td><td>Which scans ran (&#34;AI Scan for pull requests&#34;, &#34;Scan for AI applications&#34;) and with which model</td><td>Copilot agent task API</td><td>GitHub gives no cost: not in the session, its task or the job log. Needs an OAuth user token</td></tr><tr><td>Cloud agent, other agents</td><td>AI Credits when GitHub reports them</td><td>Copilot agent task API</td><td>Needs an OAuth user token. Some sessions have no cost in the API</td></tr><tr><td>Code quality</td><td>Runs and Actions minutes</td><td>Actions API</td><td>CodeQL based runs report no AI Credits</td></tr></tbody></table></div>
 <ul>
 <li><b>Nothing is estimated except the forecast.</b> The AI Credits in the total come only from runs that report them. A run that reports none counts as a run without cost data, never as $0, so the real total is the same or higher. "What is missing from these numbers" shows which sources, and why.</li>
 <li><b>Not every run calls a model.</b> A workflow can stop before its AI step, for example because a check decided that no review was needed. When GitHub's list of jobs and steps shows that no step with the Copilot token or CLI ran, the run is counted apart: it has no cost to report. Otherwise it stays a run without cost data.</li>
@@ -319,6 +319,26 @@ function silentWorkflows(repos, { repo = '', sources = new Set(), model = '' } =
 
 /** Review effort levels of Copilot code review, cheapest first. */
 const REVIEW_LEVELS = { lite: 'Lite', balanced: 'Balanced', max: 'Max' };
+
+/** AI security scans on pull requests, by the names in GitHub's settings. */
+const SECURITY_SCANS = { 'pull-request': 'AI Scan for pull requests', 'ai-applications': 'Scan for AI applications' };
+
+/** How many of these sessions did each security scan, per model, in the order of SECURITY_SCANS. */
+function securityScanCounts(records) {
+	const counts = new Map();
+	for (const { scan, model, effort } of records.flatMap(r => r.scans ?? [])) {
+		const key = `${scan}|${model}|${effort}`;
+		const entry = counts.get(key) ?? { scan, model, effort, runs: 0 };
+		entry.runs++;
+		counts.set(key, entry);
+	}
+	const order = Object.keys(SECURITY_SCANS);
+	return [...counts.values()].sort((a, b) => order.indexOf(a.scan) - order.indexOf(b.scan) || b.runs - a.runs);
+}
+
+/** Those scans as text, such as `AI Scan for pull requests ×2: opus (high); Scan for AI applications: opus (medium)`. */
+const securityScansLabel = records => securityScanCounts(records)
+	.map(s => `${SECURITY_SCANS[s.scan] ?? s.scan}${s.runs > 1 ? ` ×${s.runs}` : ''}: ${s.model ? modelLabel(s) : 'model not recorded'}`).join('; ');
 
 const reviewersLabel = review => (review?.reviewers ?? []).map(m => `${m.count}× ${modelLabel(m)}`).join(', ');
 
@@ -626,7 +646,7 @@ function rollups(data) {
 
 /* Browser code of the report. Inlined after rollup.mjs, whose functions it uses.
    Names and titles come from repositories, so they only reach the page through textContent. */
-/* global DEFAULT_PERIOD, FINDING_MIN, REVIEW_LEVELS, TIMELINE_ORDERS, average, axisCut, byModel, compareRepos, effortSequence, filtersFromQuery, findings, forecast, group, isIdle, legendSources, linearTrend, missingCost, modelLabel, pricedPrs, prKey, queryFromFilters, recordCost, repoLabels, reviewChoices, reviewTimeline, reviewersLabel, silentWorkflows, weekStart, weekly */
+/* global DEFAULT_PERIOD, FINDING_MIN, REVIEW_LEVELS, SECURITY_SCANS, TIMELINE_ORDERS, average, axisCut, byModel, compareRepos, effortSequence, filtersFromQuery, findings, forecast, group, isIdle, legendSources, linearTrend, missingCost, modelLabel, pricedPrs, prKey, queryFromFilters, recordCost, repoLabels, reviewChoices, reviewTimeline, reviewersLabel, securityScanCounts, securityScansLabel, silentWorkflows, weekStart, weekly */
 const data = JSON.parse(document.getElementById('data').textContent);
 const now = Date.parse(data.generatedAt);
 const DAY_MS = 86_400_000;
@@ -637,7 +657,7 @@ const KINDS = {
 	'agentic-workflow': ['Agentic workflows (gh-aw)', 'var(--c2)'],
 	'custom-workflow': ['Your own AI workflows', 'var(--c3)'],
 	'ai-security-scan': ['AI security scan', 'var(--c4)'],
-	'security-agent': ['Security review on PRs', 'var(--c5)'],
+	'security-agent': ['AI Scan on pull requests', 'var(--c5)'],
 	'cloud-agent': ['Copilot cloud agent', 'var(--c6)'],
 	'other-agent': ['Other agents', 'var(--c7)'],
 	'code-quality': ['Code quality', 'var(--c8)'],
@@ -1095,10 +1115,12 @@ function pullTable(records) {
 	const lists = new Map();
 	for (const r of records) if (r.pr !== null) lists.set(prKey(r), [...(lists.get(prKey(r)) ?? []), r]);
 	const efforts = new Map([...lists].map(([key, list]) => [key, effortSequence(list)]));
+	const scans = new Map([...lists].map(([key, list]) => [key, securityScansLabel(list)]));
 	return el('div', {}, el('p', { className: 'sub', textContent: 'All pull requests with AI activity, also without a review. A review round is one Copilot code review.' }), table([
 		{ ...named('Pull request', g => { const [repo, pr] = g.key.split('#'); return prLink(repo, pr, `${g.key} ${lists.get(g.key)[0].prTitle ?? ''}`); }), wide: true },
 		cost, n('AI Credits', g => g.aic, credits), n('Review rounds', g => g.reviews),
 		named('Review effort, in order', g => efforts.get(g.key), g => efforts.get(g.key)), n('All AI runs', g => g.runs),
+		...([...scans.values()].some(Boolean) ? [{ ...named('Security scans', g => scans.get(g.key), g => scans.get(g.key)), wide: true }] : []),
 		n('Runs without cost data', g => g.unknown || null), named('Models', g => g.models.join(', '), g => g.models.join(', ')),
 	], pulls));
 }
@@ -1240,8 +1262,8 @@ function download() {
 		// A leading = + - @ would run as a formula in a spreadsheet.
 		return `"${(/^[=+\-@\t]/.test(text) ? `'${text}` : text).replace(/"/g, '""')}"`;
 	};
-	const rows = [['date', 'repository', 'source', 'workflow', 'pull_request', 'title', 'review_effort', 'reviewer_models', 'models', 'ai_credits', 'actions_minutes', 'cost_usd', 'missing_reason', 'url'],
-		...inPeriod(scoped()).map(r => [r.createdAt, r.repo, kindName(r.kind), r.workflow, r.pr, r.prTitle, r.review ? levelName(r.review.level) : '', reviewersLabel(r.review), r.models.map(modelLabel).join('; '), r.aic, r.actionsMinutes, recordCost(r, data).usd.toFixed(4), r.reason, r.url])];
+	const rows = [['date', 'repository', 'source', 'workflow', 'pull_request', 'title', 'review_effort', 'reviewer_models', 'security_scans', 'models', 'ai_credits', 'actions_minutes', 'cost_usd', 'missing_reason', 'url'],
+		...inPeriod(scoped()).map(r => [r.createdAt, r.repo, kindName(r.kind), r.workflow, r.pr, r.prTitle, r.review ? levelName(r.review.level) : '', reviewersLabel(r.review), securityScansLabel([r]), r.models.map(modelLabel).join('; '), r.aic, r.actionsMinutes, recordCost(r, data).usd.toFixed(4), r.reason, r.url])];
 	const url = URL.createObjectURL(new Blob([rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
 	el('a', { href: url, download: 'copilot-costs.csv' }).click();
 	URL.revokeObjectURL(url);
@@ -1516,6 +1538,7 @@ function content() {
 		{ title: 'PR', sort: r => r.pr ?? -1, value: r => (r.pr === null ? '' : prLink(r.repo, r.pr, `#${r.pr}`)) },
 		named('Model', r => r.models.map(modelLabel).join(', '), r => r.models.map(modelLabel).join(', ')),
 		named('Review effort', r => (r.review ? levelName(r.review.level) : ''), r => (r.review ? levelName(r.review.level) : '')),
+		...(records.some(r => r.scans) ? [{ ...named('Security scans', r => securityScansLabel([r]), r => securityScansLabel([r])), wide: true }] : []),
 		{ title: 'AI Credits', sort: r => r.aic ?? -1, value: r => (r.aic === null ? REASONS[r.reason] ?? 'unknown' : isIdle(r) ? 'no model called' : credits(r.aic)) },
 		n('Actions minutes', r => r.actionsMinutes),
 		{ title: 'Cost', sort: r => (r.aic === null ? -1 : recordCost(r, data).usd), value: r => (r.aic === null && !recordCost(r, data).usd ? '' : usd(recordCost(r, data).usd)) },
@@ -1537,9 +1560,16 @@ function missingSection(records, total, add) {
 	const why = new Map(missing.map(m => [m.kind, m.reasons]));
 	const reason = m => `${m.reasons.length > 1 ? 'mostly: ' : ''}${REASONS[m.reasons[0][0]] ?? 'unknown'}`;
 	const early = records.filter(r => r.kind === 'code-review' && r.reason === 'not-in-api' && r.createdAt < REVIEW_COSTS_SINCE).length;
+	// One session can do both scans, so these numbers can add up to more than the sessions.
+	const scanned = records.filter(r => r.kind === 'security-agent' && r.reason === 'not-in-api');
+	const scans = Object.entries(SECURITY_SCANS)
+		.map(([scan, name]) => [name, securityScanCounts(scanned).filter(s => s.scan === scan).reduce((sum, s) => sum + s.runs, 0)])
+		.filter(([, runs]) => runs).map(([name, runs]) => `"${name}" in ${num(runs)}`).join(' and ');
+	const unrecorded = scanned.filter(r => !r.scans).length;
 	const lines = [
 		...missing.map(m => `${kindName(m.kind)}: ${num(m.runs)} without a known cost (${reason(m)})`),
 		...(early ? [`GitHub reports the cost of code reviews only since early November 2026: ${num(early)} of the reviews without a known cost ${early === 1 ? 'is' : 'are'} older`] : []),
+		...(scanned.length ? [`GitHub gives no cost for AI Scan on pull requests, although it uses AI Credits.${scans ? ` One session can do two scans: ${scans} of these ${num(scanned.length)} session${scanned.length === 1 ? '' : 's'}${unrecorded ? `, and which ones is not known for ${num(unrecorded)}` : ''}` : ''}`] : []),
 		...unreported.map(w => `${w.workflow} in ${w.repo}: looks like it uses Copilot, but none of its ${num(w.runs)} run${w.runs === 1 ? '' : 's'} in the whole scan reported a cost. Not included in the numbers`),
 		...(total.idle ? [`${num(total.idle)} runs ended before calling a model, so they have no AI cost`] : []),
 	];
