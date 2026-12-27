@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-27T09:30:13.063Z",
+ "generatedAt": "2026-12-27T10:55:51.249Z",
  "since": "2026-09-27T00:00:00Z",
  "authMode": "app",
  "creditUsd": 0.01,
@@ -17,7 +17,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:05.651Z",
+    "at": "2026-12-27T10:54:49.923Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -30,7 +30,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:06.429Z",
+    "at": "2026-12-27T10:54:50.671Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -43,7 +43,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:11.105Z",
+    "at": "2026-12-27T10:54:54.987Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -56,7 +56,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:12.828Z",
+    "at": "2026-12-27T10:54:56.350Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -69,7 +69,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:13.326Z",
+    "at": "2026-12-27T10:54:56.919Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -82,7 +82,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:13.857Z",
+    "at": "2026-12-27T10:54:57.607Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -95,7 +95,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:14.829Z",
+    "at": "2026-12-27T10:54:58.546Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -108,7 +108,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:17.758Z",
+    "at": "2026-12-27T10:55:00.626Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -121,7 +121,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:18.368Z",
+    "at": "2026-12-27T10:55:01.112Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -134,7 +134,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:19.265Z",
+    "at": "2026-12-27T10:55:02.348Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -147,7 +147,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:19.713Z",
+    "at": "2026-12-27T10:55:02.764Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -160,7 +160,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:21.815Z",
+    "at": "2026-12-27T10:55:05.405Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -173,7 +173,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:22.229Z",
+    "at": "2026-12-27T10:55:05.683Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -186,7 +186,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:22.493Z",
+    "at": "2026-12-27T10:55:05.950Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -199,7 +199,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:22.788Z",
+    "at": "2026-12-27T10:55:06.263Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -212,7 +212,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:23.157Z",
+    "at": "2026-12-27T10:55:06.533Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -225,7 +225,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:23.899Z",
+    "at": "2026-12-27T10:55:07.618Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -238,7 +238,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:24.229Z",
+    "at": "2026-12-27T10:55:07.957Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [
@@ -257,7 +257,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:25.201Z",
+    "at": "2026-12-27T10:55:08.909Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -270,7 +270,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:25.787Z",
+    "at": "2026-12-27T10:55:09.246Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -283,7 +283,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:27.407Z",
+    "at": "2026-12-27T10:55:10.564Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -296,7 +296,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:28.367Z",
+    "at": "2026-12-27T10:55:11.862Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -309,7 +309,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:31.700Z",
+    "at": "2026-12-27T10:55:14.444Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -322,7 +322,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:33.254Z",
+    "at": "2026-12-27T10:55:15.513Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -335,7 +335,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:35.561Z",
+    "at": "2026-12-27T10:55:16.948Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -348,7 +348,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:36.804Z",
+    "at": "2026-12-27T10:55:18.503Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -361,7 +361,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:37.560Z",
+    "at": "2026-12-27T10:55:19.118Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -374,7 +374,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:37.962Z",
+    "at": "2026-12-27T10:55:19.402Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -387,7 +387,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:29:39.309Z",
+    "at": "2026-12-27T10:55:20.381Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -400,7 +400,7 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T09:30:09.287Z",
+    "at": "2026-12-27T10:55:47.900Z",
     "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
@@ -408,6 +408,54 @@
   }
  ],
  "records": [
+  {
+   "id": "session:c83f314a-c8a3-487a-b672-f274d2b2d1c7",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52097896067,
+   "pr": 3278,
+   "prTitle": "fix(ci): save the mutation report again and fail when it is missing",
+   "createdAt": "2026-12-27T10:54:42.205834147Z",
+   "status": "in_progress",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3278"
+  },
+  {
+   "id": "session:e7b5a3b9-5852-468a-a445-628c60649171",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52092437336,
+   "pr": 3277,
+   "prTitle": "chore(skills): update copilot-cost-discovery to v0.1.4",
+   "createdAt": "2026-12-27T10:06:27.063698834Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3277"
+  },
   {
    "id": "session:bd102ec9-d7d5-4f3b-becb-2aa50661768d",
    "repo": "rajbos/ai-engineering-fluency",
@@ -745,7 +793,7 @@
    "id": "session:6834ebb7-ab00-4bb8-b4f6-9b538c852617",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52002619731,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -762,13 +810,11 @@
     }
    ],
    "actionsMinutes": 3,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52002619731",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 3
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:37e9cca5-216d-4dea-adec-c53a9953ed92",
@@ -855,7 +901,7 @@
    "id": "session:b7dd2c5e-ca8d-463a-9c26-a1340f59fed8",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52001010236,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -872,13 +918,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52001010236",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:ee6b4742-7dda-4194-80fe-53208bec8fdb",
@@ -968,7 +1012,7 @@
    "id": "session:b87c5fa2-ea68-4838-8b40-32d01b8b1452",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51999517336,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -985,13 +1029,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51999517336",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:8c615626-9324-4dd1-8ffe-ccb17d203e23",
@@ -1081,7 +1123,7 @@
    "id": "session:f2579f96-32e1-42d5-a4ca-a965690cd32d",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51997893646,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -1098,13 +1140,11 @@
     }
    ],
    "actionsMinutes": 3,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51997893646",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 3
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:247badc8-632f-404c-be46-59a53d926884",
@@ -1194,7 +1234,7 @@
    "id": "session:fe352547-a742-4cda-b524-5f13f836cdaf",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51995969301,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -1211,13 +1251,11 @@
     }
    ],
    "actionsMinutes": 3,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51995969301",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 3
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "run:51994862682",
@@ -1257,7 +1295,7 @@
    "id": "session:3937105e-0e2c-459f-83ee-50208be928dc",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51994863050,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -1274,13 +1312,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51994863050",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:fc294954-6b70-4ff9-88a9-ed4504578121",
@@ -1370,7 +1406,7 @@
    "id": "session:6ea3cfea-56f9-4ea8-9c23-6a9671d1de6b",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51994284525,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -1387,13 +1423,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51994284525",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:0cb7d8ca-0dc7-4678-86ab-dfd83e276664",
@@ -1483,7 +1517,7 @@
    "id": "session:7fd7196a-cb03-48a8-bda5-72ee980a1f7c",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51993302058,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -1500,13 +1534,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51993302058",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:5bc21b03-1e84-473d-a335-bce0d241a523",
@@ -1596,7 +1628,7 @@
    "id": "session:0e0745ee-0a02-4b66-a10d-f2cc7807a35b",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51991338003,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -1613,13 +1645,11 @@
     }
    ],
    "actionsMinutes": 3,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51991338003",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 3
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:213244b3-0add-4727-9350-90b280a547fc",
@@ -1675,7 +1705,7 @@
    "id": "session:f7e16327-2a11-4620-93d2-db515d4699da",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51989671626,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -1692,13 +1722,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51989671626",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "run:51989664357",
@@ -1822,7 +1850,7 @@
    "id": "session:548733b7-876c-483b-a842-bb18209acbc6",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51987592817,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -1839,13 +1867,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51987592817",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:afe4ec2e-1620-42bb-ba92-7e7dda5b3286",
@@ -1935,7 +1961,7 @@
    "id": "session:b108a7b3-652b-42c6-9fa8-57fe4a0ce5ec",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51985772154,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -1952,13 +1978,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51985772154",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "run:51984608735",
@@ -2120,7 +2144,7 @@
    "id": "session:b69106e2-e9a0-4d7e-b867-3e55d4aabddf",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51984166697,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -2137,13 +2161,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51984166697",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "run:51982569723",
@@ -2417,7 +2439,7 @@
    "id": "session:67ba4134-2296-4c18-a0d2-698676694a35",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51980858508,
    "pr": 3261,
    "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
@@ -2434,13 +2456,11 @@
     }
    ],
    "actionsMinutes": 10,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51980858508",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 10
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
   },
   {
    "id": "run:51980852940",
@@ -2480,7 +2500,7 @@
    "id": "session:f2771775-d3c7-4063-afdc-c6d485755078",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "code-review",
-   "workflow": "Copilot",
+   "workflow": null,
    "runId": 51979421279,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -2518,19 +2538,17 @@
     }
    },
    "actionsMinutes": 21,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51979421279",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 21
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:e4c01d77-dbcc-4ab5-b540-f8be2c385300",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51979411695,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -2547,13 +2565,11 @@
     }
    ],
    "actionsMinutes": 22,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51979411695",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 22
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "run:51979406112",
@@ -2727,7 +2743,7 @@
    "id": "session:86e407f6-8e26-46c8-a411-f508eb87b95e",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51977715937,
    "pr": 3269,
    "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
@@ -2744,13 +2760,11 @@
     }
    ],
    "actionsMinutes": 3,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51977715937",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 3
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:ac33b49d-4584-4b33-8dec-5285cb88ce1e",
