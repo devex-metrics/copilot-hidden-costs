@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T11:20:07.954Z",
+ "generatedAt": "2026-12-27T15:01:37.401Z",
  "total": {
   "key": "all",
   "runs": 5008,
@@ -19493,9 +19493,9 @@
  ],
  "forecast": {
   "month": "2026-12",
-  "weeksLeft": 0.6468122453703704,
+  "weeksLeft": 0.6248389533730159,
   "spent": 1066.9529984500002,
-  "projected": 1161.8681941547293,
+  "projected": 1158.633927406375,
   "lowConfidence": true,
   "repos": [
    {
@@ -19505,8 +19505,8 @@
     "prsPerWeek": 13.375,
     "otherPerWeek": 2.07467025625,
     "weeks": 8,
-    "remaining": 78.14812417954003,
-    "projected": 1044.6795805095403,
+    "remaining": 75.4933019124395,
+    "projected": 1042.0247582424397,
     "lowConfidence": false
    },
    {
@@ -19516,19 +19516,19 @@
     "prsPerWeek": 1.875,
     "otherPerWeek": 8.324552387500002,
     "weeks": 8,
-    "remaining": 9.668337789042276,
-    "projected": 93.40391971904228,
+    "remaining": 9.339888210531228,
+    "projected": 93.07547014053124,
     "lowConfidence": false
    },
    {
     "repo": "devops-actions/alternative-github-actions-marketplace",
     "spent": 7.87313874,
     "costPerPr": 0.9508497085714286,
-    "prsPerWeek": 2.9220659642186937,
+    "prsPerWeek": 2.90872583931398,
     "otherPerWeek": 0,
-    "weeks": 4.791130717592592,
-    "remaining": 1.7971326180969456,
-    "projected": 9.670271358096945,
+    "weeks": 4.813104009589947,
+    "remaining": 1.7281552813923,
+    "projected": 9.6012940213923,
     "lowConfidence": false
    },
    {
@@ -19538,8 +19538,8 @@
     "prsPerWeek": 1.5,
     "otherPerWeek": 0,
     "weeks": 8,
-    "remaining": 0.76726909319319,
-    "projected": 7.49582680319319,
+    "remaining": 0.741203680941099,
+    "projected": 7.469761390941099,
     "lowConfidence": false
    },
    {
@@ -19549,19 +19549,19 @@
     "prsPerWeek": 2.25,
     "otherPerWeek": 0,
     "weeks": 8,
-    "remaining": 4.037005547780593,
-    "projected": 4.037005547780593,
+    "remaining": 3.8998617284864343,
+    "projected": 3.8998617284864343,
     "lowConfidence": false
    },
    {
     "repo": "devops-actions/load-dependents-count",
     "spent": 2.08426374,
     "costPerPr": 0.6036294271428571,
-    "prsPerWeek": 1.273775655112807,
+    "prsPerWeek": 1.2687028294221765,
     "otherPerWeek": 0,
-    "weeks": 5.495473219246032,
-    "remaining": 0.49732647707603256,
-    "projected": 2.5815902170760325,
+    "weeks": 5.517446511243386,
+    "remaining": 0.478518142584166,
+    "projected": 2.562781882584166,
     "lowConfidence": false
    },
    {
