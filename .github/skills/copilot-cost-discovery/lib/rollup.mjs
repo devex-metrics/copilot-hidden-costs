@@ -94,6 +94,26 @@ export function silentWorkflows(repos, { repo = '', sources = new Set(), model =
 /** Review effort levels of Copilot code review, cheapest first. */
 export const REVIEW_LEVELS = { lite: 'Lite', balanced: 'Balanced', max: 'Max' };
 
+/** AI security scans on pull requests, by the names in GitHub's settings. */
+export const SECURITY_SCANS = { 'pull-request': 'AI Scan for pull requests', 'ai-applications': 'Scan for AI applications' };
+
+/** How many of these sessions did each security scan, per model, in the order of SECURITY_SCANS. */
+export function securityScanCounts(records) {
+	const counts = new Map();
+	for (const { scan, model, effort } of records.flatMap(r => r.scans ?? [])) {
+		const key = `${scan}|${model}|${effort}`;
+		const entry = counts.get(key) ?? { scan, model, effort, runs: 0 };
+		entry.runs++;
+		counts.set(key, entry);
+	}
+	const order = Object.keys(SECURITY_SCANS);
+	return [...counts.values()].sort((a, b) => order.indexOf(a.scan) - order.indexOf(b.scan) || b.runs - a.runs);
+}
+
+/** Those scans as text, such as `AI Scan for pull requests ×2: opus (high); Scan for AI applications: opus (medium)`. */
+export const securityScansLabel = records => securityScanCounts(records)
+	.map(s => `${SECURITY_SCANS[s.scan] ?? s.scan}${s.runs > 1 ? ` ×${s.runs}` : ''}: ${s.model ? modelLabel(s) : 'model not recorded'}`).join('; ');
+
 export const reviewersLabel = review => (review?.reviewers ?? []).map(m => `${m.count}× ${modelLabel(m)}`).join(', ');
 
 /**

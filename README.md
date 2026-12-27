@@ -174,6 +174,10 @@ the run. Copilot code review does not write its cost to the log: that only comes
 The documented [agent tasks API](https://docs.github.com/en/rest/agent-tasks/agent-tasks) has the
 same cost, but needs a task ID that we only found in the Copilot API, and does not accept App installation tokens.
 
+GitHub gives no cost for its AI security scans on pull requests ("AI Scan for pull requests" and "Scan for AI
+applications"), with any of these. With an OAuth user token the report shows which of the two ran on a pull request, and
+with which model. The AI security scan of the default branch does have a cost.
+
 For the complete picture, use an App for the workflow and
 [add the review costs from your machine](#add-the-review-costs-from-your-machine). You can also store an OAuth
 user token in `COPILOT_COST_TOKEN`, so the workflow does everything. Each call then uses the credential

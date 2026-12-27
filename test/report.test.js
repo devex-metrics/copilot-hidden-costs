@@ -91,3 +91,9 @@ test('the notes say since when code reviews have a cost, and that other sources 
 	assert.match(note, /href="https:\/\/blog\.github\.com\/changelog\/2026-11-06-[a-z-]+\/"/);
 	assert.match(note, /Agentic workflows and your own AI workflows are not affected/);
 });
+
+test('the notes say that GitHub gives no cost for AI scans on pull requests', () => {
+	const row = renderHtml(data()).match(/<tr><td>AI Scan on pull requests<.*?<\/tr>/)[0];
+	assert.match(row, /Scan for AI applications/);
+	assert.match(row, /GitHub gives no cost/);
+});

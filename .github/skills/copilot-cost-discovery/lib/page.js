@@ -1,6 +1,6 @@
 /* Browser code of the report. Inlined after rollup.mjs, whose functions it uses.
    Names and titles come from repositories, so they only reach the page through textContent. */
-/* global DEFAULT_PERIOD, FINDING_MIN, REVIEW_LEVELS, TIMELINE_ORDERS, average, axisCut, byModel, compareRepos, effortSequence, filtersFromQuery, findings, forecast, group, isIdle, legendSources, linearTrend, missingCost, modelLabel, pricedPrs, prKey, queryFromFilters, recordCost, repoLabels, reviewChoices, reviewTimeline, reviewersLabel, silentWorkflows, weekStart, weekly */
+/* global DEFAULT_PERIOD, FINDING_MIN, REVIEW_LEVELS, SECURITY_SCANS, TIMELINE_ORDERS, average, axisCut, byModel, compareRepos, effortSequence, filtersFromQuery, findings, forecast, group, isIdle, legendSources, linearTrend, missingCost, modelLabel, pricedPrs, prKey, queryFromFilters, recordCost, repoLabels, reviewChoices, reviewTimeline, reviewersLabel, securityScanCounts, securityScansLabel, silentWorkflows, weekStart, weekly */
 const data = JSON.parse(document.getElementById('data').textContent);
 const now = Date.parse(data.generatedAt);
 const DAY_MS = 86_400_000;
@@ -11,7 +11,7 @@ const KINDS = {
 	'agentic-workflow': ['Agentic workflows (gh-aw)', 'var(--c2)'],
 	'custom-workflow': ['Your own AI workflows', 'var(--c3)'],
 	'ai-security-scan': ['AI security scan', 'var(--c4)'],
-	'security-agent': ['Security review on PRs', 'var(--c5)'],
+	'security-agent': ['AI Scan on pull requests', 'var(--c5)'],
 	'cloud-agent': ['Copilot cloud agent', 'var(--c6)'],
 	'other-agent': ['Other agents', 'var(--c7)'],
 	'code-quality': ['Code quality', 'var(--c8)'],
@@ -469,10 +469,12 @@ function pullTable(records) {
 	const lists = new Map();
 	for (const r of records) if (r.pr !== null) lists.set(prKey(r), [...(lists.get(prKey(r)) ?? []), r]);
 	const efforts = new Map([...lists].map(([key, list]) => [key, effortSequence(list)]));
+	const scans = new Map([...lists].map(([key, list]) => [key, securityScansLabel(list)]));
 	return el('div', {}, el('p', { className: 'sub', textContent: 'All pull requests with AI activity, also without a review. A review round is one Copilot code review.' }), table([
 		{ ...named('Pull request', g => { const [repo, pr] = g.key.split('#'); return prLink(repo, pr, `${g.key} ${lists.get(g.key)[0].prTitle ?? ''}`); }), wide: true },
 		cost, n('AI Credits', g => g.aic, credits), n('Review rounds', g => g.reviews),
 		named('Review effort, in order', g => efforts.get(g.key), g => efforts.get(g.key)), n('All AI runs', g => g.runs),
+		...([...scans.values()].some(Boolean) ? [{ ...named('Security scans', g => scans.get(g.key), g => scans.get(g.key)), wide: true }] : []),
 		n('Runs without cost data', g => g.unknown || null), named('Models', g => g.models.join(', '), g => g.models.join(', ')),
 	], pulls));
 }
@@ -614,8 +616,8 @@ function download() {
 		// A leading = + - @ would run as a formula in a spreadsheet.
 		return `"${(/^[=+\-@\t]/.test(text) ? `'${text}` : text).replace(/"/g, '""')}"`;
 	};
-	const rows = [['date', 'repository', 'source', 'workflow', 'pull_request', 'title', 'review_effort', 'reviewer_models', 'models', 'ai_credits', 'actions_minutes', 'cost_usd', 'missing_reason', 'url'],
-		...inPeriod(scoped()).map(r => [r.createdAt, r.repo, kindName(r.kind), r.workflow, r.pr, r.prTitle, r.review ? levelName(r.review.level) : '', reviewersLabel(r.review), r.models.map(modelLabel).join('; '), r.aic, r.actionsMinutes, recordCost(r, data).usd.toFixed(4), r.reason, r.url])];
+	const rows = [['date', 'repository', 'source', 'workflow', 'pull_request', 'title', 'review_effort', 'reviewer_models', 'security_scans', 'models', 'ai_credits', 'actions_minutes', 'cost_usd', 'missing_reason', 'url'],
+		...inPeriod(scoped()).map(r => [r.createdAt, r.repo, kindName(r.kind), r.workflow, r.pr, r.prTitle, r.review ? levelName(r.review.level) : '', reviewersLabel(r.review), securityScansLabel([r]), r.models.map(modelLabel).join('; '), r.aic, r.actionsMinutes, recordCost(r, data).usd.toFixed(4), r.reason, r.url])];
 	const url = URL.createObjectURL(new Blob([rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
 	el('a', { href: url, download: 'copilot-costs.csv' }).click();
 	URL.revokeObjectURL(url);
@@ -890,6 +892,7 @@ function content() {
 		{ title: 'PR', sort: r => r.pr ?? -1, value: r => (r.pr === null ? '' : prLink(r.repo, r.pr, `#${r.pr}`)) },
 		named('Model', r => r.models.map(modelLabel).join(', '), r => r.models.map(modelLabel).join(', ')),
 		named('Review effort', r => (r.review ? levelName(r.review.level) : ''), r => (r.review ? levelName(r.review.level) : '')),
+		...(records.some(r => r.scans) ? [{ ...named('Security scans', r => securityScansLabel([r]), r => securityScansLabel([r])), wide: true }] : []),
 		{ title: 'AI Credits', sort: r => r.aic ?? -1, value: r => (r.aic === null ? REASONS[r.reason] ?? 'unknown' : isIdle(r) ? 'no model called' : credits(r.aic)) },
 		n('Actions minutes', r => r.actionsMinutes),
 		{ title: 'Cost', sort: r => (r.aic === null ? -1 : recordCost(r, data).usd), value: r => (r.aic === null && !recordCost(r, data).usd ? '' : usd(recordCost(r, data).usd)) },
@@ -911,9 +914,16 @@ function missingSection(records, total, add) {
 	const why = new Map(missing.map(m => [m.kind, m.reasons]));
 	const reason = m => `${m.reasons.length > 1 ? 'mostly: ' : ''}${REASONS[m.reasons[0][0]] ?? 'unknown'}`;
 	const early = records.filter(r => r.kind === 'code-review' && r.reason === 'not-in-api' && r.createdAt < REVIEW_COSTS_SINCE).length;
+	// One session can do both scans, so these numbers can add up to more than the sessions.
+	const scanned = records.filter(r => r.kind === 'security-agent' && r.reason === 'not-in-api');
+	const scans = Object.entries(SECURITY_SCANS)
+		.map(([scan, name]) => [name, securityScanCounts(scanned).filter(s => s.scan === scan).reduce((sum, s) => sum + s.runs, 0)])
+		.filter(([, runs]) => runs).map(([name, runs]) => `"${name}" in ${num(runs)}`).join(' and ');
+	const unrecorded = scanned.filter(r => !r.scans).length;
 	const lines = [
 		...missing.map(m => `${kindName(m.kind)}: ${num(m.runs)} without a known cost (${reason(m)})`),
 		...(early ? [`GitHub reports the cost of code reviews only since early November 2026: ${num(early)} of the reviews without a known cost ${early === 1 ? 'is' : 'are'} older`] : []),
+		...(scanned.length ? [`GitHub gives no cost for AI Scan on pull requests, although it uses AI Credits.${scans ? ` One session can do two scans: ${scans} of these ${num(scanned.length)} session${scanned.length === 1 ? '' : 's'}${unrecorded ? `, and which ones is not known for ${num(unrecorded)}` : ''}` : ''}`] : []),
 		...unreported.map(w => `${w.workflow} in ${w.repo}: looks like it uses Copilot, but none of its ${num(w.runs)} run${w.runs === 1 ? '' : 's'} in the whole scan reported a cost. Not included in the numbers`),
 		...(total.idle ? [`${num(total.idle)} runs ended before calling a model, so they have no AI cost`] : []),
 	];

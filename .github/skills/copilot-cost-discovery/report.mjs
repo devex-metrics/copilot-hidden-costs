@@ -27,8 +27,9 @@ function explanation(data) {
 		['Copilot code review', 'Exact AI Credits, effort level and reviewer models per review', 'Copilot agent task API', 'No cost for reviews from before early November 2026. Needs an OAuth user token: a PAT or GitHub App shows the reviews and their Actions minutes, not their cost'],
 		['Agentic workflows (gh-aw)', 'Exact AI Credits per model call, agent plus threat detection', '"usage" artifact of the run', 'Until the artifact expires'],
 		['Your own AI workflows', 'Exact AI Credits per model', '"Copilot usage:" block in the job log', 'Only runs that print the block, until the log expires. Runs from before the workflow printed it stay without a cost'],
-		['AI security scan', 'Exact AI Credits per model', 'Job log', 'Until the log expires'],
-		['Security review on PRs, cloud agent, other agents', 'AI Credits when GitHub reports them', 'Copilot agent task API', 'Needs an OAuth user token. Some sessions have no cost in the API'],
+		['AI security scan ("AI Scan for repositories")', 'Exact AI Credits per model', 'Job log', 'Until the log expires'],
+		['AI Scan on pull requests', 'Which scans ran ("AI Scan for pull requests", "Scan for AI applications") and with which model', 'Copilot agent task API', 'GitHub gives no cost: not in the session, its task or the job log. Needs an OAuth user token'],
+		['Cloud agent, other agents', 'AI Credits when GitHub reports them', 'Copilot agent task API', 'Needs an OAuth user token. Some sessions have no cost in the API'],
 		['Code quality', 'Runs and Actions minutes', 'Actions API', 'CodeQL based runs report no AI Credits'],
 	];
 	return `<details><summary>What this report can and cannot show</summary>
