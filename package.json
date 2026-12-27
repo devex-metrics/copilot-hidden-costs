@@ -1,6 +1,6 @@
 {
   "name": "copilot-hidden-costs",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "description": "Discover what GitHub Copilot spends on your repositories outside the editor",
   "type": "module",
