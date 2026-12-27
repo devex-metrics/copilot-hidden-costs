@@ -316,6 +316,36 @@ test('reviews stored without their effort level are read once more, for the leve
 	assert.deepEqual((await again({ ...old, review: known })).records[0].review, known);
 });
 
+test('a security session lists its scans and their models, without a cost, also when it was stored before', async () => {
+	const base = fakeGitHub({ sessions: [{ id: 's1', model: 'x:opus[ReasoningEffort=high]', premium_requests: 0 }] });
+	const setup = { run_security_detector: true, xpia_reviewer_enabled: true, xpia_reviewer_model: 'opus[ReasoningEffort=medium]' };
+	const calls = [];
+	const fake = usage => async url => {
+		const { pathname } = new URL(url);
+		if (url.includes('githubcopilot')) calls.push(pathname);
+		if (pathname === '/agents/sessions/resource/pull/1') return Response.json({ sessions: [{ id: 's1', task_id: 't1', agent_slug: 'copilot-developer', event_type: 'code_scanning_ai_findings', model: 'x:opus[ReasoningEffort=high]', event_identifiers: [`gh.turboscan.v1:${JSON.stringify(setup)}`], state: 'completed', created_at: '2026-12-10T10:00:00Z', workflow_run_id: 7 }] });
+		if (usage && pathname === '/agents/tasks/t1') return Response.json({ sessions: [{ id: 's1', model: 'x:opus[ReasoningEffort=high]', usage }] });
+		return base(url);
+	};
+	const scans = [{ scan: 'pull-request', model: 'opus', effort: 'high' }, { scan: 'ai-applications', model: 'opus', effort: 'medium' }];
+	const models = [{ model: 'opus', effort: 'high', aic: 0 }, { model: 'opus', effort: 'medium', aic: 0 }];
+	const { records: [record] } = await collect(fake(), true);
+	assert.deepEqual([record.kind, record.pr, record.aic, record.reason, record.scans, record.models], ['security-agent', 3, null, 'not-in-api', scans, models]);
+
+	const { scans: _, ...old } = { ...record, models: [models[0]] };
+	const again = previous => collect(fake(), true, { previous: new Map([[old.id, previous]]), lastRead: { at: '2026-12-15T00:00:00Z', since: '2026-12-08T00:00:00Z' }, now: Date.parse('2026-12-16T00:00:00Z') });
+	calls.length = 0;
+	const { records: [completed] } = await again(old);
+	assert.deepEqual([completed.scans, completed.models, completed.aic, calls], [scans, models, null, ['/agents/sessions/resource/pull/1']]);
+	await again(completed);
+	await again({ ...old, scans: null });
+	assert.equal(calls.length, 1, 'read once');
+
+	// Should GitHub ever report a cost, it stays with the model that GitHub names.
+	const { records: [priced] } = await collect(fake({ type: 'ai_credits', amount: 2e9 }), true);
+	assert.deepEqual([priced.aic, priced.models, priced.scans], [2, [{ model: 'opus', effort: 'high', aic: 2 }], scans]);
+});
+
 test('without a user token the review is still listed, with the reason its cost is missing', async () => {
 	const { records, repo } = await collect(fakeGitHub({}), false);
 	assert.deepEqual([records[0].id, records[0].pr, records[0].aic, records[0].reason], ['run:7', 3, null, 'no-user-token']);

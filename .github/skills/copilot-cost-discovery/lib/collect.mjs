@@ -2,6 +2,7 @@
 import { COPILOT, mapLimited } from './github.mjs';
 import { reviewChoice } from './review.mjs';
 import { scriptCheck } from './scripts.mjs';
+import { securityScans } from './security.mjs';
 import { parseModel, parseUsageArtifact, parseUsageLog, round, sessionCredits, unzip } from './usage.mjs';
 import { calledNoModel, executedSteps, looksLikeAiWorkflow, neverStarted, safeSteps } from './workflow.mjs';
 
@@ -50,6 +51,18 @@ export function sessionKind(session) {
 	if (String(session.event_type).startsWith('code_scanning')) return 'security-agent';
 	if (session.agent_slug === 'copilot-swe-agent') return 'cloud-agent';
 	return 'other-agent';
+}
+
+/**
+ * What GitHub recorded about the setup of a session: `review` for a code review, `scans` for a security session.
+ * `old` is the stored record. A security session without a known cost names the model of every scan.
+ */
+function setupOf(kind, session, old, aic) {
+	if (kind === 'code-review') return { review: reviewChoice(session) ?? old?.review ?? null };
+	if (kind !== 'security-agent') return {};
+	const scans = securityScans(session) ?? old?.scans ?? null;
+	const models = new Map((scans ?? []).filter(s => s.model).map(({ model, effort }) => [`${model}|${effort}`, { model, effort, aic: 0 }]));
+	return { scans, ...(aic === null && models.size ? { models: [...models.values()] } : {}) };
 }
 
 /**
@@ -142,7 +155,7 @@ async function sessionsOfPull(userClient, pullId) {
 /**
  * Agent sessions of the pull requests. `lastRead` ({ at, since }) is the last scan that read all of
  * them: pull requests without changes since then keep their stored sessions, which saves calls with the user token.
- * Reviews stored before `review` existed are read once more to add it.
+ * Sessions stored before `review` or `scans` existed are read once more to add it.
  */
 async function collectSessions({ repo, userClient, pulls: allPulls, since, now, previous, lastRead, warn, log }) {
 	if (!userClient) {
@@ -154,7 +167,7 @@ async function collectSessions({ repo, userClient, pulls: allPulls, since, now, 
 	// Three days of margin, because the cost of a session can appear later (see isSettled).
 	const unchangedBefore = lastRead && lastRead.since <= since ? Date.parse(lastRead.at) - 3 * DAY_MS : -Infinity;
 	const incomplete = new Set([...previous.values()]
-		.filter(r => r.repo === repo && r.id.startsWith('session:') && r.kind === 'code-review' && r.review === undefined && r.createdAt >= since).map(r => r.pr));
+		.filter(r => r.repo === repo && r.id.startsWith('session:') && ((r.kind === 'code-review' && r.review === undefined) || (r.kind === 'security-agent' && r.scans === undefined)) && r.createdAt >= since).map(r => r.pr));
 	const pulls = allPulls.filter(pr => Date.parse(pr.updated_at) >= unchangedBefore || incomplete.has(pr.number));
 	const unchanged = new Set(allPulls.filter(pr => !pulls.includes(pr)).map(pr => pr.number));
 	const kept = [...previous.values()].filter(r => r.repo === repo && r.id.startsWith('session:') && unchanged.has(r.pr) && r.createdAt >= since);
@@ -200,12 +213,11 @@ async function collectSessions({ repo, userClient, pulls: allPulls, since, now, 
 	const records = found.map(({ session, pr }) => {
 		const id = `session:${session.id}`;
 		const old = previous.get(id);
-		const choice = sessionKind(session) === 'code-review' ? { review: reviewChoice(session) ?? old?.review ?? null } : {};
-		if (isSettled(old, now)) return { ...old, ...choice };
+		const kind = sessionKind(session);
+		if (isSettled(old, now)) return { ...old, ...setupOf(kind, session, old, old.aic) };
 		const detail = tasks.get(session.id);
 		const aic = sessionCredits(detail);
 		const { model, effort } = parseModel(detail?.model ?? session.model);
-		const kind = sessionKind(session);
 		return {
 			id,
 			repo,
@@ -220,7 +232,7 @@ async function collectSessions({ repo, userClient, pulls: allPulls, since, now, 
 			costSource: aic === null ? 'none' : 'agent-task',
 			reason: aic !== null ? null : unread.has(session.task_id) ? 'read-failed' : 'not-in-api',
 			models: model === 'unknown' ? [] : [{ model, effort, aic: aic ?? 0 }],
-			...choice,
+			...setupOf(kind, session, old, aic),
 			actionsMinutes: old?.actionsMinutes ?? 0,
 			...(old?.minutesByOs ? { minutesByOs: old.minutesByOs } : {}),
 			runnerOs: old?.runnerOs ?? 'linux',
@@ -444,7 +456,7 @@ async function collectRuns({ rest, repo, pulls, since, now, previous, sessionRec
 			createdAt: run.created_at,
 			status: run.conclusion,
 			...usage,
-			...(found && workflow.kind === 'code-review' ? { review: reviewChoice(found) } : {}),
+			...(found ? setupOf(workflow.kind, found, null, usage.aic) : {}),
 			...shared,
 			...(judged && workflow.source !== null ? { modelCallChecked: MODEL_CALL_CHECK } : {}),
 			...(bySession ? { sessionChecked: true } : {}),

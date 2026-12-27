@@ -55,6 +55,11 @@ a pull request.
   `combinedBy`. It is `null` when GitHub recorded nothing, and absent on reviews that `publish-reviews.mjs` has not
   read again yet. Never derive a level from the model or the cost. `models` only names the main model, which
   carries the cost of the whole review.
+- `scans` on a `security-agent` record lists the scans GitHub set up in that session, each with its model: `pull-request`
+  ("AI Scan for pull requests") and `ai-applications` ("Scan for AI applications"). `null` means that GitHub recorded
+  none, and it is absent on sessions that were not read again yet. GitHub gives no cost for these sessions, although
+  they use AI Credits. Say so, and never estimate one. The scan of the default branch is `ai-security-scan`, which
+  does have a cost.
 - `usd` uses list prices, before any credits or minutes included in a plan.
 - The forecast is spent so far + weeks left x (cost per PR x PRs per week + other cost per week).
 
