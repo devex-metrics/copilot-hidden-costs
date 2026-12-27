@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-26T20:37:57.847Z",
+ "generatedAt": "2026-12-27T09:30:13.063Z",
  "since": "2026-09-27T00:00:00Z",
  "authMode": "app",
  "creditUsd": 0.01,
@@ -17,8 +17,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:38:25.559Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:05.651Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -30,8 +30,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:38:26.347Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:06.429Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -43,8 +43,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:38:30.981Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:11.105Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -56,8 +56,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:06.343Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:12.828Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -69,8 +69,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:07.613Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:13.326Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -82,8 +82,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:10.056Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:13.857Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -95,8 +95,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:14.219Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:14.829Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -108,8 +108,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:24.025Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:17.758Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -121,8 +121,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:25.070Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:18.368Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -134,8 +134,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:29.103Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:19.265Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -147,8 +147,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:30.483Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:19.713Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -160,8 +160,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:50.420Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:21.815Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -173,8 +173,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:51.125Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:22.229Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -186,8 +186,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:51.354Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:22.493Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -199,8 +199,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:52.080Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:22.788Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -212,8 +212,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:52.502Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:23.157Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -225,8 +225,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:54.276Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:23.899Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -238,8 +238,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:39:54.877Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:24.229Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [
     {
@@ -257,8 +257,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:40:02.186Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:25.201Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -270,8 +270,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:40:02.859Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:25.787Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -283,8 +283,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:40:05.448Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:27.407Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -296,8 +296,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:40:11.278Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:28.367Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -309,8 +309,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:40:20.913Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:31.700Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -322,8 +322,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:40:26.968Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:33.254Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -335,8 +335,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:40:33.581Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:35.561Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -348,8 +348,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:40:38.765Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:36.804Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -361,8 +361,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:40:42.895Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:37.560Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -374,8 +374,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:40:43.188Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:37.962Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -387,8 +387,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:40:46.973Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:29:39.309Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -400,14 +400,215 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-26T16:41:09.846Z",
-    "since": "2026-09-27T00:00:00Z"
+    "at": "2026-12-27T09:30:09.287Z",
+    "since": "2026-09-28T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
   }
  ],
  "records": [
+  {
+   "id": "session:bd102ec9-d7d5-4f3b-becb-2aa50661768d",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 52073803344,
+   "pr": 3275,
+   "prTitle": "refactor(cli): use the shared addEditorUsage in analysis.ts",
+   "createdAt": "2026-12-27T07:15:20.777965539Z",
+   "status": "completed",
+   "aic": 5.329086,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 5.329086
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3275"
+  },
+  {
+   "id": "session:747e4f15-8c2d-4294-a63d-15382e03f6e1",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52073790461,
+   "pr": 3275,
+   "prTitle": "refactor(cli): use the shared addEditorUsage in analysis.ts",
+   "createdAt": "2026-12-27T07:15:14.299687893Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3275"
+  },
+  {
+   "id": "session:52b6bdb3-0102-4891-afbb-da7127c008d4",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 52006945008,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T20:51:31.83090591Z",
+   "status": "completed",
+   "aic": 35.900087,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 35.900087
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:750dd5d7-0c51-44fe-b0fc-b28398b81ada",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52006933350,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T20:51:26.127973084Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:583b1744-2eeb-4dcd-860c-afab4f4acfb8",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 52004708073,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T20:32:17.649823928Z",
+   "status": "completed",
+   "aic": 199.103818,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 199.103818
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
+  {
+   "id": "session:fe280842-2ed6-4da5-a8eb-5d74a4349bf9",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52004689367,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T20:32:08.705806996Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
+  },
   {
    "id": "run:52004415025",
    "repo": "devex-metrics/copilot-hidden-costs",
@@ -457,50 +658,54 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:52002629583",
+   "id": "session:8235084b-47c2-4279-b380-55b03b8bbdeb",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "code-review",
+   "workflow": "Copilot",
    "runId": 52002629583,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T20:14:54Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T20:14:52.340227869Z",
+   "status": "completed",
+   "aic": 151.933133,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 151.933133
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 9,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52002629583",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 9,
    "minutesByOs": {
     "linux": 9
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52002629583"
-  },
-  {
-   "id": "run:52002619731",
-   "repo": "rajbos/ai-engineering-fluency",
-   "kind": "security-agent",
-   "runId": 52002619731,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T20:14:49Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 3,
-   "minutesByOs": {
-    "linux": 3
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52002619731"
+   }
   },
   {
    "id": "run:52002617434",
@@ -537,50 +742,80 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:52001016228",
-   "repo": "rajbos/ai-engineering-fluency",
-   "kind": "code-review",
-   "runId": 52001016228,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T20:01:30Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 8,
-   "minutesByOs": {
-    "linux": 8
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52001016228"
-  },
-  {
-   "id": "run:52001010236",
+   "id": "session:6834ebb7-ab00-4bb8-b4f6-9b538c852617",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "runId": 52001010236,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T20:01:27Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
    "workflow": "GitHub Advanced Security",
+   "runId": 52002619731,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T20:14:47.130451812Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 3,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52002619731",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 4,
    "minutesByOs": {
-    "linux": 4
+    "linux": 3
+   }
+  },
+  {
+   "id": "session:37e9cca5-216d-4dea-adec-c53a9953ed92",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": "Copilot",
+   "runId": 52001016228,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T20:01:28.071565385Z",
+   "status": "completed",
+   "aic": 45.226377,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 45.226377
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
    },
+   "actionsMinutes": 8,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52001010236"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52001016228",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 8
+   }
   },
   {
    "id": "run:52001004507",
@@ -617,50 +852,83 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51999529432",
-   "repo": "rajbos/ai-engineering-fluency",
-   "kind": "code-review",
-   "runId": 51999529432,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T19:48:35Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 9,
-   "minutesByOs": {
-    "linux": 9
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51999529432"
-  },
-  {
-   "id": "run:51999517336",
+   "id": "session:b7dd2c5e-ca8d-463a-9c26-a1340f59fed8",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "runId": 51999517336,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T19:48:28Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
    "workflow": "GitHub Advanced Security",
+   "runId": 52001010236,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T20:01:24.617777011Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 4,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52001010236",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 4,
    "minutesByOs": {
     "linux": 4
+   }
+  },
+  {
+   "id": "session:ee6b4742-7dda-4194-80fe-53208bec8fdb",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": "Copilot",
+   "runId": 51999529432,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T19:48:33.140211835Z",
+   "status": "completed",
+   "aic": 186.250416,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 186.250416
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
    },
+   "actionsMinutes": 9,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51999517336"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51999529432",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 9
+   }
   },
   {
    "id": "run:51999514263",
@@ -697,50 +965,83 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51997902549",
-   "repo": "rajbos/ai-engineering-fluency",
-   "kind": "code-review",
-   "runId": 51997902549,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T19:34:46Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 9,
-   "minutesByOs": {
-    "linux": 9
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51997902549"
-  },
-  {
-   "id": "run:51997893646",
+   "id": "session:b87c5fa2-ea68-4838-8b40-32d01b8b1452",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "runId": 51997893646,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T19:34:42Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
    "workflow": "GitHub Advanced Security",
+   "runId": 51999517336,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T19:48:26.507719974Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 4,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51999517336",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 3,
    "minutesByOs": {
-    "linux": 3
+    "linux": 4
+   }
+  },
+  {
+   "id": "session:8c615626-9324-4dd1-8ffe-ccb17d203e23",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": "Copilot",
+   "runId": 51997902549,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T19:34:43.860464435Z",
+   "status": "completed",
+   "aic": 194.853597,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 194.853597
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
    },
+   "actionsMinutes": 9,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51997893646"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51997902549",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 9
+   }
   },
   {
    "id": "run:51997889361",
@@ -777,50 +1078,83 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51995978420",
-   "repo": "rajbos/ai-engineering-fluency",
-   "kind": "code-review",
-   "runId": 51995978420,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T19:18:47Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 9,
-   "minutesByOs": {
-    "linux": 9
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51995978420"
-  },
-  {
-   "id": "run:51995969301",
+   "id": "session:f2579f96-32e1-42d5-a4ca-a965690cd32d",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "runId": 51995969301,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T19:18:42Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
    "workflow": "GitHub Advanced Security",
+   "runId": 51997893646,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T19:34:39.82659206Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 3,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51997893646",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 3,
    "minutesByOs": {
     "linux": 3
+   }
+  },
+  {
+   "id": "session:247badc8-632f-404c-be46-59a53d926884",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": "Copilot",
+   "runId": 51995978420,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T19:18:44.369846135Z",
+   "status": "completed",
+   "aic": 172.43606,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 172.43606
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
    },
+   "actionsMinutes": 9,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51995969301"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51995978420",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 9
+   }
   },
   {
    "id": "run:51995964618",
@@ -857,6 +1191,35 @@
    "modelCallChecked": 2
   },
   {
+   "id": "session:fe352547-a742-4cda-b524-5f13f836cdaf",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": "GitHub Advanced Security",
+   "runId": 51995969301,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T19:18:39.923618849Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 3,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51995969301",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 3
+   }
+  },
+  {
    "id": "run:51994862682",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "custom-workflow",
@@ -891,73 +1254,83 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51994863050",
+   "id": "session:3937105e-0e2c-459f-83ee-50208be928dc",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
+   "workflow": "GitHub Advanced Security",
    "runId": 51994863050,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T19:09:29Z",
-   "status": "success",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T19:09:27.260410165Z",
+   "status": "completed",
    "aic": null,
-   "models": [],
    "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 4,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51994863050",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 4,
    "minutesByOs": {
     "linux": 4
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51994863050"
+   }
   },
   {
-   "id": "run:51994641326",
+   "id": "session:fc294954-6b70-4ff9-88a9-ed4504578121",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "code-review",
+   "workflow": "Copilot",
    "runId": 51994641326,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T19:07:40Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T19:07:37.595882531Z",
+   "status": "completed",
+   "aic": 135.735826,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 135.735826
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 9,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51994641326",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 9,
    "minutesByOs": {
     "linux": 9
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51994641326"
-  },
-  {
-   "id": "run:51994284525",
-   "repo": "rajbos/ai-engineering-fluency",
-   "kind": "security-agent",
-   "runId": 51994284525,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T19:04:46Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 4,
-   "minutesByOs": {
-    "linux": 4
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51994284525"
+   }
   },
   {
    "id": "run:51994282226",
@@ -994,50 +1367,83 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51993314929",
-   "repo": "rajbos/ai-engineering-fluency",
-   "kind": "code-review",
-   "runId": 51993314929,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T18:56:47Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 11,
-   "minutesByOs": {
-    "linux": 11
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51993314929"
-  },
-  {
-   "id": "run:51993302058",
+   "id": "session:6ea3cfea-56f9-4ea8-9c23-6a9671d1de6b",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "runId": 51993302058,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T18:56:40Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
    "workflow": "GitHub Advanced Security",
+   "runId": 51994284525,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T19:04:44.326948204Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 4,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51994284525",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 4,
    "minutesByOs": {
     "linux": 4
+   }
+  },
+  {
+   "id": "session:0cb7d8ca-0dc7-4678-86ab-dfd83e276664",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": "Copilot",
+   "runId": 51993314929,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T18:56:45.178861255Z",
+   "status": "completed",
+   "aic": 194.198677,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 194.198677
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
    },
+   "actionsMinutes": 11,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51993302058"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51993314929",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 11
+   }
   },
   {
    "id": "run:51993296266",
@@ -1074,50 +1480,83 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51991356216",
-   "repo": "rajbos/ai-engineering-fluency",
-   "kind": "code-review",
-   "runId": 51991356216,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T18:40:21Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 11,
-   "minutesByOs": {
-    "linux": 11
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51991356216"
-  },
-  {
-   "id": "run:51991338003",
+   "id": "session:7fd7196a-cb03-48a8-bda5-72ee980a1f7c",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "runId": 51991338003,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T18:40:12Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
    "workflow": "GitHub Advanced Security",
+   "runId": 51993302058,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T18:56:37.854571757Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 4,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51993302058",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 3,
    "minutesByOs": {
-    "linux": 3
+    "linux": 4
+   }
+  },
+  {
+   "id": "session:5bc21b03-1e84-473d-a335-bce0d241a523",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": "Copilot",
+   "runId": 51991356216,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T18:40:18.724278094Z",
+   "status": "completed",
+   "aic": 250.221143,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 250.221143
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
    },
+   "actionsMinutes": 11,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51991338003"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51991356216",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 11
+   }
   },
   {
    "id": "run:51991331880",
@@ -1154,50 +1593,112 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51989690364",
-   "repo": "rajbos/ai-engineering-fluency",
-   "kind": "code-review",
-   "runId": 51989690364,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T18:26:31Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 11,
-   "minutesByOs": {
-    "linux": 11
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51989690364"
-  },
-  {
-   "id": "run:51989671626",
+   "id": "session:0e0745ee-0a02-4b66-a10d-f2cc7807a35b",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "runId": 51989671626,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T18:26:22Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
    "workflow": "GitHub Advanced Security",
+   "runId": 51991338003,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T18:40:10.313814908Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 3,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51991338003",
    "event": "dynamic",
    "attempt": 1,
+   "minutesByOs": {
+    "linux": 3
+   }
+  },
+  {
+   "id": "session:213244b3-0add-4727-9350-90b280a547fc",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": "Copilot",
+   "runId": 51989690364,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T18:26:29.844653784Z",
+   "status": "completed",
+   "aic": 223.685372,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 223.685372
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 11,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51989690364",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 11
+   }
+  },
+  {
+   "id": "session:f7e16327-2a11-4620-93d2-db515d4699da",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": "GitHub Advanced Security",
+   "runId": 51989671626,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T18:26:20.285161781Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
    "actionsMinutes": 4,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51989671626",
+   "event": "dynamic",
+   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51989671626"
+   }
   },
   {
    "id": "run:51989664357",
@@ -1234,50 +1735,54 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51987604105",
+   "id": "session:0063fa33-2967-4a34-af7e-a2e8ff9e5091",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "code-review",
+   "workflow": "Copilot",
    "runId": 51987604105,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T18:09:43Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T18:09:41.2891646Z",
+   "status": "completed",
+   "aic": 206.496427,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 206.496427
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 10,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51987604105",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 10,
    "minutesByOs": {
     "linux": 10
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51987604105"
-  },
-  {
-   "id": "run:51987592817",
-   "repo": "rajbos/ai-engineering-fluency",
-   "kind": "security-agent",
-   "runId": 51987592817,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T18:09:37Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 4,
-   "minutesByOs": {
-    "linux": 4
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51987592817"
+   }
   },
   {
    "id": "run:51987589634",
@@ -1314,50 +1819,83 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51985782148",
-   "repo": "rajbos/ai-engineering-fluency",
-   "kind": "code-review",
-   "runId": 51985782148,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T17:54:40Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 9,
-   "minutesByOs": {
-    "linux": 9
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51985782148"
-  },
-  {
-   "id": "run:51985772154",
+   "id": "session:548733b7-876c-483b-a842-bb18209acbc6",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "runId": 51985772154,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T17:54:35Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
    "workflow": "GitHub Advanced Security",
+   "runId": 51987592817,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T18:09:35.376325704Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 4,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51987592817",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 4,
    "minutesByOs": {
     "linux": 4
+   }
+  },
+  {
+   "id": "session:afe4ec2e-1620-42bb-ba92-7e7dda5b3286",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "code-review",
+   "workflow": "Copilot",
+   "runId": 51985782148,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T17:54:38.4037519Z",
+   "status": "completed",
+   "aic": 222.64962,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 222.64962
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
    },
+   "actionsMinutes": 9,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51985772154"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51985782148",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 9
+   }
   },
   {
    "id": "run:51985767091",
@@ -1392,6 +1930,35 @@
    "runnerOs": "linux",
    "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51985767091",
    "modelCallChecked": 2
+  },
+  {
+   "id": "session:b108a7b3-652b-42c6-9fa8-57fe4a0ce5ec",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": "GitHub Advanced Security",
+   "runId": 51985772154,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T17:54:33.277892285Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 4,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51985772154",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 4
+   }
   },
   {
    "id": "run:51984608735",
@@ -1466,50 +2033,54 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51984180782",
+   "id": "session:ca840983-4aa3-47c4-93ab-32335b872e02",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "code-review",
+   "workflow": "Copilot",
    "runId": 51984180782,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T17:41:18Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T17:41:16.106716693Z",
+   "status": "completed",
+   "aic": 216.345266,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 216.345266
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 10,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51984180782",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 10,
    "minutesByOs": {
     "linux": 10
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51984180782"
-  },
-  {
-   "id": "run:51984166697",
-   "repo": "rajbos/ai-engineering-fluency",
-   "kind": "security-agent",
-   "runId": 51984166697,
-   "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T17:41:12Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
-   "event": "dynamic",
-   "attempt": 1,
-   "actionsMinutes": 4,
-   "minutesByOs": {
-    "linux": 4
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51984166697"
+   }
   },
   {
    "id": "run:51984164891",
@@ -1544,6 +2115,35 @@
    "runnerOs": "linux",
    "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51984164891",
    "modelCallChecked": 2
+  },
+  {
+   "id": "session:b69106e2-e9a0-4d7e-b867-3e55d4aabddf",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": "GitHub Advanced Security",
+   "runId": 51984166697,
+   "pr": 3269,
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T17:41:09.608548559Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 4,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51984166697",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 4
+   }
   },
   {
    "id": "run:51982569723",
@@ -1714,73 +2314,133 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51982039957",
+   "id": "session:6308ff4c-ef70-4e1f-9094-d3e52d0906c7",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "code-review",
+   "workflow": "Copilot",
    "runId": 51982039957,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T17:23:21Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T17:23:19.193015368Z",
+   "status": "completed",
+   "aic": 275.086177,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 275.086177
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 10,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51982039957",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 10,
    "minutesByOs": {
     "linux": 10
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51982039957"
+   }
   },
   {
-   "id": "run:51980865562",
+   "id": "session:d6234071-2bf6-4270-bf89-2821c7c76ea0",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "code-review",
+   "workflow": "Copilot",
    "runId": 51980865562,
    "pr": 3261,
    "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
-   "createdAt": "2026-12-26T17:13:42Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
+   "createdAt": "2026-12-26T17:13:39.938621488Z",
+   "status": "completed",
+   "aic": 114.591007,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 114.591007
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 14,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51980865562",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 14,
    "minutesByOs": {
     "linux": 14
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51980865562"
+   }
   },
   {
-   "id": "run:51980858508",
+   "id": "session:67ba4134-2296-4c18-a0d2-698676694a35",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
+   "workflow": "GitHub Advanced Security",
    "runId": 51980858508,
    "pr": 3261,
    "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
-   "createdAt": "2026-12-26T17:13:38Z",
-   "status": "success",
+   "createdAt": "2026-12-26T17:13:36.253954137Z",
+   "status": "completed",
    "aic": null,
-   "models": [],
    "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 10,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51980858508",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 10,
    "minutesByOs": {
     "linux": 10
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51980858508"
+   }
   },
   {
    "id": "run:51980852940",
@@ -1817,50 +2477,83 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51979421279",
+   "id": "session:f2771775-d3c7-4063-afdc-c6d485755078",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "code-review",
+   "workflow": "Copilot",
    "runId": 51979421279,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T17:01:55Z",
-   "status": "cancelled",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T17:01:52.719788755Z",
+   "status": "failed",
    "aic": null,
-   "models": [],
    "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 21,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51979421279",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 21,
    "minutesByOs": {
     "linux": 21
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51979421279"
+   }
   },
   {
-   "id": "run:51979411695",
+   "id": "session:e4c01d77-dbcc-4ab5-b540-f8be2c385300",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
+   "workflow": "GitHub Advanced Security",
    "runId": 51979411695,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T17:01:50Z",
-   "status": "success",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T17:01:47.455415889Z",
+   "status": "completed",
    "aic": null,
-   "models": [],
    "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 22,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51979411695",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 22,
    "minutesByOs": {
     "linux": 22
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51979411695"
+   }
   },
   {
    "id": "run:51979406112",
@@ -1897,50 +2590,104 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51977758503",
+   "id": "session:f0f6dd15-cd27-4589-9a80-2e01ec1ba5cb",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "code-review",
+   "workflow": "Copilot",
    "runId": 51977758503,
    "pr": 3261,
    "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
-   "createdAt": "2026-12-26T16:48:01Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
+   "createdAt": "2026-12-26T16:47:58.596290345Z",
+   "status": "completed",
+   "aic": 149.367378,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 149.367378
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 9,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51977758503",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 9,
    "minutesByOs": {
     "linux": 9
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51977758503"
+   }
   },
   {
-   "id": "run:51977734351",
+   "id": "session:ecf48188-a101-4147-8ee1-6bbbba052c26",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "code-review",
+   "workflow": "Copilot",
    "runId": 51977734351,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T16:47:48Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T16:47:46.083454887Z",
+   "status": "completed",
+   "aic": 215.915615,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 215.915615
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 10,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51977734351",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 10,
    "minutesByOs": {
     "linux": 10
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51977734351"
+   }
   },
   {
    "id": "run:51977715252",
@@ -1977,73 +2724,173 @@
    "modelCallChecked": 2
   },
   {
-   "id": "run:51977715937",
+   "id": "session:86e407f6-8e26-46c8-a411-f508eb87b95e",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
+   "workflow": "GitHub Advanced Security",
    "runId": 51977715937,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
-   "createdAt": "2026-12-26T16:47:39Z",
-   "status": "success",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
+   "createdAt": "2026-12-26T16:47:37.300050395Z",
+   "status": "completed",
    "aic": null,
-   "models": [],
    "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 3,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51977715937",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 3,
    "minutesByOs": {
     "linux": 3
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51977715937"
+   }
   },
   {
-   "id": "run:51977168859",
+   "id": "session:ac33b49d-4584-4b33-8dec-5285cb88ce1e",
    "repo": "devops-actions/load-dependents-count",
    "kind": "code-review",
+   "workflow": "Copilot",
    "runId": 51977168859,
    "pr": 76,
    "prTitle": "ci: lock workflow actions with actions.lock",
-   "createdAt": "2026-12-26T16:43:08Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
+   "createdAt": "2026-12-26T16:43:06.303705297Z",
+   "status": "completed",
+   "aic": 206.666307,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "aic": 206.666307
+    }
+   ],
+   "review": {
+    "level": "max",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "count": 4
+     },
+     {
+      "model": "claude-opus-5.5",
+      "effort": "xhigh",
+      "count": 2
+     },
+     {
+      "model": "gpt-6-astra",
+      "effort": "high",
+      "count": 2
+     },
+     {
+      "model": "gpt-6.1-terra",
+      "effort": "xhigh",
+      "count": 2
+     },
+     {
+      "model": "claude-sonnet-5.5",
+      "effort": "xhigh",
+      "count": 2
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh"
+    }
+   },
+   "actionsMinutes": 8,
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-dependents-count/actions/runs/51977168859",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 8,
    "minutesByOs": {
     "linux": 8
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/devops-actions/load-dependents-count/actions/runs/51977168859"
+   }
   },
   {
-   "id": "run:51977159297",
+   "id": "session:d256ed88-3924-4285-b751-a08bb06e0a6f",
    "repo": "devops-actions/load-available-actions",
    "kind": "code-review",
+   "workflow": "Copilot",
    "runId": 51977159297,
    "pr": 766,
    "prTitle": "ci: lock workflow actions with actions.lock",
-   "createdAt": "2026-12-26T16:43:04Z",
-   "status": "success",
-   "aic": null,
-   "models": [],
-   "costSource": "none",
-   "reason": "no-user-token",
-   "workflow": "Copilot",
+   "createdAt": "2026-12-26T16:43:01.330163876Z",
+   "status": "completed",
+   "aic": 243.678534,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh",
+     "aic": 243.678534
+    }
+   ],
+   "review": {
+    "level": "max",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh",
+      "count": 4
+     },
+     {
+      "model": "claude-opus-5.5",
+      "effort": "xhigh",
+      "count": 2
+     },
+     {
+      "model": "gpt-6-astra",
+      "effort": "high",
+      "count": 2
+     },
+     {
+      "model": "gpt-6.1-terra",
+      "effort": "xhigh",
+      "count": 2
+     },
+     {
+      "model": "claude-sonnet-5.5",
+      "effort": "xhigh",
+      "count": 2
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6.1-sol",
+     "effort": "xhigh"
+    }
+   },
+   "actionsMinutes": 7,
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-available-actions/actions/runs/51977159297",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 7,
    "minutesByOs": {
     "linux": 7
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/devops-actions/load-available-actions/actions/runs/51977159297"
+   }
   },
   {
    "id": "run:51977150049",
@@ -2265,20 +3112,20 @@
    "id": "session:fb30cc21-2e52-484f-8fb4-a54ce4702f10",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "code-review",
-   "workflow": "Copilot",
+   "workflow": null,
    "runId": 51975404020,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
    "createdAt": "2026-12-26T16:28:29.457976273Z",
-   "status": "in_progress",
-   "aic": null,
-   "costSource": "none",
-   "reason": "not-in-api",
+   "status": "completed",
+   "aic": 219.531964,
+   "costSource": "agent-task",
+   "reason": null,
    "models": [
     {
      "model": "gpt-6.1-sol",
      "effort": "high",
-     "aic": 0
+     "aic": 219.531964
     }
    ],
    "review": {
@@ -2303,13 +3150,11 @@
     }
    },
    "actionsMinutes": 8,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51975404020",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 8
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "run:51975388653",
@@ -2339,10 +3184,10 @@
    "id": "session:be9b7a6c-5a58-442f-bc82-0616e83832df",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51975388261,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
    "createdAt": "2026-12-26T16:28:21.790154955Z",
    "status": "completed",
    "aic": null,
@@ -2356,24 +3201,22 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51975388261",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:131b04b3-969d-4626-b5a2-6804bd727909",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "code-review",
-   "workflow": "Copilot",
+   "workflow": null,
    "runId": 51975371017,
    "pr": 3261,
    "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
    "createdAt": "2026-12-26T16:28:11.438537587Z",
-   "status": "queued",
+   "status": "failed",
    "aic": null,
    "costSource": "none",
    "reason": "not-in-api",
@@ -2403,13 +3246,11 @@
     "combinedBy": null
    },
    "actionsMinutes": 21,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51975371017",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 21
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
   },
   {
    "id": "run:51975359131",
@@ -2449,7 +3290,7 @@
    "id": "session:298a3c14-f8a5-4b87-b3de-9f6e51226f90",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51975364589,
    "pr": 3261,
    "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
@@ -2466,13 +3307,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51975364589",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
   },
   {
    "id": "run:51974525745",
@@ -2593,10 +3432,10 @@
    "id": "session:1f5ce194-cd5a-4554-8aee-0558640bbf6d",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51974188226,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
    "createdAt": "2026-12-26T16:18:26.162629116Z",
    "status": "completed",
    "aic": null,
@@ -2610,13 +3449,11 @@
     }
    ],
    "actionsMinutes": 6,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51974188226",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 6
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:2defc596-ec2a-4db1-ad04-7665faf5b792",
@@ -2672,7 +3509,7 @@
    "id": "session:d887b855-b6c9-484d-b041-b9ac1654ac64",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51974034867,
    "pr": 3273,
    "prTitle": "chore(skills): update copilot-cost-discovery to v0.1.3",
@@ -2689,13 +3526,11 @@
     }
    ],
    "actionsMinutes": 7,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51974034867",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 7
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3273"
   },
   {
    "id": "run:51974028547",
@@ -2877,7 +3712,7 @@
    "id": "session:e327b28f-27a1-45ed-b939-7b90a1c4de19",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51972499425,
    "pr": 3259,
    "prTitle": "fix(sharing-server): revoke admins when the last configured one is removed",
@@ -2894,13 +3729,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51972499425",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3259"
   },
   {
    "id": "session:2255d2e9-e00d-4b6c-a494-38581297b967",
@@ -2990,7 +3823,7 @@
    "id": "session:93b146ec-ef44-4533-bf18-496bc720139d",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51972399859,
    "pr": 3260,
    "prTitle": "fix(security): bound Visual Studio session decoding and defuse CSV formulas",
@@ -3007,13 +3840,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51972399859",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3260"
   },
   {
    "id": "run:51972046892",
@@ -3182,7 +4013,7 @@
    "id": "session:174a5d72-b42e-49b3-a05a-2925cd046404",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51971456779,
    "pr": 3271,
    "prTitle": "chore: bump versions for release (desktop 0.4.1)",
@@ -3203,9 +4034,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51971456779",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3271"
   },
   {
    "id": "run:51971228994",
@@ -3367,10 +4196,10 @@
    "id": "session:089d3354-8029-41a2-a55c-d0eb7e0bd1ff",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51969956114,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
    "createdAt": "2026-12-26T15:43:03.86446611Z",
    "status": "completed",
    "aic": null,
@@ -3388,9 +4217,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51969956114",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:792cee30-a3aa-4da8-8d77-ca1b79a0ec71",
@@ -3480,7 +4307,7 @@
    "id": "session:c1ef7d50-d306-4516-a894-60f775034f8f",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51969520373,
    "pr": 3261,
    "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
@@ -3501,9 +4328,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51969520373",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
   },
   {
    "id": "run:51969466770",
@@ -3638,7 +4463,7 @@
    "id": "session:0aa41ea9-f64a-425b-af00-cfda628b40fa",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51969004646,
    "pr": 3259,
    "prTitle": "fix(sharing-server): revoke admins when the last configured one is removed",
@@ -3659,9 +4484,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51969004646",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3259"
   },
   {
    "id": "session:291623f5-7ed5-4d78-a8bb-c48acecb82b2",
@@ -3751,7 +4574,7 @@
    "id": "session:8d63ea46-d1c4-4665-aa75-41f67618dab4",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51968239082,
    "pr": 3260,
    "prTitle": "fix(security): bound Visual Studio session decoding and defuse CSV formulas",
@@ -3772,9 +4595,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51968239082",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3260"
   },
   {
    "id": "run:51968050548",
@@ -3854,7 +4675,7 @@
    "id": "session:4b9e5f7d-a5eb-45aa-a9a8-3110d5306b15",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51967817381,
    "pr": 3258,
    "prTitle": "fix(security): harden the PR AI-cost action against untrusted checkouts and comments",
@@ -3875,9 +4696,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51967817381",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3258"
   },
   {
    "id": "run:51967811651",
@@ -3951,7 +4770,7 @@
    "id": "session:365ca232-0b5b-481b-a7a4-9bfc44328d24",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51967766363,
    "pr": 3270,
    "prTitle": "fix(desktop): drop the view shortcuts from the tray menu",
@@ -3972,9 +4791,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51967766363",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3270"
   },
   {
    "id": "session:821d0560-bfcd-4263-abd9-d946c02c4399",
@@ -4064,10 +4881,10 @@
    "id": "session:b95139ce-6ca0-4614-8b3c-fb8d0c670c27",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51967717599,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
    "createdAt": "2026-12-26T15:23:56.097074179Z",
    "status": "completed",
    "aic": null,
@@ -4085,9 +4902,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51967717599",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:de1e16fb-2222-47a6-b386-c4bc642c83b3",
@@ -4177,7 +4992,7 @@
    "id": "session:8f1f4751-43e5-4b71-9d43-88a7cbeb82ea",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51967619175,
    "pr": 3257,
    "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
@@ -4198,9 +5013,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51967619175",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
   },
   {
    "id": "session:9b65ef10-298e-4eff-ad9b-4377f2b38afd",
@@ -4287,7 +5100,7 @@
    "id": "session:e5d7628f-46f0-4628-8a64-5839fdaed25f",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51967414405,
    "pr": 3270,
    "prTitle": "fix(desktop): drop the view shortcuts from the tray menu",
@@ -4308,9 +5121,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51967414405",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3270"
   },
   {
    "id": "session:4f0c1c3c-4f17-442f-a564-461dd537c475",
@@ -4424,7 +5235,7 @@
    "id": "session:9747f2ed-5c47-4d07-a71a-c0ea51ccfd7c",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51966803616,
    "pr": 3266,
    "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
@@ -4445,9 +5256,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51966803616",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
   },
   {
    "id": "session:ad3704d4-e5a9-489a-b849-7d144ccf66a4",
@@ -4534,10 +5343,10 @@
    "id": "session:461385af-b692-4665-bf99-f8a9cc70587b",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51966459986,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
    "createdAt": "2026-12-26T15:13:23.611654387Z",
    "status": "completed",
    "aic": null,
@@ -4555,9 +5364,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51966459986",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:cfaef325-a55d-4b2c-a7f4-b65ee1119b72",
@@ -4647,7 +5454,7 @@
    "id": "session:2b837fc9-4c4c-4dd3-adb1-d936e3e6548a",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51966194387,
    "pr": 3266,
    "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
@@ -4668,9 +5475,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51966194387",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
   },
   {
    "id": "run:51965566885",
@@ -4784,7 +5589,7 @@
    "id": "session:446dedbe-31df-43fd-b6de-03206a8c066e",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51965391299,
    "pr": 3259,
    "prTitle": "fix(sharing-server): revoke admins when the last configured one is removed",
@@ -4805,9 +5610,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51965391299",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3259"
   },
   {
    "id": "session:492df1ed-f833-4d0f-87b8-924f75c4941d",
@@ -4947,10 +5750,10 @@
    "id": "session:76cd77a8-b97e-4176-9d6b-48e118c907fd",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51965252950,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
    "createdAt": "2026-12-26T15:03:20.889013054Z",
    "status": "completed",
    "aic": null,
@@ -4968,9 +5771,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51965252950",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "run:51964962239",
@@ -5010,7 +5811,7 @@
    "id": "session:7b641be8-8bec-47dc-8d81-b518ef91d4ae",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51964965927,
    "pr": 3266,
    "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
@@ -5031,9 +5832,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51964965927",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
   },
   {
    "id": "session:9b28fa8b-623d-474b-b311-05aadfcfbb62",
@@ -5220,7 +6019,7 @@
    "id": "session:00a204b0-2880-4c57-8458-9b5b96ff3f7a",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51963839981,
    "pr": 3268,
    "prTitle": "feat(ci): open an issue when the npm package lacks model updates",
@@ -5241,9 +6040,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51963839981",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3268"
   },
   {
    "id": "run:51963832212",
@@ -5283,7 +6080,7 @@
    "id": "session:b5a01214-612f-4400-aeb9-afe771082649",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51963832666,
    "pr": 3266,
    "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
@@ -5304,9 +6101,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51963832666",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
   },
   {
    "id": "run:51963664176",
@@ -5346,10 +6141,10 @@
    "id": "session:bc6bf92d-7462-4f03-bf19-1ed89b4e3d33",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51963668288,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
    "createdAt": "2026-12-26T14:49:38.944582834Z",
    "status": "completed",
    "aic": null,
@@ -5367,9 +6162,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51963668288",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:7bb225ac-02c6-471d-88b2-7996110e648d",
@@ -5540,10 +6333,10 @@
    "id": "session:3662d487-87e5-484f-b0a8-c03d8201c7da",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51963008281,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
    "createdAt": "2026-12-26T14:43:50.767960043Z",
    "status": "completed",
    "aic": null,
@@ -5561,15 +6354,13 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51963008281",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "session:24075e57-0028-4d83-af69-b1241dcba456",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51963008378,
    "pr": 3266,
    "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
@@ -5590,9 +6381,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51963008378",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
   },
   {
    "id": "session:24f5882b-bcec-4426-8184-fbef774ca5aa",
@@ -5732,10 +6521,10 @@
    "id": "session:3ed89947-689a-43f3-80eb-b6d98d03912c",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51962103224,
    "pr": 3269,
-   "prTitle": "fix(sharing-server): keep each machine's uploads and link CLI sessions to their repo",
+   "prTitle": "feat(cli): sync usage to a private repository, and keep each machine's team server uploads",
    "createdAt": "2026-12-26T14:35:49.299043685Z",
    "status": "completed",
    "aic": null,
@@ -5753,9 +6542,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51962103224",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3269"
   },
   {
    "id": "run:51961998390",
@@ -5795,7 +6582,7 @@
    "id": "session:aa446312-c56f-4b95-b6fa-f07d8fd2a3b0",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51962000203,
    "pr": 3266,
    "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
@@ -5816,9 +6603,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51962000203",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
   },
   {
    "id": "session:cdbdb732-a78f-4960-8539-8f650a8438a4",
@@ -5908,7 +6693,7 @@
    "id": "session:10094589-9e12-4671-a46f-b89e8217bc28",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51961550603,
    "pr": 3266,
    "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
@@ -5929,9 +6714,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51961550603",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
   },
   {
    "id": "session:edb8a7e5-d634-49fa-bc4b-34e1b5afe5c3",
@@ -6021,7 +6804,7 @@
    "id": "session:a493520a-b4b3-48db-8499-fadcfba712fd",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51961079377,
    "pr": 3257,
    "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
@@ -6042,9 +6825,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51961079377",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
   },
   {
    "id": "run:51960823718",
@@ -6155,7 +6936,7 @@
    "id": "session:88853e69-d2ad-4a78-a88e-663033463b0d",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51960754974,
    "pr": 3267,
    "prTitle": "docs(evals): record that the workflow token can run the evals pilot",
@@ -6176,9 +6957,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51960754974",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3267"
   },
   {
    "id": "session:bc400663-2424-4bc4-bcca-163c794f8bc5",
@@ -6268,7 +7047,7 @@
    "id": "session:8e0290f0-ba4b-40a3-b8bc-cdf45985ed81",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51960605690,
    "pr": 3268,
    "prTitle": "feat(ci): open an issue when the npm package lacks model updates",
@@ -6289,9 +7068,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51960605690",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3268"
   },
   {
    "id": "run:51960566749",
@@ -6395,7 +7172,7 @@
    "id": "session:58a035b6-3261-4850-b295-958dae022d4a",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51960416088,
    "pr": 3266,
    "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
@@ -6416,9 +7193,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51960416088",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
   },
   {
    "id": "run:51959558565",
@@ -6458,7 +7233,7 @@
    "id": "session:a90108d1-bbc1-49f0-b4cd-56d3f8d3131b",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51959561813,
    "pr": 3268,
    "prTitle": "feat(ci): open an issue when the npm package lacks model updates",
@@ -6479,9 +7254,7 @@
     "linux": 10
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51959561813",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3268"
   },
   {
    "id": "session:61ed7d81-78eb-42cb-9235-d22562ee79ca",
@@ -6618,7 +7391,7 @@
    "id": "session:f10413dd-0fc5-4d0d-9720-53330ead8c76",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51959303490,
    "pr": 3267,
    "prTitle": "docs(evals): record that the workflow token can run the evals pilot",
@@ -6639,9 +7412,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51959303490",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3267"
   },
   {
    "id": "session:29c05942-024d-4517-97fd-cd6680b747c4",
@@ -6731,7 +7502,7 @@
    "id": "session:bb066702-a77f-4ea4-b488-cf19ddf475b8",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51959203668,
    "pr": 3268,
    "prTitle": "feat(ci): open an issue when the npm package lacks model updates",
@@ -6752,9 +7523,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51959203668",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3268"
   },
   {
    "id": "run:51959048322",
@@ -6794,7 +7563,7 @@
    "id": "session:d124b4a8-c7a3-409b-8833-8ccd5ee6da21",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51959053435,
    "pr": 3266,
    "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
@@ -6815,9 +7584,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51959053435",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
   },
   {
    "id": "session:e1180c62-2ba0-42fd-b7ed-fcd1f5b4ad13",
@@ -6907,7 +7674,7 @@
    "id": "session:300cccaf-5eba-415e-a1f4-7bfbe5763e2e",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51958678519,
    "pr": 3261,
    "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
@@ -6928,9 +7695,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51958678519",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
   },
   {
    "id": "session:9dab93cb-9340-4f5a-8545-3845886a0541",
@@ -7017,7 +7782,7 @@
    "id": "session:17ec4040-1a2e-4047-b596-838fa33a6506",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51958609872,
    "pr": 3267,
    "prTitle": "docs(evals): record that the workflow token can run the evals pilot",
@@ -7038,9 +7803,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51958609872",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3267"
   },
   {
    "id": "session:0edf0ec0-e081-4c8d-b5cd-e30ea33f5698",
@@ -7130,7 +7893,7 @@
    "id": "session:e8fa18f0-d4be-4cd4-87dd-d5d8a54f00dc",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51958291628,
    "pr": 3263,
    "prTitle": "fix(desktop): show About at once, no duplicate update toast, add a status bar",
@@ -7151,9 +7914,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51958291628",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3263"
   },
   {
    "id": "session:4d557fa3-8ead-479a-b6c7-c3fe6e628ff0",
@@ -7243,7 +8004,7 @@
    "id": "session:d1bee5af-58fe-45fc-9e8c-ab7c792639fb",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51958278084,
    "pr": 3266,
    "prTitle": "feat: include untracked Copilot usage from the quota API in this month's cost",
@@ -7264,9 +8025,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51958278084",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3266"
   },
   {
    "id": "session:1b7c2f2d-3f0d-4ee2-a7e7-57f877af1263",
@@ -7356,7 +8115,7 @@
    "id": "session:8181de89-526a-4883-88ee-fec6fadcdc17",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51958127956,
    "pr": 3265,
    "prTitle": "fix(wrapped,insights): show friendly model names in host-built payloads",
@@ -7377,9 +8136,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51958127956",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3265"
   },
   {
    "id": "session:b6715fd4-b025-4f52-ae02-aef6365edca2",
@@ -7469,7 +8226,7 @@
    "id": "session:c0d72a83-144e-4a2f-96f0-d27923ea2e95",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51957638293,
    "pr": 3264,
    "prTitle": "fix(security): detect stateless GitHub App installation tokens in secret scanners",
@@ -7490,9 +8247,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51957638293",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3264"
   },
   {
    "id": "session:274a1af3-7830-4144-9be9-d5d277c92f10",
@@ -7582,7 +8337,7 @@
    "id": "session:442fbb87-3fea-478a-b392-7c00fbd06d2b",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51957208945,
    "pr": 3260,
    "prTitle": "fix(security): bound Visual Studio session decoding and defuse CSV formulas",
@@ -7603,9 +8358,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51957208945",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3260"
   },
   {
    "id": "session:132d8bf3-47d6-4f21-9316-7d57b64211bb",
@@ -7695,7 +8448,7 @@
    "id": "session:995f975c-f546-44ec-9385-98b2dc769f47",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51956960006,
    "pr": 3263,
    "prTitle": "fix(desktop): show About at once, no duplicate update toast, add a status bar",
@@ -7716,9 +8469,7 @@
     "linux": 5
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51956960006",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3263"
   },
   {
    "id": "session:e3f0648d-73c7-4095-ab37-50ae57347e8c",
@@ -7808,7 +8559,7 @@
    "id": "session:93bf44d5-b618-4065-bc6d-84d980d2d991",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51956756447,
    "pr": 3258,
    "prTitle": "fix(security): harden the PR AI-cost action against untrusted checkouts and comments",
@@ -7829,9 +8580,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51956756447",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3258"
   },
   {
    "id": "session:ebc586af-d322-4c46-bcdc-d1b791a617a7",
@@ -7921,7 +8670,7 @@
    "id": "session:fe389e8f-4778-48aa-aa24-b45a69fadd45",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51955596916,
    "pr": 3257,
    "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
@@ -7942,9 +8691,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51955596916",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
   },
   {
    "id": "session:af9fc383-efb8-4cf5-a035-86150acd7525",
@@ -8034,7 +8781,7 @@
    "id": "session:1fcb5ffd-b4e6-4461-b0ce-1957570f78a6",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51954892266,
    "pr": 3259,
    "prTitle": "fix(sharing-server): revoke admins when the last configured one is removed",
@@ -8055,9 +8802,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51954892266",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3259"
   },
   {
    "id": "run:51954767830",
@@ -8137,7 +8882,7 @@
    "id": "session:e658bdc2-c0f2-448b-937b-d28a9f9ebdf9",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51954631766,
    "pr": 3262,
    "prTitle": "fix(security): do not contact network folders listed in workspace files (CWE-73)",
@@ -8158,9 +8903,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51954631766",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3262"
   },
   {
    "id": "run:51954625043",
@@ -8308,7 +9051,7 @@
    "id": "session:26993f86-2a1a-46e0-813a-0bdad2369b74",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51952854174,
    "pr": 3258,
    "prTitle": "fix(security): harden the PR AI-cost action against untrusted checkouts and comments",
@@ -8329,9 +9072,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51952854174",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3258"
   },
   {
    "id": "run:51944149047",
@@ -8371,7 +9112,7 @@
    "id": "session:f1e2b556-383a-450d-a5e0-0afa064bc11f",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51944151584,
    "pr": 3261,
    "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
@@ -8392,9 +9133,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51944151584",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
   },
   {
    "id": "session:12f15f0f-4614-4df0-82dd-3640cf9319d2",
@@ -8474,7 +9213,7 @@
    "id": "session:6713e7dd-c03e-4129-be61-e14ea901eaa0",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51944131865,
    "pr": 3261,
    "prTitle": "fix(security): keep worktree scans and git off network shares (CWE-73)",
@@ -8495,9 +9234,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51944131865",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3261"
   },
   {
    "id": "session:9f2a4034-60c9-4719-b29d-6d152cf0aad5",
@@ -8587,7 +9324,7 @@
    "id": "session:f4345dc0-9558-4c55-b3d0-6f5fc840e1ac",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51944041783,
    "pr": 3260,
    "prTitle": "fix(security): bound Visual Studio session decoding and defuse CSV formulas",
@@ -8608,9 +9345,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51944041783",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3260"
   },
   {
    "id": "session:7d4907c9-bb4b-47b6-aadc-7b0d82a181b6",
@@ -8700,7 +9435,7 @@
    "id": "session:c49c1b1a-5976-4edc-92c7-f21bca013ed4",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51943638786,
    "pr": 3257,
    "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
@@ -8721,9 +9456,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51943638786",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
   },
   {
    "id": "session:65bc39ce-bcaf-40d9-9d72-eedcf6188134",
@@ -8813,7 +9546,7 @@
    "id": "session:19bc94b2-8bc1-45fb-877f-49a3d65e039b",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51943458561,
    "pr": 3259,
    "prTitle": "fix(sharing-server): revoke admins when the last configured one is removed",
@@ -8834,9 +9567,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51943458561",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3259"
   },
   {
    "id": "session:3d3e4beb-9c2f-4936-81ae-ceb85d9f149c",
@@ -8926,7 +9657,7 @@
    "id": "session:ca0edc23-97b4-4331-97ac-290f70cf2643",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51942960279,
    "pr": 3258,
    "prTitle": "fix(security): harden the PR AI-cost action against untrusted checkouts and comments",
@@ -8947,9 +9678,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51942960279",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3258"
   },
   {
    "id": "run:51942277348",
@@ -8989,7 +9718,7 @@
    "id": "session:7bef7729-14b6-4e5d-a777-a0b9d343b7b0",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51942279998,
    "pr": 3257,
    "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
@@ -9010,9 +9739,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51942279998",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
   },
   {
    "id": "session:28bc4124-b050-4e4d-808c-a4a1581900ef",
@@ -9099,7 +9826,7 @@
    "id": "session:e3b4e103-bcab-4921-8426-d45f8609d6fd",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51942050020,
    "pr": 3257,
    "prTitle": "chore(skills): replace ai-workflow-credits scripts with copilot-cost-discovery, installed with apm",
@@ -9120,9 +9847,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51942050020",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3257"
   },
   {
    "id": "session:294d350b-2bcb-47b1-aa0b-339a06c2625e",
@@ -9260,7 +9985,7 @@
    "id": "session:e1508430-9c07-4c15-8453-85ca0e34f707",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51940359540,
    "pr": 3256,
    "prTitle": "docs(security): mark AG-01 prompt-injection checks as Have",
@@ -9281,9 +10006,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51940359540",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3256"
   },
   {
    "id": "run:51939755067",
@@ -9473,7 +10196,7 @@
    "id": "session:50279b11-3d02-4228-ac63-fe9e2aa1fc7a",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51937427753,
    "pr": 3228,
    "prTitle": "refactor: decompose scheduleServerMemoriesRefresh into focused helpers",
@@ -9494,9 +10217,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51937427753",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3228"
   },
   {
    "id": "run:51937182679",
@@ -9557,7 +10278,7 @@
    "id": "session:f44c1935-a04f-4fa8-b66e-88f1bb273bb9",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51936687062,
    "pr": 3255,
    "prTitle": "fix(desktop): make pnpm test bundle again and run it in CI",
@@ -9578,9 +10299,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51936687062",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3255"
   },
   {
    "id": "run:51936281474",
@@ -9617,7 +10336,7 @@
    "id": "session:c1a39298-3194-4c29-ab39-7f914e63e286",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51936284841,
    "pr": 3255,
    "prTitle": "fix(desktop): make pnpm test bundle again and run it in CI",
@@ -9638,9 +10357,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51936284841",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3255"
   },
   {
    "id": "run:51935709962",
@@ -9670,7 +10387,7 @@
    "id": "session:f2caa722-c2cf-43c3-a4c3-3163d4143330",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51935538848,
    "pr": 3254,
    "prTitle": "chore(desktop): bump to 0.4.0",
@@ -9691,9 +10408,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51935538848",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3254"
   },
   {
    "id": "run:51935532810",
@@ -10354,7 +11069,7 @@
    "id": "session:06271938-c1bb-44af-ab2b-615a1cc3f0ad",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51745729584,
    "pr": 3251,
    "prTitle": "chore(desktop): remove the unused DesktopSharePlatform type",
@@ -10375,9 +11090,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51745729584",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3251"
   },
   {
    "id": "run:51745721705",
@@ -11628,7 +12341,7 @@
    "id": "session:1eb47fe2-a558-444c-b16e-f579d20df5fc",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51575157364,
    "pr": 3248,
    "prTitle": "fix(ci): stop the VSIX webview check hanging after it prints OK",
@@ -11649,9 +12362,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51575157364",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3248"
   },
   {
    "id": "run:51572351769",
@@ -11688,7 +12399,7 @@
    "id": "session:238465f7-6ffb-419f-bca2-a26021ca4bfa",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 51572358244,
    "pr": 3247,
    "prTitle": "refactor(diagnostics): split the tab rendering out of the webview's main.ts",
@@ -11709,9 +12420,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/51572358244",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3247"
   },
   {
    "id": "run:51497198792",
