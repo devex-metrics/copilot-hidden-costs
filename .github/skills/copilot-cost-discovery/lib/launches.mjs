@@ -15,8 +15,16 @@ const SAME_METHOD = /^(?:trim|strip|rstrip|lstrip|split|format|toString|as_posix
 const COMMAND_ARGUMENT = /^(?:args|cmd|command|popenargs)$/;
 const EMPTY = /^(?:true|false|null|undefined|None|True|False|nil|undef)$/;
 const X = '$X';
+/**
+ * What is read of a file, of one call and of all calls together, in characters, and how deep brackets may go. More
+ * is not a script that a person wrote, and could keep the scan busy for hours.
+ */
+const MAX_CODE = 500_000;
+const MAX_CALL = 20_000;
+const MAX_CALLS = 2_000_000;
+const MAX_DEPTH = 100;
 
-const SHELL_TEMPLATE = /(?<![\w$])\$(?:\([^)]*\))?`((?:\\.|[^`\\])*)`/g;
+const SHELL_TEMPLATE = /(?<![\w$])\$(?:\([^)`]{0,1000}\))?`((?:\\.|[^`\\])*)`/g;
 const BACKTICKS = /`([^`\n]+)`|(?:%x|\bqx)(?:\(([^)\n]*)\)|\{([^}\n]*)\}|\[([^\]\n]*)\])/g;
 
 const escaped = names => [...names].map(name => name.replaceAll('$', '\\$')).join('|');
@@ -29,30 +37,33 @@ function launcher(code, isJs) {
 	const all = (pattern, use) => { for (const [, ...found] of code.matchAll(pattern)) use(...found); };
 	if (isJs) {
 		const from = '[\'"](?:node:)?child_process[\'"]';
-		all(new RegExp(`\\bimport\\s+(?:\\*\\s*as\\s+)?([\\w$]+)\\s*(?:,\\s*\\{[^}]*\\}\\s*)?from\\s*${from}`, 'g'), name => modules.add(name));
-		all(new RegExp(`([\\w$]+)\\s*=\\s*(?:await\\s+import|require)\\s*\\(\\s*${from}`, 'g'), name => modules.add(name));
+		all(new RegExp(`\\bimport\\s+(?:\\*\\s*as\\s+)?([\\w$]+)\\s*(?:,\\s*\\{[^}]{0,1000}\\}\\s*)?from\\s*${from}`, 'g'), name => modules.add(name));
+		all(new RegExp(`(?<![\\w$])([\\w$]+)\\s*=\\s*(?:await\\s+import|require)\\s*\\(\\s*${from}`, 'g'), name => modules.add(name));
 		all(new RegExp(`(?<![\\w$.])(?:${base})\\s*(?:\\bas\\b|:)\\s*([\\w$]+)`, 'g'), name => names.add(name));
 		// `const run = spawnSync`, `{ run = spawnSync }`, `{ run: spawnSync }` and `const run = promisify(execFile)`
-		all(new RegExp(`([\\w$]+)\\s*[=:]\\s*(?:(?:util\\.)?promisify\\s*\\(\\s*)?(?:[\\w$]+\\.)?(?:${base})\\b(?!\\s*[(.:=])`, 'g'), name => names.add(name));
+		all(new RegExp(`(?<![\\w$])([\\w$]+)\\s*[=:]\\s*(?:(?:util\\.)?promisify\\s*\\(\\s*)?(?:[\\w$]+\\.)?(?:${base})\\b(?!\\s*[(.:=])`, 'g'), name => names.add(name));
 	} else {
 		all(/\bimport[ \t]+subprocess[ \t]+as[ \t]+(\w+)/g, name => modules.add(name));
-		all(/\bfrom[ \t]+(?:subprocess|os|asyncio)[ \t]+import[ \t]+(\([^)]*\)|[^\n;]+)/g, list => {
+		all(/\bfrom[ \t]+(?:subprocess|os|asyncio)[ \t]+import[ \t]+(\([^)]{0,5000}\)|[^\n;]+)/g, list => {
 			for (const [, name, alias] of list.matchAll(/(\w+)(?:\s+as\s+(\w+))?/g)) {
 				if (new RegExp(`^(?:run|${base}|(?:exec|spawn)\\w+|create_subprocess_\\w+)$`).test(name)) names.add(alias ?? name);
 			}
 		});
-		all(new RegExp(`(\\w+)\\s*=\\s*(?:subprocess\\.(?:run|${base})|os\\.(?:system|popen))\\b(?!\\s*\\()`, 'g'), name => names.add(name));
+		all(new RegExp(`(?<!\\w)(\\w+)\\s*=\\s*(?:subprocess\\.(?:run|${base})|os\\.(?:system|popen))\\b(?!\\s*\\()`, 'g'), name => names.add(name));
 	}
 	for (const name of base.split('|')) names.delete(name);
 	const prefix = `(?:${isJs ? JS_MODULES : OTHER_MODULES}${modules.size ? `|${escaped(modules)}` : ''})`;
 	const aliases = names.size ? `|(?:[\\w$]+\\.)?(${escaped(names)})` : '|(?!)()';
 	const special = isJs ? 'Deno\\.Command' : `(?:${['subprocess', ...modules].join('|')})\\.run|os\\.(?:exec|spawn|posix_spawn)\\w+|asyncio\\.create_subprocess_\\w+`;
-	return new RegExp(`(?<!function\\s+|def\\s+)(?<![\\w.$@])(?:(?:${prefix}\\.)?(${base})${aliases}|${special})(?![\\w$])`, 'g');
+	return new RegExp(`(?<![\\w.$@])(?<!\\b(?:function|def)\\s{1,20})(?:(?:${prefix}\\.)?(${base})${aliases}|${special})(?![\\w$])`, 'g');
 }
 
 /** Reads the values of a call. `kind` is `js`, `py`, `rb` or `pl`. */
 class Reader {
-	constructor(code, at, kind) { Object.assign(this, { code, at, kind }); }
+	constructor(code, kind) { Object.assign(this, { code, kind, at: 0, depth: 0 }); }
+
+	/** Whether the text ended, or went too deep, before the call did. */
+	get isCutOff() { return this.at > this.code.length; }
 
 	match(pattern) {
 		pattern.lastIndex = this.at;
@@ -142,6 +153,12 @@ class Reader {
 
 	/** Text, a list, a name or a call, with what follows it; null for anything else, which is skipped. */
 	term() {
+		if (this.depth >= MAX_DEPTH) { this.at = this.code.length + 1; return null; }
+		this.depth++;
+		try { return this.plainTerm(); } finally { this.depth--; }
+	}
+
+	plainTerm() {
 		while (this.match(/(?:new|await|typeof|void)\b\s*|\.{3}\s*/y));
 		const c = this.code[this.at];
 		const prefix = this.kind === 'py' ? this.match(/[rbfu]{1,2}(?=["'])/iy) : null;
@@ -156,7 +173,7 @@ class Reader {
 		if (c === '{') { this.skipBlock(); return this.rest([]); }
 		if (this.kind === 'py' && this.match(/\*\*/y)) { this.term(); return []; }
 		if (this.kind === 'py') this.match(/\*/y);
-		if (this.kind === 'js' && this.match(/\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n])+\/[a-z]*/y)) return this.rest([X]);
+		if (this.kind === 'js' && this.match(/\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n[])+\/[a-z]*/y)) return this.rest([X]);
 		const wordList = this.kind === 'rb' ? this.match(/%[wW]\[([^\]]*)\]/y) : this.kind === 'pl' ? this.match(/qw\(([^)]*)\)/y) : null;
 		if (wordList) return this.rest(list(wordList[1].trim().split(/\s+/)));
 		const name = this.match(/[$@:&]?[A-Za-z_$][\w$]*(?:(?:\?\.|::|\.)[A-Za-z_$][\w$]*)*/y)?.[0];
@@ -220,18 +237,23 @@ export const isUnclear = command => {
 
 /** The command lines that a JavaScript, Python, Ruby or Perl file starts. */
 export function childCommands(code, path) {
+	if (code.length > MAX_CODE) return [X];
 	const kind = /\.(py|rb|pl)$/.exec(path)?.[1] ?? 'js';
 	const isLoose = kind === 'rb' || kind === 'pl';
 	const commands = [];
+	let left = MAX_CALLS;
 	for (const match of code.matchAll(launcher(code, kind === 'js'))) {
 		const after = match.index + match[0].length;
 		const isStatement = /(?:^|\n)[ \t]*$/.test(code.slice(Math.max(0, match.index - 200), match.index));
 		const open = (!isLoose ? /^\s*(?:\?\.)?\(/ : isStatement ? /^(?:\s*\(|[ \t]+(?=['"$@:\w%\[]))/ : /^(?:\s*\(|[ \t]+(?=['"$@]))/).exec(code.slice(after, after + 50));
 		if (!open) continue;
-		const reader = new Reader(code, after + open[0].length, kind);
+		const reader = new Reader(code.slice(after + open[0].length, after + open[0].length + MAX_CALL), kind);
 		const values = reader.list(open[0].endsWith('(') ? ')' : '\n');
+		left -= reader.at;
+		if (left < 0) return [X];
 		// `exec(command) {` is a method of that name.
-		if (kind === 'js' && /^\s*(?::[^;{=()]+)?\{/.test(code.slice(reader.at, reader.at + 100))) continue;
+		if (kind === 'js' && /^\s*(?::[^;{=()]+)?\{/.test(reader.code.slice(reader.at, reader.at + 100))) continue;
+		if (reader.isCutOff && open[0].endsWith('(')) { commands.push(X); continue; }
 		const words = values.flat();
 		const line = words.length ? words.map((word, i) => (i && /[|;&\n]/.test(word) ? `"${word.replaceAll('"', '')}"` : word)).join(' ') : X;
 		commands.push(/^(?:fork|Worker|execaNode)$/.test(match[1]) && kind === 'js' ? `node ${line}` : line);

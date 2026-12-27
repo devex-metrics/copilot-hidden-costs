@@ -200,3 +200,18 @@ test('modules that Python imports by name are followed', async () => {
 	assert.equal(await run('from . import name', { 'x/__init__.py': 'name = 1' }), false, 'a name of the package');
 	assert.equal(await run('from yaml import load\nimport os.path'), false, 'a package that is not here');
 });
+
+test('code that is made to keep the scan busy leaves the cost unknown', { timeout: 60_000 }, () => {
+	const many = (text, length = 400_000) => text.repeat(length / text.length);
+	const unknown = {
+		'a.js': [`spawn(/${many('[]')}\n`, `spawn(${many('(')}`, `spawn(${many('[')}`, many('spawn('), many('spawn({'), `spawn('git', ${many(' ')})`, many("spawn('git');\n", 600_000)],
+		'a.py': [`check_output("a"${many('%"a"')})`, `call(${many('**')}`],
+	};
+	for (const [file, all] of Object.entries(unknown)) {
+		for (const code of all) assert.ok(childCommands(code, file).some(isUnclear), code.slice(0, 20));
+	}
+	for (const code of [many('a'), `function${many(' ')}spawn()`, many('`$('), many('import a, {')]) childCommands(code, 'a.js');
+	childCommands(many('from os import (a '), 'a.py');
+	assert.equal(childCommands("spawnSync(/a[/]b\\/c/.test(x) ? 'a' : 'b')", 'a.js')[0], '$X', 'a slash in a character class');
+	assert.equal(childCommands("spawnSync('git', [/[a-z]+/g, 'x'])", 'a.js')[0], 'git $X x');
+});
