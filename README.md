@@ -258,6 +258,11 @@ that use a Copilot token are found without listing them. If they report no cost,
 - Runs of your own workflows that ended before calling a model are counted apart: they have no cost to report.
 - GitHub deletes logs and artifacts after the retention period, 90 days by default. The first scan cannot
   look back further for costs that are stored there. Later scans keep what was already found.
+- GitHub has no cost for Copilot code reviews from before early November 2026. In the repositories we scan, the
+  last completed review without a cost is from October 27, the first one with a cost from November 5. On
+  November 6, GitHub announced that [review sessions now show the AI Credits they used](https://blog.github.com/changelog/2026-11-06-copilot-code-review-api-management-and-review-overview-updates/).
+  Agentic workflows and your own AI workflows get their cost from artifacts and logs, so this does not affect them.
+- The report opens on the current month. Choose "All data" on top of the page for everything that was collected.
 - Prices are list prices: $0.01 per AI Credit, and Actions minutes at the rate for standard hosted
   runners in private repositories. Credits and minutes included in your plan are not subtracted. You can
   [use other prices](#use-other-prices).

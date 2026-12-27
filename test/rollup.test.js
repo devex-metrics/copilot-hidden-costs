@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { axisCut, byModel, compareRepos, filtersFromQuery, findings, forecast, group, legendSources, linearTrend, missingCost, pricedPrs, queryFromFilters, recordCost, repoLabels, reviewTimeline, TIMELINE_ORDERS, weekly, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
+import { axisCut, byModel, compareRepos, filtersFromQuery, findings, forecast, group, legendSources, linearTrend, missingCost, pricedPrs, queryFromFilters, recordCost, repoLabels, reviewTimeline, silentWorkflows, TIMELINE_ORDERS, weekly, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
 
 const data = {
 	generatedAt: '2026-12-17T00:00:00Z',
@@ -30,6 +30,16 @@ test('runs that called no model are neither known nor unknown, and do not lower 
 	const [g] = group(list, data, () => 'all');
 	assert.deepEqual([g.runs, g.known, g.unknown, g.idle, g.avgAic], [3, 1, 1, 1, 100]);
 	assert.equal(pricedPrs(list), 1);
+});
+
+test('silentWorkflows lists workflows without any cost for the chosen filters', () => {
+	const repos = [{ name: 'o/a', blindSpots: [{ workflow: 'W', path: 'w.yml', runs: 3 }] }, { name: 'o/b', blindSpots: [] }];
+	const found = [{ repo: 'o/a', workflow: 'W', runs: 3 }];
+	assert.deepEqual(silentWorkflows(repos), found);
+	assert.deepEqual(silentWorkflows(repos, { repo: 'o/a', sources: new Set(['custom-workflow']) }), found);
+	assert.deepEqual(silentWorkflows(repos, { repo: 'o/b' }), []);
+	assert.deepEqual(silentWorkflows(repos, { sources: new Set(['code-review']) }), []);
+	assert.deepEqual(silentWorkflows(repos, { model: 'm' }), []);
 });
 
 test('missingCost counts runs without a cost per kind and reason, most first', () => {
@@ -137,14 +147,24 @@ test('the axis is only cut for one value far above the rest', () => {
 });
 
 test('filters survive a round trip through the URL and unknown values are ignored', () => {
-	const allowed = { period: ['all', '30'], repo: ['', 'o/a&b'], model: ['', 'm+1'], source: ['code-review', 'cloud-agent'] };
-	const none = { period: 'all', repo: '', model: '', source: [] };
+	const allowed = { period: ['month', 'all', '30'], repo: ['', 'o/a&b'], model: ['', 'm+1'], source: ['code-review', 'cloud-agent'] };
+	const none = { period: 'month', repo: '', model: '', source: [] };
 	const chosen = { period: '30', repo: 'o/a&b', model: 'm+1', source: ['cloud-agent', 'code-review'] };
 	const query = queryFromFilters('?ref=x', chosen);
 	assert.equal(query, '?ref=x&period=30&repo=o/a%26b&source=cloud-agent,code-review&model=m%2B1');
 	assert.deepEqual(filtersFromQuery(query, allowed), chosen);
 	assert.equal(queryFromFilters(query, none), '?ref=x');
 	assert.deepEqual(filtersFromQuery('?period=__proto__&repo=%3Cimg%3E&model=x&source=evil,cloud-agent,cloud-agent&%ZZ', allowed), { ...none, source: ['cloud-agent'] });
+});
+
+test('without a period in the address it is the current month, and all data has to be asked for', () => {
+	const allowed = { period: ['month', 'all', 'last'], repo: [], model: [], source: [] };
+	const period = query => filtersFromQuery(query, allowed).period;
+	const address = (query, value) => queryFromFilters(query, { period: value, repo: '', model: '', source: [] });
+	assert.deepEqual(['', '?period=', '?period=nonsense', '?period=month', '?period=all', '?period=last'].map(period), ['month', 'month', 'month', 'month', 'all', 'last']);
+	assert.equal(address('', 'all'), '?period=all');
+	assert.equal(address('?period=all', 'all'), '?period=all');
+	assert.equal(address('?period=all&ref=x', 'month'), '?ref=x');
 });
 
 test('compareRepos only counts reviews with a known cost, highest average first', () => {

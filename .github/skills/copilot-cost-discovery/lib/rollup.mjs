@@ -82,6 +82,15 @@ export function missingCost(records) {
 		.map(entry => ({ ...entry, reasons: [...entry.reasons].sort((a, b) => b[1] - a[1]) }));
 }
 
+/**
+ * Workflows that look like they call a model but of which no run reported a cost. They have no records, so the
+ * filters are applied here. Their model is unknown: with a model chosen they are left out.
+ */
+export function silentWorkflows(repos, { repo = '', sources = new Set(), model = '' } = {}) {
+	if (model || (sources.size && !sources.has('custom-workflow'))) return [];
+	return repos.filter(r => !repo || r.name === repo).flatMap(r => r.blindSpots.map(b => ({ repo: r.name, workflow: b.workflow, runs: b.runs })));
+}
+
 /** Review effort levels of Copilot code review, cheapest first. */
 export const REVIEW_LEVELS = { lite: 'Lite', balanced: 'Balanced', max: 'Max' };
 
@@ -236,18 +245,21 @@ export function axisCut(values) {
 	return third > 0 && first > 3 * second ? second * 1.5 : null;
 }
 
+/** The period the page opens with. The address leaves it out, so every other period, also `all`, is in there. */
+export const DEFAULT_PERIOD = 'month';
+
 /** Filters from a query string. Anything that is not in `allowed` (an array per filter) is ignored. */
 export function filtersFromQuery(query, allowed) {
 	const params = new URLSearchParams(query);
 	const one = (name, fallback) => (allowed[name].includes(params.get(name)) ? params.get(name) : fallback);
 	const source = (params.get('source') ?? '').split(',').filter(kind => allowed.source.includes(kind));
-	return { period: one('period', 'all'), repo: one('repo', ''), model: one('model', ''), source: [...new Set(source)] };
+	return { period: one('period', DEFAULT_PERIOD), repo: one('repo', ''), model: one('model', ''), source: [...new Set(source)] };
 }
 
 /** `query` with these filters in it: defaults are left out and other parameters are kept. */
 export function queryFromFilters(query, { period, repo, model, source }) {
 	const params = new URLSearchParams(query);
-	const values = { period: period === 'all' ? '' : period, repo, source: [...source].join(','), model };
+	const values = { period: period === DEFAULT_PERIOD ? '' : period, repo, source: [...source].join(','), model };
 	for (const [name, value] of Object.entries(values)) {
 		if (value) params.set(name, value); else params.delete(name);
 	}

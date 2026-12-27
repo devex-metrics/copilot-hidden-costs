@@ -83,3 +83,11 @@ test('the address is kept in the data, so a later run elsewhere still has it', (
 		fs.rmSync(dir, { recursive: true, force: true });
 	}
 });
+
+test('the notes say since when code reviews have a cost, and that other sources are not affected', () => {
+	const html = renderHtml(data());
+	const note = html.match(/<li><b>Code review costs start.*<\/li>/)[0];
+	assert.match(note, /early November 2026/);
+	assert.match(note, /href="https:\/\/blog\.github\.com\/changelog\/2026-11-06-[a-z-]+\/"/);
+	assert.match(note, /Agentic workflows and your own AI workflows are not affected/);
+});
