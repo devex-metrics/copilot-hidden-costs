@@ -669,7 +669,9 @@ function svg(tag, attrs = {}, text) {
 	if (text !== undefined) node.textContent = text;
 	return node;
 }
-const link = (text, href) => /^https:\/\/github\.com\//.test(href ?? '') ? el('a', { href, textContent: text }) : el('span', { textContent: text });
+/** Links to GitHub open in a new tab, so the report keeps its filters and scroll position. */
+const newTab = href => ({ href, target: '_blank', rel: 'noopener' });
+const link = (text, href) => /^https:\/\/github\.com\//.test(href ?? '') ? el('a', { ...newTab(href), textContent: text }) : el('span', { textContent: text });
 const prLink = (repo, pr, text) => link(text, `https://github.com/${repo}/pull/${pr}`);
 
 // ---------------------------------------------------------------- theme
@@ -1005,7 +1007,7 @@ function reviewDot(review, index, pull, maxAic) {
 	if (known) mark.style.setProperty('--size', maxAic ? Math.sqrt(review.aic / maxAic) : 0);
 	mark.style.setProperty('--level', color);
 	const isLink = /^https:\/\/github\.com\//.test(review.url ?? '');
-	const node = el(isLink ? 'a' : 'span', isLink ? { href: review.url } : {}, mark);
+	const node = el(isLink ? 'a' : 'span', isLink ? newTab(review.url) : {}, mark);
 	const models = reviewersLabel(review.review).replaceAll(', ', '\n') || review.models.map(modelLabel).join('\n');
 	hover(node, `Review ${index + 1} of ${pull.reviews.length}, ${day(review.createdAt)}`, [
 		[known ? color : 'transparent', 'Cost', known ? usd(review.aic * data.creditUsd) : `not known: ${REASONS[review.reason] ?? 'no reason given'}`],
