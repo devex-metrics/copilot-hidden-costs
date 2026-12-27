@@ -82,6 +82,15 @@ export function missingCost(records) {
 		.map(entry => ({ ...entry, reasons: [...entry.reasons].sort((a, b) => b[1] - a[1]) }));
 }
 
+/**
+ * Workflows that look like they call a model but of which no run reported a cost. They have no records, so the
+ * filters are applied here. Their model is unknown: with a model chosen they are left out.
+ */
+export function silentWorkflows(repos, { repo = '', sources = new Set(), model = '' } = {}) {
+	if (model || (sources.size && !sources.has('custom-workflow'))) return [];
+	return repos.filter(r => !repo || r.name === repo).flatMap(r => r.blindSpots.map(b => ({ repo: r.name, workflow: b.workflow, runs: b.runs })));
+}
+
 /** Review effort levels of Copilot code review, cheapest first. */
 export const REVIEW_LEVELS = { lite: 'Lite', balanced: 'Balanced', max: 'Max' };
 
