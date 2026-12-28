@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-27T15:01:37.401Z",
+ "generatedAt": "2026-12-28T07:06:18.583Z",
  "since": "2026-09-28T00:00:00Z",
  "authMode": "app",
  "creditUsd": 0.01,
@@ -17,8 +17,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:35.355Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:12.978Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -30,8 +30,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:36.138Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:13.825Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -43,8 +43,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:40.428Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:18.138Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -56,8 +56,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:42.971Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:20.158Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -69,8 +69,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:43.479Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:20.802Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -82,8 +82,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:43.993Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:21.378Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -95,8 +95,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:44.687Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:22.137Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -108,8 +108,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:47.284Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:24.707Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -121,8 +121,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:47.763Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:25.219Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -134,8 +134,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:49.280Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:26.654Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -147,8 +147,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:49.778Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:27.201Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -160,8 +160,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:51.968Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:30.470Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -173,8 +173,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:52.752Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:30.790Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -186,8 +186,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:53.027Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:31.010Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -199,8 +199,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:53.357Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:31.302Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -212,8 +212,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:53.638Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:31.602Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -225,8 +225,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:54.456Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:32.194Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -238,8 +238,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:54.773Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:32.493Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [
     {
@@ -257,8 +257,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:56.107Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:33.604Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -270,8 +270,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:56.423Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:34.062Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -283,8 +283,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:57.651Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:35.157Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -296,8 +296,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:00:58.789Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:36.768Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -309,8 +309,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:01:01.483Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:39.862Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -322,8 +322,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:01:02.763Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:40.985Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -335,8 +335,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:01:04.447Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:42.818Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -348,8 +348,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:01:05.309Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:43.649Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -361,8 +361,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:01:06.029Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:44.580Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -374,8 +374,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:01:06.370Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:44.869Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -387,8 +387,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:01:07.235Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:05:45.869Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -400,14 +400,275 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-27T15:01:33.505Z",
-    "since": "2026-09-28T00:00:00Z"
+    "at": "2026-12-28T07:06:15.474Z",
+    "since": "2026-09-29T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
   }
  ],
  "records": [
+  {
+   "id": "session:0ba5c953-7109-43fe-bce2-8a035ac413ca",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52141396199,
+   "pr": 3288,
+   "prTitle": "test: kill surviving mutants in sessionParser and errors",
+   "createdAt": "2026-12-27T16:58:34.527728037Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3288"
+  },
+  {
+   "id": "session:dfbb4baf-1a5b-4354-852e-6f45e4a60af9",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52139331292,
+   "pr": 3288,
+   "prTitle": "test: kill surviving mutants in sessionParser and errors",
+   "createdAt": "2026-12-27T16:41:28.25126991Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3288"
+  },
+  {
+   "id": "session:41fba4cb-72fa-497d-bbe8-b5f229b94f50",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52138801699,
+   "pr": 3287,
+   "prTitle": "ci: keep stored secrets behind environments and publish runs uncached (CI-05)",
+   "createdAt": "2026-12-27T16:37:08.913807568Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3287"
+  },
+  {
+   "id": "session:d9f088fd-1e40-493d-8763-49c3a1d07516",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52138771659,
+   "pr": 3287,
+   "prTitle": "ci: keep stored secrets behind environments and publish runs uncached (CI-05)",
+   "createdAt": "2026-12-27T16:36:55.358808786Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3287"
+  },
+  {
+   "id": "session:cb81483e-f9d8-46e2-a893-3cec2bb9df67",
+   "repo": "devops-actions/alternative-github-actions-marketplace",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 52138740754,
+   "pr": 428,
+   "prTitle": "Stop depending on the unpaged /actions/list response",
+   "createdAt": "2026-12-27T16:36:38.663747158Z",
+   "status": "completed",
+   "aic": 52.915009,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-6.1-sol",
+     "effort": "high",
+     "aic": 52.915009
+    }
+   ],
+   "review": {
+    "level": "balanced",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "count": 3
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": {
+     "model": "gpt-6-astra",
+     "effort": "medium"
+    }
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/alternative-github-actions-marketplace/pull/428"
+  },
+  {
+   "id": "session:139b595c-82d5-41b4-bb9a-b833de97494e",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52135278860,
+   "pr": 3285,
+   "prTitle": "fix(security): show session and account text literally in status bar tooltips (CWE-94)",
+   "createdAt": "2026-12-27T16:08:58.686272233Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3285"
+  },
+  {
+   "id": "session:f79fb368-d79d-4302-9bfe-9bde4abe998c",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52134218212,
+   "pr": 3284,
+   "prTitle": "chore: bump versions for release (CLI 0.10.0)",
+   "createdAt": "2026-12-27T16:00:38.610141941Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3284"
+  },
+  {
+   "id": "session:e490bfee-26e4-4809-9ea0-1ba68a6cd154",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52132742632,
+   "pr": 3283,
+   "prTitle": "feat(wrapped): keep last year's review until December, show the button only in December and January",
+   "createdAt": "2026-12-27T15:48:28.236527719Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3283"
+  },
+  {
+   "id": "session:7a0ff915-7a0a-4653-bc7c-e7a8867f2981",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52129905513,
+   "pr": 3282,
+   "prTitle": "fix(sharing-server): check every GitHub token and share concurrent org checks (CWE-863, CWE-770)",
+   "createdAt": "2026-12-27T15:25:33.255180437Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3282"
+  },
+  {
+   "id": "session:edbccb72-7851-47f5-97d1-21565000a102",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52128171092,
+   "pr": 3280,
+   "prTitle": "fix(jetbrains): show load errors as text and make the retry buttons work (CWE-79)",
+   "createdAt": "2026-12-27T15:11:46.53231071Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3280"
+  },
   {
    "id": "run:52098049469",
    "repo": "rajbos/ai-engineering-fluency",
