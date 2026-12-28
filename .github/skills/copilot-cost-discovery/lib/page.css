@@ -116,12 +116,17 @@ nav a:focus-visible { outline-offset: -2px; }
 .legend i:not(.off, .line) { background: currentColor; }
 .legend i.line { height: 0; width: 16px; border-width: 2px 0 0; border-radius: 0; vertical-align: middle; }
 .legend i.dashed { border-top-style: dashed; }
+.legend i.count { position: relative; margin-right: 8px; }
+.legend i.count::after { content: ""; position: absolute; top: -5px; left: 4px; width: 8px; height: 8px; border: 1.5px solid; border-radius: 50%; background: var(--plane); }
+.axes { display: flex; justify-content: space-between; margin-top: 12px; font-size: 12px; color: var(--ink-2); }
+.controls > p { margin: 0; }
 svg { display: block; overflow: visible; }
 .chart svg { width: 100%; height: 100%; }
 svg text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; } svg .strong { fill: var(--ink); font-weight: 600; }
 svg .grid { stroke: var(--grid); } svg .base { stroke: var(--axis); } svg .break { fill: var(--plane); }
 svg .avg { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
 svg .trend { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+svg .count { stroke: var(--ink); stroke-width: 1.5; } svg .count circle { fill: var(--plane); }
 svg .hit { fill: transparent; } svg .hit:hover, svg .hit:focus { fill: var(--ink); fill-opacity: .06; outline: none; }
 .partial { opacity: .45; }
 .effort { margin-top: 16px; } .effort > div:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }

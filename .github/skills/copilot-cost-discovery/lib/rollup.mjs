@@ -304,19 +304,34 @@ export function byModel(records, data) {
 	return [...groups.values()].sort((a, b) => b.usd - a.usd);
 }
 
+/** How the costs over time can be grouped, and how many of the latest periods the report then shows. */
+export const GROUPINGS = { month: 6, week: 12, day: 14 };
+
+/** First day of the month, week or day a timestamp falls in, moved by `shift` periods, as `YYYY-MM-DD`. */
+export function periodStart(iso, by, shift = 0) {
+	const d = new Date(by === 'week' ? weekStart(iso) : iso);
+	const [year, month, date] = [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()];
+	const start = by === 'month' ? Date.UTC(year, month + shift, 1) : Date.UTC(year, month, date + shift * (by === 'week' ? 7 : 1));
+	return new Date(start).toISOString().slice(0, 10);
+}
+
 /**
- * Every week from `from` to `to`, empty ones included. `partial` marks weeks the data does not
- * cover fully; those are left out of averages and trends.
+ * The latest months, weeks or days up to `to`, empty ones included, as many as GROUPINGS says. There are
+ * fewer when the data starts later, at `since`. `partial` marks periods the data does not cover fully;
+ * those are left out of averages and trends. `pulls` counts all pull requests, `prs` those with a known cost.
  */
-export function weekly(records, data, from, to) {
-	const byWeek = Map.groupBy ? Map.groupBy(records, r => weekStart(r.createdAt)) : records.reduce((map, r) => {
-		const key = weekStart(r.createdAt);
-		return map.set(key, [...(map.get(key) ?? []), r]);
-	}, new Map());
-	const weeks = [];
-	for (let t = Date.parse(weekStart(from)); t <= Date.parse(to); t += WEEK) {
-		const start = new Date(t).toISOString().slice(0, 10);
-		const list = byWeek.get(start) ?? [];
+export function overTime(records, data, by, since, to) {
+	const lists = new Map();
+	for (const record of records) {
+		const key = periodStart(record.createdAt, by);
+		if (lists.has(key)) lists.get(key).push(record); else lists.set(key, [record]);
+	}
+	const periods = [];
+	for (let shift = 1 - GROUPINGS[by]; shift <= 0; shift++) {
+		const start = periodStart(to, by, shift);
+		const end = Date.parse(periodStart(to, by, shift + 1));
+		if (end <= Date.parse(since)) continue;
+		const list = lists.get(start) ?? [];
 		const kinds = {};
 		let usd = 0;
 		let prUsd = 0;
@@ -327,9 +342,18 @@ export function weekly(records, data, from, to) {
 			kinds[record.kind] = (kinds[record.kind] ?? 0) + cost;
 		}
 		const prs = pricedPrs(list);
-		weeks.push({ start, usd, kinds, prs, unknown: list.filter(r => r.aic === null).length, perPr: prs ? prUsd / prs : null, partial: t < Date.parse(from) || t + WEEK > Date.parse(to) });
+		const pulls = new Set(list.filter(r => r.pr !== null).map(prKey)).size;
+		periods.push({ start, usd, kinds, prs, pulls, unknown: list.filter(r => r.aic === null).length, perPr: prs ? prUsd / prs : null, partial: Date.parse(start) < Date.parse(since) || end > Date.parse(to) });
 	}
-	return weeks;
+	return periods;
+}
+
+/** Step of an axis for whole numbers that reaches `max` in at most `lines` steps, so it can share the lines of another axis. */
+export function countStep(max, lines) {
+	for (let power = 1; ; power *= 10) {
+		const step = [1, 2, 5].map(f => f * power).find(s => s * lines >= max);
+		if (step) return step;
+	}
 }
 
 /**
