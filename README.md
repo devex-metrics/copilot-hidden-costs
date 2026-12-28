@@ -12,7 +12,8 @@ Point this skill at one or more repositories and you get a JSON file and an HTML
 - cost per repository, pull request, week, month, model and source
 - the number of review rounds per pull request
 - which effort level (Lite, Balanced or Max) and reviewer models Copilot code review chose, and what each level cost
-- average and trend lines, and the expected cost at the end of the month
+- cost and number of pull requests over time: the last 6 months, 12 weeks or 14 days, with average and trend lines
+- the expected cost at the end of the month
 - Copilot code review next to agentic workflows and your own AI review workflows
 - what the data does not cover, and why
 
@@ -267,6 +268,7 @@ that use a Copilot token are found without listing them. If they report no cost,
   November 6, GitHub announced that [review sessions now show the AI Credits they used](https://blog.github.com/changelog/2026-11-06-copilot-code-review-api-management-and-review-overview-updates/).
   Agentic workflows and your own AI workflows get their cost from artifacts and logs, so this does not affect them.
 - The report opens on the current month. Choose "All data" on top of the page for everything that was collected.
+  "Cost over time" does not follow that choice: it always shows the latest months, weeks or days.
 - Prices are list prices: $0.01 per AI Credit, and Actions minutes at the rate for standard hosted
   runners in private repositories. Credits and minutes included in your plan are not subtracted. You can
   [use other prices](#use-other-prices).

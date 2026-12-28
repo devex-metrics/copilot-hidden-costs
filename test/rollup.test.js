@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { axisCut, byModel, compareRepos, filtersFromQuery, findings, forecast, group, legendSources, linearTrend, missingCost, pricedPrs, queryFromFilters, recordCost, repoLabels, reviewTimeline, silentWorkflows, TIMELINE_ORDERS, weekly, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
+import { axisCut, byModel, compareRepos, countStep, filtersFromQuery, findings, forecast, group, legendSources, linearTrend, missingCost, overTime, periodStart, pricedPrs, queryFromFilters, recordCost, repoLabels, reviewTimeline, silentWorkflows, TIMELINE_ORDERS, weekStart } from '../.github/skills/copilot-cost-discovery/lib/rollup.mjs';
 
 const data = {
 	generatedAt: '2026-12-17T00:00:00Z',
@@ -59,11 +59,36 @@ test('byModel splits a run over its models', () => {
 	assert.deepEqual(models.map(m => [m.key, m.aic]), [['a (high)', 60], ['b', 40]]);
 });
 
-test('weekly fills empty weeks and marks incomplete ones', () => {
-	const weeks = weekly([record()], data, '2026-11-25T00:00:00Z', data.generatedAt);
+test('overTime fills empty periods and marks incomplete ones', () => {
+	const weeks = overTime([record()], data, 'week', '2026-11-25T00:00:00Z', data.generatedAt);
 	assert.deepEqual(weeks.map(w => [w.start, w.usd, w.partial]), [
 		['2026-11-23', 0, true], ['2026-11-30', 0, false], ['2026-12-07', 1, false], ['2026-12-14', 0, true],
 	]);
+});
+
+test('overTime shows the last 6 months, 12 weeks or 14 days', () => {
+	const old = record({ createdAt: '2025-01-01T00:00:00Z' });
+	const shown = by => overTime([record(), old], data, by, old.createdAt, '2026-12-17T12:00:00Z');
+	const ends = by => { const list = shown(by); return [list.length, list[0].start, list.at(-1).start, list.reduce((sum, p) => sum + p.usd, 0), list.filter(p => p.partial).length]; };
+	assert.deepEqual(ends('month'), [6, '2026-07-01', '2026-12-01', 1, 1]);
+	assert.deepEqual(ends('week'), [12, '2026-09-28', '2026-12-14', 1, 1]);
+	assert.deepEqual(ends('day'), [14, '2026-12-04', '2026-12-17', 1, 1]);
+});
+
+test('overTime counts every pull request once per period, also without a known cost', () => {
+	const list = [record(), record(), record({ pr: 2, aic: null }), record({ pr: 1, repo: 'o/priv' }), record({ pr: null })];
+	const month = overTime(list, data, 'month', '2026-12-01T00:00:00Z', data.generatedAt).at(-1);
+	assert.deepEqual([month.pulls, month.prs], [3, 2]);
+});
+
+test('periodStart crosses months and years', () => {
+	assert.equal(periodStart('2026-01-31T23:00:00Z', 'month', -2), '2025-11-01');
+	assert.equal(periodStart('2027-01-01T00:00:00Z', 'week', 1), '2027-01-04');
+	assert.equal(periodStart('2026-03-01T10:00:00Z', 'day', -1), '2026-02-28');
+});
+
+test('countStep keeps whole numbers within the grid lines', () => {
+	assert.deepEqual([[0, 4], [3, 4], [5, 4], [13, 3], [90, 4], [101, 2]].map(([max, lines]) => countStep(max, lines)), [1, 1, 2, 5, 50, 100]);
 });
 
 test('the legend keeps sources that are filtered out, in a fixed order', () => {
