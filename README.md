@@ -214,9 +214,11 @@ npm run publish-reviews -- --dry-run   # writes the report to site/, pushes noth
 npm run publish-reviews
 ```
 
-This uses your `gh` login, only reads pull requests that changed since the last time, and pushes the result
-to `gh-pages`. The nightly workflow keeps these costs. Newer reviews show without a cost until you run it
-again, and the report says until when they were read.
+This uses your `gh` login, only reads pull requests that changed since the last time, and pushes the data
+to `gh-pages`. It then starts the workflow **Copilot cost report** with **render only**, which publishes the page from
+that data without a new scan. So the page always comes from the `main` branch, also when your clone is older. The
+nightly workflow keeps these costs. Newer reviews show without a cost until you run it again, and the report says until
+when they were read.
 
 - **It publishes without asking.** Everyone can see the result when the repository is public. It first says
   where it publishes to, and which repositories it reads as which login. Private names are not printed.

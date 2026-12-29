@@ -2,7 +2,8 @@ name: Copilot cost report
 
 # Discovers the Copilot spend of the configured repositories, renders the HTML report and
 # publishes both to the gh-pages branch. Pull requests only build the report as an artifact.
-# A merge that changes the page publishes it again from the stored data, without a new scan.
+# A merge that changes the page publishes it again from the stored data, without a new scan. So does a run with
+# render_only, which publish-reviews.mjs starts after it added review costs to the stored data.
 #
 # Settings, see README.md:
 #   variables  COPILOT_COST_REPOS, COPILOT_COST_WORKFLOWS, COPILOT_COST_PRICES, COPILOT_COST_APP_ID,
@@ -21,6 +22,10 @@ on:
         description: 'Days to look back'
         default: '90'
         type: string
+      render_only:
+        description: 'Render only: publish the page again from the stored data, without a new scan'
+        default: false
+        type: boolean
   pull_request:
   push:
     branches: [main]
@@ -69,7 +74,7 @@ jobs:
           fi
 
       - name: Discover costs
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && !inputs.render_only
         env:
           GITHUB_TOKEN: ${{ github.token }}
           # Pull requests run changed code, so they never get the configured credentials.
@@ -97,10 +102,10 @@ jobs:
           if [ "$ALLOW_PRIVATE" != "true" ]; then args+=(--public-only); fi
           node .github/skills/copilot-cost-discovery/discover.mjs "${args[@]}"
 
-      # Without stored data, such as in a new fork, a push has nothing to render.
+      # Without stored data, such as in a new fork, a run without a scan has nothing to render.
       - name: Render the report
         id: render
-        if: github.event_name != 'push' || steps.history.outputs.found == 'true'
+        if: (github.event_name != 'push' && !inputs.render_only) || steps.history.outputs.found == 'true'
         run: node .github/skills/copilot-cost-discovery/report.mjs --in data/cost-data.json --out site
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

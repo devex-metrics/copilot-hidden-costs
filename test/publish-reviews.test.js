@@ -66,13 +66,13 @@ test('remoteRepo only accepts repositories on github.com', () => {
 
 const httpError = status => Object.assign(new Error(`HTTP ${status}`), { status });
 const pull = { id: 11, number: 3, title: 't', updated_at: new Date().toISOString(), created_at: new Date().toISOString(), html_url: 'u' };
-const info = (name, more = {}) => ({ full_name: name, private: false, permissions: { push: true }, ...more });
+const info = (name, more = {}) => ({ full_name: name, private: false, default_branch: 'main', permissions: { push: true }, ...more });
 
 /**
  * Runs main() against a bare repository that stands in for github.com/o/site, with a fake API.
  * `repos` holds the answers of /repos/{name}: a repository, or an HTTP status.
  */
-async function publish({ args = [], repos = {}, data = published, files, user = { login: 'me', id: 1 }, probe = {}, sessions = () => ({ sessions: [] }), userClient = true, onGit = () => {}, authenticate } = {}) {
+async function publish({ args = [], repos = {}, data = published, files, user = { login: 'me', id: 1 }, probe = {}, sessions = () => ({ sessions: [] }), userClient = true, onGit = () => {}, authenticate, dispatch = 204 } = {}) {
 	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chc-test-'));
 	const bare = path.join(dir, 'bare');
 	const answer = value => { if (typeof value === 'number') throw httpError(value); return value; };
@@ -80,7 +80,9 @@ async function publish({ args = [], repos = {}, data = published, files, user = 
 	const lines = [];
 	const clones = [];
 	const read = [];
+	const posts = [];
 	const rest = {
+		post: async (url, body) => { posts.push([url, body]); if (dispatch !== 204) throw httpError(dispatch); },
 		json: async url => (url === '/user' ? answer(user) : answer(known[url.replace('/repos/', '')] ?? 404)),
 		async* pages(url) { read.push(url); yield [pull]; },
 	};
@@ -111,7 +113,8 @@ async function publish({ args = [], repos = {}, data = published, files, user = 
 		for (const clone of clones) assert.equal(fs.existsSync(clone), false, 'the temporary clone is removed');
 		const output = [...lines, error ?? ''].join('\n');
 		assert.doesNotMatch(output, /secret/);
-		return { error, output, last: error ?? lines.at(-1), read, pushed: head() !== before, wrote: fs.existsSync(path.join(dir, 'out', 'index.html')) };
+		return { error, output, last: error ?? lines.at(-1), read, posts, pushed: head() !== before,
+			changed: before && head() !== before ? runGit(['diff', '--name-only', before, head()], bare).split('\n') : [], wrote: fs.existsSync(path.join(dir, 'out', 'index.html')) };
 	} finally {
 		fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
 	}
@@ -122,7 +125,21 @@ test('publishes, after saying where, what and as whom', async () => {
 	assert.equal(run.error, null);
 	assert.equal(run.pushed, true);
 	assert.match(run.output, /Will publish to the gh-pages branch of o\/site\. That repository is public[^\n]*\nReads the reviews of o\/repo as me/);
-	assert.match(run.last, /^Published to the gh-pages branch of o\/site: the review costs of o\/repo\.$/);
+	assert.match(run.last, /^Published to the gh-pages branch of o\/site: the review costs of o\/repo\. The workflow "Copilot cost report" now renders the page/);
+});
+
+test('pushes only the data and lets the workflow render the page', async () => {
+	const run = await publish({ files: { 'cost-data.json': JSON.stringify(published), 'index.html': 'newer page', 'rollups.json': '{}' } });
+	assert.equal(run.error, null);
+	assert.deepEqual(run.changed, ['cost-data.json']);
+	assert.deepEqual(run.posts, [['/repos/o/site/actions/workflows/cost-report.yml/dispatches', { ref: 'main', inputs: { render_only: 'true' } }]]);
+});
+
+test('says that the page is not updated when the workflow cannot be started', async () => {
+	const run = await publish({ dispatch: 403 });
+	assert.equal(run.pushed, true);
+	assert.match(run.error, /^Published .* could not be started: HTTP 403\..*render only/);
+	assert.doesNotMatch(run.error, /Nothing was published|Run this again/);
 });
 
 test('every check fails before a review is read, and says what to do', async () => {
@@ -160,7 +177,7 @@ test('a dry run needs no push access and pushes nothing', async () => {
 		onGit: args => assert.notEqual(args[0], 'push'),
 	});
 	assert.equal(run.error, null);
-	assert.deepEqual([run.pushed, run.wrote], [false, true]);
+	assert.deepEqual([run.pushed, run.wrote, run.posts], [false, true, []]);
 	assert.match(run.last, /^Dry run: wrote the report to .* and pushed nothing\./);
 });
 
@@ -185,7 +202,7 @@ test('fails when nothing could be read or the push is refused', async () => {
 	assert.match(denied.error, /No review costs could be read\. Nothing was published\.$/);
 
 	const refused = await publish({ onGit: args => { if (args[0] === 'push' && !args.includes('--dry-run')) throw new Error('git push: rejected'); } });
-	assert.equal(refused.pushed, false);
+	assert.deepEqual([refused.pushed, refused.posts], [false, []]);
 	assert.match(refused.error, /Could not push to gh-pages after 4 attempts: git push: rejected\. Nothing was published\.$/);
 	assert.doesNotMatch(refused.output, /Published/);
 });
