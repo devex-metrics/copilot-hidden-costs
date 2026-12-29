@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T07:06:34.928Z",
+ "generatedAt": "2026-12-29T10:32:05.764Z",
  "total": {
   "key": "all",
   "runs": 5089,
@@ -16,6 +16,7 @@
   "models": [
    "claude-opus-5 (medium)",
    "claude-opus-5.5 (high)",
+   "claude-opus-5.5 (medium)",
    "claude-sonnet-5",
    "claude-sonnet-5.5 (medium)",
    "gpt-5.6-luna (high)",
@@ -48,6 +49,7 @@
    "prs": 435,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5",
     "claude-sonnet-5.5 (medium)",
     "gpt-5.6-luna (high)",
@@ -148,6 +150,7 @@
    "prs": 29,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5",
     "claude-sonnet-5.5 (medium)",
     "gpt-5.6-luna (high)",
@@ -172,6 +175,7 @@
    "prs": 123,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5",
     "claude-sonnet-5.5 (medium)",
     "gpt-5.6-luna (high)",
@@ -200,6 +204,7 @@
    "prs": 131,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)",
@@ -487,6 +492,7 @@
    "models": [
     "claude-opus-5 (medium)",
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-5.6-sol (high)",
@@ -849,7 +855,8 @@
    "prs": 511,
    "models": [
     "claude-opus-5 (medium)",
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -1059,6 +1066,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
    ],
@@ -1080,6 +1088,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (xhigh)"
    ],
    "known": 7,
@@ -1100,6 +1109,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (xhigh)"
    ],
    "known": 9,
@@ -1120,6 +1130,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
    ],
@@ -1141,6 +1152,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)"
@@ -1163,6 +1175,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
@@ -1185,6 +1198,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
@@ -1248,6 +1262,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 11,
@@ -1268,6 +1283,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
@@ -1289,6 +1305,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)"
@@ -1311,6 +1328,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (xhigh)"
    ],
    "known": 3,
@@ -1331,6 +1349,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
@@ -1353,6 +1372,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
@@ -1375,6 +1395,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
    ],
@@ -1396,6 +1417,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
    ],
@@ -1417,6 +1439,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (xhigh)"
    ],
    "known": 1,
@@ -1437,6 +1460,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
@@ -1478,6 +1502,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
    ],
@@ -1518,6 +1543,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (xhigh)"
    ],
    "known": 1,
@@ -1538,6 +1564,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
    ],
@@ -1559,6 +1586,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)"
@@ -1640,6 +1668,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 6,
@@ -1717,6 +1746,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)"
    ],
@@ -1757,6 +1787,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
@@ -1797,6 +1828,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 4,
@@ -1877,6 +1909,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (xhigh)"
    ],
    "known": 1,
@@ -1897,6 +1930,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)"
@@ -1939,6 +1973,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
@@ -1960,6 +1995,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 3,
@@ -2037,6 +2073,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 3,
@@ -2057,6 +2094,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 3,
@@ -2077,6 +2115,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 3,
@@ -2116,6 +2155,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 3,
@@ -2136,6 +2176,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)"
    ],
@@ -2195,6 +2236,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 4,
@@ -2273,6 +2315,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 2,
@@ -2293,6 +2336,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)"
@@ -2354,6 +2398,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 3,
@@ -2469,6 +2514,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
@@ -2490,6 +2536,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
@@ -2511,6 +2558,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)",
     "gpt-6.1-sol (high)"
    ],
@@ -2649,6 +2697,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 1,
@@ -2745,6 +2794,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 2,
@@ -2955,6 +3005,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
@@ -2995,6 +3046,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
@@ -3092,6 +3144,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 4,
@@ -3170,6 +3223,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -3229,6 +3283,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 1,
@@ -3288,6 +3343,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 1,
@@ -3327,6 +3383,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -3461,6 +3518,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
@@ -3520,6 +3578,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-6.1-sol (high)"
    ],
    "known": 1,
@@ -3559,6 +3618,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-5.6-luna (high)"
    ],
@@ -3619,6 +3679,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -3677,6 +3738,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -3697,6 +3759,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -3755,6 +3818,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -3833,6 +3897,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -3853,6 +3918,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)"
    ],
    "known": 3,
@@ -3873,6 +3939,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -3893,6 +3960,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-5.6-luna (high)"
    ],
@@ -3914,6 +3982,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -3934,6 +4003,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)"
    ],
    "known": 2,
@@ -3954,6 +4024,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -3974,6 +4045,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -3994,6 +4066,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -4014,6 +4087,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -4034,6 +4108,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -4054,6 +4129,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4074,6 +4150,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 2,
@@ -4094,6 +4171,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-5.6-luna (high)"
    ],
@@ -4115,6 +4193,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4135,6 +4214,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4155,6 +4235,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4175,6 +4256,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4195,6 +4277,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4215,6 +4298,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)",
     "gpt-5.6-luna (high)"
    ],
@@ -4236,6 +4320,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4256,6 +4341,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4296,6 +4382,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4316,6 +4403,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4336,6 +4424,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4356,6 +4445,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)"
    ],
    "known": 1,
@@ -4376,6 +4466,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4396,6 +4487,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4416,6 +4508,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4436,6 +4529,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4456,6 +4550,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4534,6 +4629,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4554,6 +4650,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)"
    ],
    "known": 2,
@@ -4574,6 +4671,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4594,6 +4692,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4614,6 +4713,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4634,6 +4734,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4654,6 +4755,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)"
    ],
    "known": 1,
@@ -4674,6 +4776,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4694,6 +4797,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4714,6 +4818,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4734,6 +4839,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4754,6 +4860,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "claude-sonnet-5.5 (medium)"
    ],
    "known": 1,
@@ -4813,6 +4920,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)"
    ],
    "known": 1,
@@ -4833,6 +4941,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)"
    ],
    "known": 1,
@@ -4892,6 +5001,7 @@
    "prs": 1,
    "models": [
     "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)",
     "gpt-5.6-luna (high)"
    ],
    "known": 1,
@@ -5045,7 +5155,8 @@
    "maxAic": 0,
    "prs": 1,
    "models": [
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -5064,7 +5175,8 @@
    "maxAic": 0,
    "prs": 1,
    "models": [
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -5083,7 +5195,8 @@
    "maxAic": 0,
    "prs": 1,
    "models": [
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -5102,7 +5215,8 @@
    "maxAic": 0,
    "prs": 1,
    "models": [
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -5937,7 +6051,8 @@
    "maxAic": 0,
    "prs": 1,
    "models": [
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -5956,7 +6071,8 @@
    "maxAic": 0,
    "prs": 1,
    "models": [
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -5975,7 +6091,8 @@
    "maxAic": 0,
    "prs": 1,
    "models": [
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -5994,7 +6111,8 @@
    "maxAic": 0,
    "prs": 1,
    "models": [
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -6013,7 +6131,8 @@
    "maxAic": 0,
    "prs": 1,
    "models": [
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -6032,7 +6151,8 @@
    "maxAic": 0,
    "prs": 1,
    "models": [
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -6085,7 +6205,8 @@
    "maxAic": 0,
    "prs": 1,
    "models": [
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -6223,7 +6344,8 @@
    "maxAic": 0,
    "prs": 1,
    "models": [
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -6276,7 +6398,8 @@
    "maxAic": 0,
    "prs": 1,
    "models": [
-    "claude-opus-5.5 (high)"
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
    ],
    "known": 0,
    "avgAic": null
@@ -20285,9 +20408,9 @@
  ],
  "forecast": {
   "month": "2026-12",
-  "weeksLeft": 0.3862517724867725,
+  "weeksLeft": 0.36586348544973546,
   "spent": 1087.6886967,
-  "projected": 1145.5098381264627,
+  "projected": 1142.4494785601223,
   "lowConfidence": true,
   "repos": [
    {
@@ -20297,8 +20420,8 @@
     "prsPerWeek": 15.125,
     "otherPerWeek": 2.2897285937500005,
     "weeks": 8,
-    "remaining": 46.84117190441138,
-    "projected": 1016.9779926344114,
+    "remaining": 44.36866219451474,
+    "projected": 1014.5054829245148,
     "lowConfidence": false
    },
    {
@@ -20308,19 +20431,19 @@
     "prsPerWeek": 2.625,
     "otherPerWeek": 8.1770781375,
     "weeks": 8,
-    "remaining": 5.9037892787121375,
-    "projected": 94.92189328871218,
+    "remaining": 5.59215795687869,
+    "projected": 94.61026196687874,
     "lowConfidence": false
    },
    {
     "repo": "devops-actions/alternative-github-actions-marketplace",
     "spent": 19.72095051,
     "costPerPr": 1.3977615383333335,
-    "prsPerWeek": 3.5631631707684126,
+    "prsPerWeek": 3.5488402892348128,
     "otherPerWeek": 0,
-    "weeks": 5.05169119047619,
-    "remaining": 1.9237085807684793,
-    "projected": 21.64465909076848,
+    "weeks": 5.072079477513228,
+    "remaining": 1.8148411098780752,
+    "projected": 21.535791619878076,
     "lowConfidence": false
    },
    {
@@ -20330,8 +20453,19 @@
     "prsPerWeek": 1.5,
     "otherPerWeek": 0,
     "weeks": 8,
-    "remaining": 0.4581840392500462,
-    "projected": 7.1867417492500465,
+    "remaining": 0.43399880989077144,
+    "projected": 7.162556519890772,
+    "lowConfidence": false
+   },
+   {
+    "repo": "devops-actions/load-dependents-count",
+    "spent": 2.08426374,
+    "costPerPr": 0.6036294271428571,
+    "prsPerWeek": 1.21182282479471,
+    "otherPerWeek": 0,
+    "weeks": 5.776421979166667,
+    "remaining": 0.2676261825256422,
+    "projected": 2.351889922525642,
     "lowConfidence": false
    },
    {
@@ -20341,19 +20475,8 @@
     "prsPerWeek": 2.25,
     "otherPerWeek": 0,
     "weeks": 8,
-    "remaining": 2.4107467963540468,
-    "projected": 2.4107467963540468,
-    "lowConfidence": false
-   },
-   {
-    "repo": "devops-actions/load-dependents-count",
-    "spent": 2.08426374,
-    "costPerPr": 0.6036294271428571,
-    "prsPerWeek": 1.2161151887577164,
-    "otherPerWeek": 0,
-    "weeks": 5.75603369212963,
-    "remaining": 0.2835408269665441,
-    "projected": 2.367804566966544,
+    "remaining": 2.2834956064339615,
+    "projected": 2.2834956064339615,
     "lowConfidence": false
    },
    {
@@ -20428,7 +20551,7 @@
     "costPerPr": 0,
     "prsPerWeek": 0,
     "otherPerWeek": 0,
-    "weeks": 1.2014317592592592,
+    "weeks": 1.2218200462962963,
     "remaining": 0,
     "projected": 0,
     "lowConfidence": true
