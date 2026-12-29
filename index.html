@@ -137,12 +137,17 @@ nav a:focus-visible { outline-offset: -2px; }
 .legend i:not(.off, .line) { background: currentColor; }
 .legend i.line { height: 0; width: 16px; border-width: 2px 0 0; border-radius: 0; vertical-align: middle; }
 .legend i.dashed { border-top-style: dashed; }
+.legend i.count { position: relative; margin-right: 8px; }
+.legend i.count::after { content: ""; position: absolute; top: -5px; left: 4px; width: 8px; height: 8px; border: 1.5px solid; border-radius: 50%; background: var(--plane); }
+.axes { display: flex; justify-content: space-between; margin-top: 12px; font-size: 12px; color: var(--ink-2); }
+.controls > p { margin: 0; }
 svg { display: block; overflow: visible; }
 .chart svg { width: 100%; height: 100%; }
 svg text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; } svg .strong { fill: var(--ink); font-weight: 600; }
 svg .grid { stroke: var(--grid); } svg .base { stroke: var(--axis); } svg .break { fill: var(--plane); }
 svg .avg { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
 svg .trend { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+svg .count { stroke: var(--ink); stroke-width: 1.5; } svg .count circle { fill: var(--plane); }
 svg .hit { fill: transparent; } svg .hit:hover, svg .hit:focus { fill: var(--ink); fill-opacity: .06; outline: none; }
 .partial { opacity: .45; }
 .effort { margin-top: 16px; } .effort > div:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
@@ -192,7 +197,7 @@ li { max-width: 80ch; } .pulls li { max-width: none; }
 </style>
 </head>
 <body>
-<a class="github-corner" href="https://github.com/devex-metrics/copilot-hidden-costs" aria-label="View source on GitHub">
+<a class="github-corner" href="https://github.com/devex-metrics/copilot-hidden-costs" target="_blank" rel="noopener" aria-label="View source on GitHub">
 <svg viewBox="0 0 250 250" aria-hidden="true">
 <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"/>
 <path class="octo-arm" fill="currentColor" d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"/>
@@ -202,14 +207,14 @@ li { max-width: 80ch; } .pulls li { max-width: none; }
 <header>
 <div><h1>Copilot hidden costs</h1>
 <p class="sub">What GitHub Copilot spends on your repositories outside the editor. Updated <time>2026-12-29 07:06 UTC</time>.</p></div>
-<div id="title-tools"><a href="https://github.com/rajbos">Made with ❤️ by rajbos</a></div>
+<div id="title-tools"><a href="https://github.com/rajbos" target="_blank" rel="noopener">Made with ❤️ by rajbos</a></div>
 </header>
 <div id="app"><noscript>This report needs JavaScript. The raw data is linked below.</noscript></div>
 
 <details><summary>What this report can and cannot show</summary>
 <h3>Where each number comes from</h3>
 <div class="scroll"><table><thead><tr><th>Source</th><th>What you see</th><th>Read from</th><th>Limits</th></tr></thead>
-<tbody><tr><td>Copilot code review</td><td>Exact AI Credits, effort level and reviewer models per review</td><td>Copilot agent task API</td><td>No cost for reviews from before early November 2026. Needs an OAuth user token: a PAT or GitHub App shows the reviews and their Actions minutes, not their cost</td></tr><tr><td>Agentic workflows (gh-aw)</td><td>Exact AI Credits per model call, agent plus threat detection</td><td>&#34;usage&#34; artifact of the run</td><td>Until the artifact expires</td></tr><tr><td>Your own AI workflows</td><td>Exact AI Credits per model</td><td>&#34;Copilot usage:&#34; block in the job log</td><td>Only runs that print the block, until the log expires. Runs from before the workflow printed it stay without a cost</td></tr><tr><td>AI security scan</td><td>Exact AI Credits per model</td><td>Job log</td><td>Until the log expires</td></tr><tr><td>Security review on PRs, cloud agent, other agents</td><td>AI Credits when GitHub reports them</td><td>Copilot agent task API</td><td>Needs an OAuth user token. Some sessions have no cost in the API</td></tr><tr><td>Code quality</td><td>Runs and Actions minutes</td><td>Actions API</td><td>CodeQL based runs report no AI Credits</td></tr></tbody></table></div>
+<tbody><tr><td>Copilot code review</td><td>Exact AI Credits, effort level and reviewer models per review</td><td>Copilot agent task API</td><td>No cost for reviews from before early November 2026. Needs an OAuth user token: a PAT or GitHub App shows the reviews and their Actions minutes, not their cost</td></tr><tr><td>Agentic workflows (gh-aw)</td><td>Exact AI Credits per model call, agent plus threat detection</td><td>&#34;usage&#34; artifact of the run</td><td>Until the artifact expires</td></tr><tr><td>Your own AI workflows</td><td>Exact AI Credits per model</td><td>&#34;Copilot usage:&#34; block in the job log</td><td>Only runs that print the block, until the log expires. Runs from before the workflow printed it stay without a cost</td></tr><tr><td>AI security scan (&#34;AI Scan for repositories&#34;)</td><td>Exact AI Credits per model</td><td>Job log</td><td>Until the log expires</td></tr><tr><td>AI Scan on pull requests</td><td>Which scans ran (&#34;AI Scan for pull requests&#34;, &#34;Scan for AI applications&#34;) and with which model</td><td>Copilot agent task API</td><td>GitHub gives no cost: not in the session, its task or the job log. Needs an OAuth user token</td></tr><tr><td>Cloud agent, other agents</td><td>AI Credits when GitHub reports them</td><td>Copilot agent task API</td><td>Needs an OAuth user token. Some sessions have no cost in the API</td></tr><tr><td>Code quality</td><td>Runs and Actions minutes</td><td>Actions API</td><td>CodeQL based runs report no AI Credits</td></tr></tbody></table></div>
 <ul>
 <li><b>Nothing is estimated except the forecast.</b> The AI Credits in the total come only from runs that report them. A run that reports none counts as a run without cost data, never as $0, so the real total is the same or higher. "What is missing from these numbers" shows which sources, and why.</li>
 <li><b>Not every run calls a model.</b> A workflow can stop before its AI step, for example because a check decided that no review was needed. When GitHub's list of jobs and steps shows that no step with the Copilot token or CLI ran, the run is counted apart: it has no cost to report. Otherwise it stays a run without cost data.</li>
@@ -319,6 +324,26 @@ function silentWorkflows(repos, { repo = '', sources = new Set(), model = '' } =
 
 /** Review effort levels of Copilot code review, cheapest first. */
 const REVIEW_LEVELS = { lite: 'Lite', balanced: 'Balanced', max: 'Max' };
+
+/** AI security scans on pull requests, by the names in GitHub's settings. */
+const SECURITY_SCANS = { 'pull-request': 'AI Scan for pull requests', 'ai-applications': 'Scan for AI applications' };
+
+/** How many of these sessions did each security scan, per model, in the order of SECURITY_SCANS. */
+function securityScanCounts(records) {
+	const counts = new Map();
+	for (const { scan, model, effort } of records.flatMap(r => r.scans ?? [])) {
+		const key = `${scan}|${model}|${effort}`;
+		const entry = counts.get(key) ?? { scan, model, effort, runs: 0 };
+		entry.runs++;
+		counts.set(key, entry);
+	}
+	const order = Object.keys(SECURITY_SCANS);
+	return [...counts.values()].sort((a, b) => order.indexOf(a.scan) - order.indexOf(b.scan) || b.runs - a.runs);
+}
+
+/** Those scans as text, such as `AI Scan for pull requests ×2: opus (high); Scan for AI applications: opus (medium)`. */
+const securityScansLabel = records => securityScanCounts(records)
+	.map(s => `${SECURITY_SCANS[s.scan] ?? s.scan}${s.runs > 1 ? ` ×${s.runs}` : ''}: ${s.model ? modelLabel(s) : 'model not recorded'}`).join('; ');
 
 const reviewersLabel = review => (review?.reviewers ?? []).map(m => `${m.count}× ${modelLabel(m)}`).join(', ');
 
@@ -510,19 +535,34 @@ function byModel(records, data) {
 	return [...groups.values()].sort((a, b) => b.usd - a.usd);
 }
 
+/** How the costs over time can be grouped, and how many of the latest periods the report then shows. */
+const GROUPINGS = { month: 6, week: 12, day: 14 };
+
+/** First day of the month, week or day a timestamp falls in, moved by `shift` periods, as `YYYY-MM-DD`. */
+function periodStart(iso, by, shift = 0) {
+	const d = new Date(by === 'week' ? weekStart(iso) : iso);
+	const [year, month, date] = [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()];
+	const start = by === 'month' ? Date.UTC(year, month + shift, 1) : Date.UTC(year, month, date + shift * (by === 'week' ? 7 : 1));
+	return new Date(start).toISOString().slice(0, 10);
+}
+
 /**
- * Every week from `from` to `to`, empty ones included. `partial` marks weeks the data does not
- * cover fully; those are left out of averages and trends.
+ * The latest months, weeks or days up to `to`, empty ones included, as many as GROUPINGS says. There are
+ * fewer when the data starts later, at `since`. `partial` marks periods the data does not cover fully;
+ * those are left out of averages and trends. `pulls` counts all pull requests, `prs` those with a known cost.
  */
-function weekly(records, data, from, to) {
-	const byWeek = Map.groupBy ? Map.groupBy(records, r => weekStart(r.createdAt)) : records.reduce((map, r) => {
-		const key = weekStart(r.createdAt);
-		return map.set(key, [...(map.get(key) ?? []), r]);
-	}, new Map());
-	const weeks = [];
-	for (let t = Date.parse(weekStart(from)); t <= Date.parse(to); t += WEEK) {
-		const start = new Date(t).toISOString().slice(0, 10);
-		const list = byWeek.get(start) ?? [];
+function overTime(records, data, by, since, to) {
+	const lists = new Map();
+	for (const record of records) {
+		const key = periodStart(record.createdAt, by);
+		if (lists.has(key)) lists.get(key).push(record); else lists.set(key, [record]);
+	}
+	const periods = [];
+	for (let shift = 1 - GROUPINGS[by]; shift <= 0; shift++) {
+		const start = periodStart(to, by, shift);
+		const end = Date.parse(periodStart(to, by, shift + 1));
+		if (end <= Date.parse(since)) continue;
+		const list = lists.get(start) ?? [];
 		const kinds = {};
 		let usd = 0;
 		let prUsd = 0;
@@ -533,9 +573,18 @@ function weekly(records, data, from, to) {
 			kinds[record.kind] = (kinds[record.kind] ?? 0) + cost;
 		}
 		const prs = pricedPrs(list);
-		weeks.push({ start, usd, kinds, prs, unknown: list.filter(r => r.aic === null).length, perPr: prs ? prUsd / prs : null, partial: t < Date.parse(from) || t + WEEK > Date.parse(to) });
+		const pulls = new Set(list.filter(r => r.pr !== null).map(prKey)).size;
+		periods.push({ start, usd, kinds, prs, pulls, unknown: list.filter(r => r.aic === null).length, perPr: prs ? prUsd / prs : null, partial: Date.parse(start) < Date.parse(since) || end > Date.parse(to) });
 	}
-	return weeks;
+	return periods;
+}
+
+/** Step of an axis for whole numbers that reaches `max` in at most `lines` steps, so it can share the lines of another axis. */
+function countStep(max, lines) {
+	for (let power = 1; ; power *= 10) {
+		const step = [1, 2, 5].map(f => f * power).find(s => s * lines >= max);
+		if (step) return step;
+	}
 }
 
 /**
@@ -626,7 +675,7 @@ function rollups(data) {
 
 /* Browser code of the report. Inlined after rollup.mjs, whose functions it uses.
    Names and titles come from repositories, so they only reach the page through textContent. */
-/* global DEFAULT_PERIOD, FINDING_MIN, REVIEW_LEVELS, TIMELINE_ORDERS, average, axisCut, byModel, compareRepos, effortSequence, filtersFromQuery, findings, forecast, group, isIdle, legendSources, linearTrend, missingCost, modelLabel, pricedPrs, prKey, queryFromFilters, recordCost, repoLabels, reviewChoices, reviewTimeline, reviewersLabel, silentWorkflows, weekStart, weekly */
+/* global DEFAULT_PERIOD, FINDING_MIN, REVIEW_LEVELS, SECURITY_SCANS, TIMELINE_ORDERS, average, axisCut, byModel, compareRepos, countStep, effortSequence, filtersFromQuery, findings, forecast, group, GROUPINGS, isIdle, legendSources, linearTrend, missingCost, modelLabel, overTime, pricedPrs, prKey, queryFromFilters, recordCost, repoLabels, reviewChoices, reviewTimeline, reviewersLabel, securityScanCounts, securityScansLabel, silentWorkflows, weekStart */
 const data = JSON.parse(document.getElementById('data').textContent);
 const now = Date.parse(data.generatedAt);
 const DAY_MS = 86_400_000;
@@ -637,7 +686,7 @@ const KINDS = {
 	'agentic-workflow': ['Agentic workflows (gh-aw)', 'var(--c2)'],
 	'custom-workflow': ['Your own AI workflows', 'var(--c3)'],
 	'ai-security-scan': ['AI security scan', 'var(--c4)'],
-	'security-agent': ['Security review on PRs', 'var(--c5)'],
+	'security-agent': ['AI Scan on pull requests', 'var(--c5)'],
 	'cloud-agent': ['Copilot cloud agent', 'var(--c6)'],
 	'other-agent': ['Other agents', 'var(--c7)'],
 	'code-quality': ['Code quality', 'var(--c8)'],
@@ -656,6 +705,9 @@ const REASONS = {
 const num = (n, digits = 0) => n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 const usd = n => `$${num(n, 2)}`;
 const day = iso => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const shortMonth = iso => new Date(iso).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
+/** Name of the month, week or day that starts on `start`. */
+const periodLabel = (start, by) => (by === 'month' ? monthName(start.slice(0, 7)) : by === 'week' ? `Week of ${day(start)}` : day(start));
 const monthName = key => new Date(`${key}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 function el(tag, props = {}, ...children) {
@@ -749,23 +801,25 @@ function frame(width, height, max, margin = M.right) {
 			svg('text', { x: M.left - 8, y: y(v) + 4, 'text-anchor': 'end' }, `$${num(v, step < 1 ? 2 : 0)}`),
 		);
 	}
-	return { root, y, right: width - margin };
+	return { root, y, right: width - margin, top, lines: Math.round(top / step) };
 }
 
 /**
- * Columns per week, stacked by `parts`, with optional average and trend lines. Columns above `cut` stop
- * at the top of the chart, with a visible break and their real value above it.
+ * Columns per month, week or day (`by`), stacked by `parts`, with optional average and trend lines. Columns
+ * above `cut` stop at the top of the chart, with a visible break and their real value above it. `counts`
+ * gives a whole number per period, drawn as a line with its own axis on the right.
  */
-function columns(weeks, { width, height, parts, avg = null, trend = null, cut = null, tipRows }) {
-	// Only the average needs room for a label on the right.
-	const margin = avg === null ? 12 : M.right;
+function columns(weeks, { width, height, by, parts, avg = null, trend = null, cut = null, counts = null, tipRows }) {
+	// The average has its label on the right, unless the second axis is there.
+	const margin = counts ? 40 : avg === null ? 12 : M.right;
 	const slot = (width - M.left - margin) / weeks.length;
 	const bar = Math.min(24, slot * 0.6);
 	const totals = weeks.map(w => parts(w).reduce((sum, p) => sum + p.value, 0));
-	const { root, y, right } = frame(width, height, cut ?? Math.max(...totals, avg ?? 0), margin);
+	const { root, y, right, top, lines } = frame(width, height, cut ?? Math.max(...totals, avg ?? 0), margin);
 	const every = Math.ceil(weeks.length / Math.max(1, Math.floor((width - M.left - margin) / 64)));
 	if (avg !== null) {
-		root.append(svg('line', { x1: M.left, x2: right, y1: y(avg), y2: y(avg), class: 'avg' }), svg('text', { x: right + 6, y: y(avg) + 4 }, `Avg ${usd(avg)}`));
+		root.append(svg('line', { x1: M.left, x2: right, y1: y(avg), y2: y(avg), class: 'avg' }));
+		if (!counts) root.append(svg('text', { x: right + 6, y: y(avg) + 4 }, `Avg ${usd(avg)}`));
 	}
 	weeks.forEach((week, i) => {
 		const x = M.left + slot * i + (slot - bar) / 2;
@@ -792,15 +846,30 @@ function columns(weeks, { width, height, parts, avg = null, trend = null, cut = 
 				svg('text', { x: x + bar / 2, y: M.top - 8, 'text-anchor': 'middle', class: 'strong' }, usd(totals[i])),
 			);
 		}
-		if (i % every === 0) root.append(svg('text', { x: x + bar / 2, y: height - 8, 'text-anchor': 'middle' }, day(week.start)));
+		if (i % every === 0) root.append(svg('text', { x: x + bar / 2, y: height - 8, 'text-anchor': 'middle' }, by === 'month' ? shortMonth(week.start) : day(week.start)));
 		const hit = svg('rect', { x: M.left + slot * i, y: M.top, width: slot, height: height - M.top - M.bottom, class: 'hit' });
-		hover(hit, `Week of ${day(week.start)}${week.partial ? ' (incomplete)' : ''}`, tipRows(week));
+		hover(hit, `${periodLabel(week.start, by)}${week.partial ? ' (incomplete)' : ''}`, tipRows(week));
 		root.append(hit);
 	});
 	if (trend) {
 		const full = weeks.map((w, i) => (w.partial ? -1 : i)).filter(i => i >= 0);
 		const cx = i => M.left + slot * (i + 0.5);
 		const line = svg('line', { x1: cx(full[0]), x2: cx(full.at(-1)), y1: y(Math.max(trend.start, 0)), y2: y(Math.max(trend.end, 0)), class: 'trend', 'pointer-events': 'none' });
+		root.append(line);
+	}
+	if (counts) {
+		const values = weeks.map(counts);
+		const step = countStep(Math.max(...values), lines);
+		// Both axes use the same grid lines.
+		const at = i => [M.left + slot * (i + 0.5), y(values[i] / (step * lines) * top)];
+		for (let i = 0; i <= lines; i++) root.append(svg('text', { x: right + 8, y: y(i * top / lines) + 4 }, num(i * step)));
+		const line = svg('g', { class: 'count', 'pointer-events': 'none' });
+		const faded = i => (weeks[i].partial ? { class: 'partial' } : {});
+		for (let i = 1; i < weeks.length; i++) {
+			const [[x1, y1], [x2, y2]] = [at(i - 1), at(i)];
+			line.append(svg('line', { x1, y1, x2, y2, ...(weeks[i].partial ? faded(i) : faded(i - 1)) }));
+		}
+		weeks.forEach((week, i) => line.append(svg('circle', { cx: at(i)[0], cy: at(i)[1], r: 4, ...faded(i) })));
 		root.append(line);
 	}
 	return root;
@@ -995,7 +1064,7 @@ function choice(label, options, current, pick) {
 
 // ---------------------------------------------------------------- review timeline
 /** What the reader chose in the timeline and the breakdown; kept when a filter redraws the page. */
-const view = { order: 'cost', table: false, allPulls: false, allRepos: false, by: null, fullScale: false };
+const view = { order: 'cost', table: false, allPulls: false, allRepos: false, by: null, group: 'week', fullScale: false };
 const PULLS_SHOWN = 12;
 const NO_COST = 'var(--ink-2)';
 
@@ -1095,10 +1164,12 @@ function pullTable(records) {
 	const lists = new Map();
 	for (const r of records) if (r.pr !== null) lists.set(prKey(r), [...(lists.get(prKey(r)) ?? []), r]);
 	const efforts = new Map([...lists].map(([key, list]) => [key, effortSequence(list)]));
+	const scans = new Map([...lists].map(([key, list]) => [key, securityScansLabel(list)]));
 	return el('div', {}, el('p', { className: 'sub', textContent: 'All pull requests with AI activity, also without a review. A review round is one Copilot code review.' }), table([
 		{ ...named('Pull request', g => { const [repo, pr] = g.key.split('#'); return prLink(repo, pr, `${g.key} ${lists.get(g.key)[0].prTitle ?? ''}`); }), wide: true },
 		cost, n('AI Credits', g => g.aic, credits), n('Review rounds', g => g.reviews),
 		named('Review effort, in order', g => efforts.get(g.key), g => efforts.get(g.key)), n('All AI runs', g => g.runs),
+		...([...scans.values()].some(Boolean) ? [{ ...named('Security scans', g => scans.get(g.key), g => scans.get(g.key)), wide: true }] : []),
 		n('Runs without cost data', g => g.unknown || null), named('Models', g => g.models.join(', '), g => g.models.join(', ')),
 	], pulls));
 }
@@ -1240,8 +1311,8 @@ function download() {
 		// A leading = + - @ would run as a formula in a spreadsheet.
 		return `"${(/^[=+\-@\t]/.test(text) ? `'${text}` : text).replace(/"/g, '""')}"`;
 	};
-	const rows = [['date', 'repository', 'source', 'workflow', 'pull_request', 'title', 'review_effort', 'reviewer_models', 'models', 'ai_credits', 'actions_minutes', 'cost_usd', 'missing_reason', 'url'],
-		...inPeriod(scoped()).map(r => [r.createdAt, r.repo, kindName(r.kind), r.workflow, r.pr, r.prTitle, r.review ? levelName(r.review.level) : '', reviewersLabel(r.review), r.models.map(modelLabel).join('; '), r.aic, r.actionsMinutes, recordCost(r, data).usd.toFixed(4), r.reason, r.url])];
+	const rows = [['date', 'repository', 'source', 'workflow', 'pull_request', 'title', 'review_effort', 'reviewer_models', 'security_scans', 'models', 'ai_credits', 'actions_minutes', 'cost_usd', 'missing_reason', 'url'],
+		...inPeriod(scoped()).map(r => [r.createdAt, r.repo, kindName(r.kind), r.workflow, r.pr, r.prTitle, r.review ? levelName(r.review.level) : '', reviewersLabel(r.review), securityScansLabel([r]), r.models.map(modelLabel).join('; '), r.aic, r.actionsMinutes, recordCost(r, data).usd.toFixed(4), r.reason, r.url])];
 	const url = URL.createObjectURL(new Blob([rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
 	el('a', { href: url, download: 'copilot-costs.csv' }).click();
 	URL.revokeObjectURL(url);
@@ -1377,56 +1448,67 @@ function breakdownSection(records, add) {
 	show(view.by ?? (new Set(records.map(r => r.createdAt.slice(0, 7))).size > 1 ? 'month' : 'week'));
 }
 
-function timeSection(records, all, outlook, pulls, sourceItems, add) {
-	const priced = pricedPrs(records);
-	const prAverage = priced ? pulls.reduce((sum, p) => sum + p.usd, 0) / priced : null;
+/** Always the latest months, weeks or days: `all` is not filtered on period. */
+function timeSection(all, outlook, add) {
 	const covered = data.repos.filter(r => !inputs.repo.value || r.name === inputs.repo.value).map(r => r.coverageSince).sort();
-	const first = [covered[0] ?? data.since, records.at(-1).createdAt].sort().at(inputs.period.value === 'all' ? 0 : -1);
-	const last = inputs.period.value === 'last' ? records[0].createdAt : data.generatedAt;
-	const weeks = weekly(records, data, first, last);
-	const full = weeks.filter(w => !w.partial);
-	const avg = average(full.map(w => w.usd));
-	const trend = linearTrend(full.map(w => w.usd));
-	const kinds = Object.keys(KINDS).filter(k => weeks.some(w => w.kinds[k] > 0));
-	const cut = axisCut(weeks.map(w => w.usd));
-	const peak = weeks.reduce((a, b) => (b.usd > a.usd ? b : a));
-	const others = average(full.filter(w => w !== peak).map(w => w.usd));
-
-	const weekCard = el('div', { className: 'figure' });
+	const since = [covered[0] ?? data.since, all.at(-1).createdAt].sort()[0];
+	const costCard = el('div', { className: 'figure' });
+	const pullCard = el('div', { className: 'figure' });
+	const intro = el('p', { className: 'sub' });
 	const draw = () => {
+		const by = view.group;
+		const periods = overTime(all, data, by, since, data.generatedAt);
+		const inView = records => records.filter(r => r.createdAt >= periods[0].start);
+		const full = periods.filter(p => !p.partial);
+		const avg = average(full.map(p => p.usd));
+		const trend = linearTrend(full.map(p => p.usd));
+		const kinds = Object.keys(KINDS).filter(k => periods.some(p => p.kinds[k] > 0));
+		const cut = axisCut(periods.map(p => p.usd));
+		const peak = periods.reduce((a, b) => (b.usd > a.usd ? b : a));
+		const peakName = `${by === 'week' ? 'The week of ' : ''}${by === 'month' ? periodLabel(peak.start, by) : day(peak.start)}`;
+		const others = average(full.filter(p => p !== peak).map(p => p.usd));
 		const isCut = cut !== null && !view.fullScale;
-		const slope = !trend ? 'A trend line needs four full weeks.'
-			: Math.abs(trend.slope) < 0.05 * avg ? 'Trend: roughly flat.'
-				: `Trend: ${trend.slope > 0 ? 'up' : 'down'} about ${usd(Math.abs(trend.slope))} per week, over ${full.length} full weeks.`;
+		const slope = !trend ? `A trend line needs four full ${by}s.`
+			: Math.abs(trend.slope) <= 0.05 * avg ? 'Trend: roughly flat.'
+				: `Trend: ${trend.slope > 0 ? 'up' : 'down'} about ${usd(Math.abs(trend.slope))} per ${by}, over ${full.length} full ${by}s.`;
 		const text = isCut
-			? `The week of ${day(peak.start)} cost ${usd(peak.usd)}. Its column is cut off, so you can compare the other weeks.${others === null ? '' : ` The other full weeks cost ${usd(others)} on average.`}`
-			: cut === null ? slope : `The week of ${day(peak.start)} stands out, so read the average, trend and forecast with care. ${slope}`;
-		const gaps = weeks.some(w => w.unknown) ? ' Runs without a known cost are not in the columns, so a low week can also be a week with little cost data.' : '';
-		const lines = isCut ? [] : [['Average', 'var(--ink-2)', 'line dashed'], ...(trend ? [['Trend', 'var(--ink)', 'line']] : [])];
-		weekCard.replaceChildren(
-			el('h3', { textContent: 'Cost per week' }), el('p', { className: 'sub', textContent: `${text}${gaps} Faded weeks are incomplete and not used for the average or trend.` }),
-			cut === null ? '' : choice('Scale', [[false, 'Cut the tallest week'], [true, 'Full scale']], view.fullScale, value => {
+			? `${peakName} cost ${usd(peak.usd)}. Its column is cut off, so you can compare the other ${by}s.${others === null ? '' : ` The other full ${by}s cost ${usd(others)} on average.`}`
+			: cut === null ? slope : `${peakName} stands out, so read the average, trend and forecast with care. ${slope}`;
+		const gaps = periods.some(p => p.unknown) ? ` Runs without a known cost are not in the columns, so a low ${by} can also be a ${by} with little cost data.` : '';
+		const lines = [['Pull requests', 'var(--ink)', 'line count'], ...(isCut || avg === null ? [] : [[`Average ${usd(avg)}`, 'var(--ink-2)', 'line dashed']]), ...(isCut || !trend ? [] : [['Trend', 'var(--ink)', 'line']])];
+		intro.textContent = `The last ${periods.length === 1 ? by : `${periods.length} ${by}s`}${periods.length < GROUPINGS[by] ? ', as far as the data goes back' : ''}. The Period filter does not apply here.`;
+		costCard.replaceChildren(
+			el('h3', { textContent: `Cost and pull requests per ${by}` }), el('p', { className: 'sub', textContent: `${text}${gaps} The line counts the pull requests with AI activity. Faded ${by}s are incomplete and not used for the average or trend.` }),
+			cut === null ? '' : choice('Scale', [[false, `Cut the tallest ${by}`], [true, 'Full scale']], view.fullScale, value => {
 				view.fullScale = value;
 				draw();
-				weekCard.querySelector('.choice [aria-pressed="true"]').focus();
+				costCard.querySelector('.choice [aria-pressed="true"]').focus();
 			}),
-			legend(sourceItems, lines),
-			chart(300, (width, height) => columns(weeks, {
-				width, height, ...(isCut ? { cut } : { avg, trend }),
-				parts: w => kinds.map(k => ({ value: w.kinds[k] ?? 0, color: KINDS[k][1] })),
-				tipRows: w => [...kinds.filter(k => w.kinds[k] > 0).map(k => [KINDS[k][1], kindName(k), usd(w.kinds[k])]), ['transparent', 'Total', usd(w.usd)], ...(w.unknown ? [['transparent', 'Runs without a known cost', num(w.unknown)]] : [])],
+			legend(legendSources(inView(scoped(new Set())), data, Object.keys(KINDS), chosen), lines),
+			el('div', { className: 'axes' }, el('span', { textContent: 'Cost' }), el('span', { textContent: 'Pull requests' })),
+			chart(300, (width, height) => columns(periods, {
+				width, height, by, counts: p => p.pulls, ...(isCut ? { cut } : { avg, trend }),
+				parts: p => kinds.map(k => ({ value: p.kinds[k] ?? 0, color: KINDS[k][1] })),
+				tipRows: p => [...kinds.filter(k => p.kinds[k] > 0).map(k => [KINDS[k][1], kindName(k), usd(p.kinds[k])]), ['transparent', 'Total', usd(p.usd)], ['var(--ink)', 'Pull requests', num(p.pulls)], ...(p.unknown ? [['transparent', 'Runs without a known cost', num(p.unknown)]] : [])],
+			})));
+		const shown = inView(all);
+		const priced = pricedPrs(shown);
+		const prAverage = priced ? shown.filter(r => r.pr !== null).reduce((sum, r) => sum + recordCost(r, data).usd, 0) / priced : null;
+		pullCard.replaceChildren(
+			el('h3', { textContent: `Average cost per pull request, by ${by}` }),
+			el('p', { className: 'sub', textContent: `All AI activity on a pull request, divided by the pull requests with cost data that ${by}. The line is the average over all ${by}s shown.` }),
+			chart(240, (width, height) => columns(periods, {
+				width, height, by, avg: prAverage,
+				parts: p => [{ value: p.perPr ?? 0, color: 'var(--accent)' }],
+				tipRows: p => [['var(--accent)', 'Per pull request', p.perPr === null ? 'none' : usd(p.perPr)], ['transparent', 'Pull requests with cost data', num(p.prs)]],
 			})));
 	};
 	draw();
+	const grouping = choice('Group by', Object.keys(GROUPINGS).map(by => [by, `${by[0].toUpperCase()}${by.slice(1)}`]), view.group, by => { view.group = by; draw(); });
 
-	add('time', 'Cost over time', null, weekCard, el('div', { className: 'pair' },
-		figure('Average cost per pull request, by week', 'All AI activity on a pull request, divided by the pull requests with cost data that week. The line is the average over the whole period.',
-			chart(240, (width, height) => columns(weeks, {
-				width, height, avg: prAverage,
-				parts: w => [{ value: w.perPr ?? 0, color: 'var(--accent)' }],
-				tipRows: w => [['var(--accent)', 'Per pull request', w.perPr === null ? 'none' : usd(w.perPr)], ['transparent', 'Pull requests', num(w.prs)]],
-			}))),
-		figure(`${monthName(outlook.month)}: spent and expected`, 'The dashed part is a forecast. The period filter does not apply here.', chart(240, (width, height) => monthLine(all, outlook, width, height))),
+	add('time', 'Cost over time', null, el('div', { className: 'controls' }, grouping, intro), costCard, el('div', { className: 'pair' },
+		pullCard,
+		figure(`${monthName(outlook.month)}: spent and expected`, 'The dashed part is a forecast. The forecast is always for the current month.', chart(240, (width, height) => monthLine(all, outlook, width, height))),
 	), el('details', {}, el('summary', { textContent: 'How the forecast is made' }),
 		el('p', { className: 'sub', textContent: `Spent so far + ${num(outlook.weeksLeft, 1)} weeks left × (average cost per PR × PRs per week + other cost per week). Averages use up to the last 8 weeks and only count PRs with cost data. "Other" is work without a pull request, such as scheduled agentic workflows. It is a straight-line estimate and does not know about holidays, releases or changed settings.` }),
 		table([
@@ -1506,7 +1588,7 @@ function content() {
 	repoSection(inPeriod(scoped(chosen, '')), add);
 	timelineSection(records, add);
 	effortSection(records, add);
-	timeSection(records, all, outlook, pulls, sourceItems, add);
+	timeSection(all, outlook, add);
 	breakdownSection(records, add);
 
 	add('runs', 'Every run', 'Newest first.', table([
@@ -1516,6 +1598,7 @@ function content() {
 		{ title: 'PR', sort: r => r.pr ?? -1, value: r => (r.pr === null ? '' : prLink(r.repo, r.pr, `#${r.pr}`)) },
 		named('Model', r => r.models.map(modelLabel).join(', '), r => r.models.map(modelLabel).join(', ')),
 		named('Review effort', r => (r.review ? levelName(r.review.level) : ''), r => (r.review ? levelName(r.review.level) : '')),
+		...(records.some(r => r.scans) ? [{ ...named('Security scans', r => securityScansLabel([r]), r => securityScansLabel([r])), wide: true }] : []),
 		{ title: 'AI Credits', sort: r => r.aic ?? -1, value: r => (r.aic === null ? REASONS[r.reason] ?? 'unknown' : isIdle(r) ? 'no model called' : credits(r.aic)) },
 		n('Actions minutes', r => r.actionsMinutes),
 		{ title: 'Cost', sort: r => (r.aic === null ? -1 : recordCost(r, data).usd), value: r => (r.aic === null && !recordCost(r, data).usd ? '' : usd(recordCost(r, data).usd)) },
@@ -1537,9 +1620,16 @@ function missingSection(records, total, add) {
 	const why = new Map(missing.map(m => [m.kind, m.reasons]));
 	const reason = m => `${m.reasons.length > 1 ? 'mostly: ' : ''}${REASONS[m.reasons[0][0]] ?? 'unknown'}`;
 	const early = records.filter(r => r.kind === 'code-review' && r.reason === 'not-in-api' && r.createdAt < REVIEW_COSTS_SINCE).length;
+	// One session can do both scans, so these numbers can add up to more than the sessions.
+	const scanned = records.filter(r => r.kind === 'security-agent' && r.reason === 'not-in-api');
+	const scans = Object.entries(SECURITY_SCANS)
+		.map(([scan, name]) => [name, securityScanCounts(scanned).filter(s => s.scan === scan).reduce((sum, s) => sum + s.runs, 0)])
+		.filter(([, runs]) => runs).map(([name, runs]) => `"${name}" in ${num(runs)}`).join(' and ');
+	const unrecorded = scanned.filter(r => !r.scans).length;
 	const lines = [
 		...missing.map(m => `${kindName(m.kind)}: ${num(m.runs)} without a known cost (${reason(m)})`),
 		...(early ? [`GitHub reports the cost of code reviews only since early November 2026: ${num(early)} of the reviews without a known cost ${early === 1 ? 'is' : 'are'} older`] : []),
+		...(scanned.length ? [`GitHub gives no cost for AI Scan on pull requests, although it uses AI Credits.${scans ? ` One session can do two scans: ${scans} of these ${num(scanned.length)} session${scanned.length === 1 ? '' : 's'}${unrecorded ? `, and which ones is not known for ${num(unrecorded)}` : ''}` : ''}`] : []),
 		...unreported.map(w => `${w.workflow} in ${w.repo}: looks like it uses Copilot, but none of its ${num(w.runs)} run${w.runs === 1 ? '' : 's'} in the whole scan reported a cost. Not included in the numbers`),
 		...(total.idle ? [`${num(total.idle)} runs ended before calling a model, so they have no AI cost`] : []),
 	];
