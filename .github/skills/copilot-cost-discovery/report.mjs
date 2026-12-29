@@ -136,7 +136,7 @@ export function main(argv) {
 	const data = JSON.parse(fs.readFileSync(values.in ?? 'data/cost-data.json', 'utf8'));
 	if (data.schemaVersion !== 1) throw new Error(`Unsupported schemaVersion ${data.schemaVersion}`);
 	if (values.url && !pageAddress(values.url)) throw new Error('--url must be an https address');
-	// Kept in the data: publish-reviews.mjs renders the same page from a machine that does not know it.
+	// Kept in the data: a dry run of publish-reviews.mjs renders the page on a machine that does not know it.
 	const page = values.url ?? pagesUrl(process.env) ?? data.pageUrl;
 	if (page) data.pageUrl = pageAddress(page);
 	fs.mkdirSync(out, { recursive: true });

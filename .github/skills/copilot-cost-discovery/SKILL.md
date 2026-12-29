@@ -26,7 +26,8 @@ to the history: costs that were already found are not read again.
 `report.mjs --url https://...` sets the address of the page for the link preview. GitHub Actions does not need it.
 
 `publish-reviews.mjs` adds only the code review costs to a report that is already on `gh-pages`, with the
-login of the `gh` CLI. It pushes to that branch, so use `--dry-run` unless the user asked to publish.
+login of the `gh` CLI. It pushes `cost-data.json` to that branch and starts the workflow that renders the page,
+so use `--dry-run` unless the user asked to publish.
 
 ## Where the cost comes from
 

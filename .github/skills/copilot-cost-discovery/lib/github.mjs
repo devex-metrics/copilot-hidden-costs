@@ -1,4 +1,4 @@
-/** Read-only GitHub HTTP client with rate-limit retries and pagination. No dependencies. */
+/** GitHub HTTP client with rate-limit retries and pagination. No dependencies. */
 
 export const REST = 'https://api.github.com';
 /** Serves agent sessions by pull request. Accepts OAuth user tokens only, no PATs or App installation tokens. */
@@ -49,7 +49,7 @@ export function createClient(getToken, { only = REST, fetchFn = fetch, sleep = m
 		if (start > Date.now()) await sleep(start - Date.now());
 	}
 
-	async function request(url, headers = {}) {
+	async function request(url, headers = {}, { method = 'GET', body } = {}) {
 		const target = new URL(url, REST);
 		if (target.origin !== only) throw new Error(`This token is only for ${only}, not for ${url}`);
 		const isRest = only === REST;
@@ -61,6 +61,8 @@ export function createClient(getToken, { only = REST, fetchFn = fetch, sleep = m
 			let res;
 			try {
 				res = await fetchFn(target.href, {
+					method,
+					...(body === undefined ? {} : { body: JSON.stringify(body) }),
 					headers: {
 						Authorization: `Bearer ${token}`,
 						'User-Agent': 'copilot-hidden-costs',
@@ -72,7 +74,7 @@ export function createClient(getToken, { only = REST, fetchFn = fetch, sleep = m
 				});
 			} catch (error) {
 				if (attempt < MAX_RETRIES) { await sleep(2000 * 2 ** attempt); continue; }
-				throw new HttpError(`GET ${url} failed: ${error.name}`);
+				throw new HttpError(`${method} ${url} failed: ${error.name}`);
 			}
 			if (res.ok) return res;
 			if (paced && res.status === 429 && throttles++ < MAX_THROTTLES) {
@@ -82,7 +84,7 @@ export function createClient(getToken, { only = REST, fetchFn = fetch, sleep = m
 			}
 			if (!retryable(res) || attempt >= MAX_RETRIES) {
 				const detail = paced ? (await res.text().catch(() => '')).replace(/\s+/g, ' ').trim().slice(0, 200) : '';
-				throw new HttpError(`GET ${url}: HTTP ${res.status}${detail && ` (${detail})`}`, res.status);
+				throw new HttpError(`${method} ${url}: HTTP ${res.status}${detail && ` (${detail})`}`, res.status);
 			}
 			await sleep(waitMs(res, attempt));
 		}
@@ -90,6 +92,8 @@ export function createClient(getToken, { only = REST, fetchFn = fetch, sleep = m
 
 	const json = async (url, headers) => (await request(url, headers)).json();
 	const text = async (url, headers) => (await request(url, headers)).text();
+	/** The only call that changes something. A retry can repeat it, so only use it where that does no harm. */
+	const post = async (url, body) => { await request(url, { 'Content-Type': 'application/json' }, { method: 'POST', body }); };
 	const buffer = async url => Buffer.from(await (await request(url)).arrayBuffer());
 
 	/** Yields pages of a REST listing; `key` names the array inside the body, if any. */
@@ -109,7 +113,7 @@ export function createClient(getToken, { only = REST, fetchFn = fetch, sleep = m
 		return out;
 	}
 
-	return { request, json, text, buffer, pages, all };
+	return { request, json, text, post, buffer, pages, all };
 }
 
 /** Runs `fn` over `items`, `limit` at a time. */

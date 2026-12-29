@@ -621,3 +621,14 @@ test('a code quality run is only free when all its steps are known CodeQL steps'
 	const previous = [{ ...old, aic: null, costSource: 'none', reason: 'no-usage-reported' }];
 	assert.deepEqual(await result({ jobs: codeql(), previous }), free, 'stored before this check');
 });
+
+test('post sends JSON, only to the origin of its token', async () => {
+	const seen = [];
+	const fetchFn = async (url, { method, body }) => { seen.push([url, method, body]); return new Response(null, { status: url.endsWith('/no') ? 403 : 204 }); };
+	const client = createClient(async () => 't', { fetchFn, sleep: async () => {} });
+	await client.post('/repos/o/r/x', { a: 1 });
+	assert.deepEqual(seen, [['https://api.github.com/repos/o/r/x', 'POST', '{"a":1}']]);
+	await assert.rejects(client.post('/no', {}), /^HttpError: POST \/no: HTTP 403$/);
+	await assert.rejects(client.post('https://example.com/x', {}), /only for/);
+	assert.equal(seen.length, 2);
+});

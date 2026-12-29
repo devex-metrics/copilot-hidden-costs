@@ -3,7 +3,8 @@
  * Adds the cost of Copilot code reviews to the published report, from your own machine.
  *
  * Only the token of a signed-in user can read that cost, so the workflow cannot do it without storing
- * one. This uses your `gh` login, sends it to GitHub only, and pushes the result to gh-pages.
+ * one. This uses your `gh` login, sends it to GitHub only, and pushes the data to gh-pages. It never pushes the
+ * page: this copy can be older than the one that made it. The workflow renders the page, so this starts it.
  * It never asks anything, because it also runs as a scheduled task: it checks first, says what it will do, and does it.
  */
 import { execFileSync } from 'node:child_process';
@@ -22,7 +23,8 @@ const HELP = `Adds Copilot code review costs to the published report, with your 
 
   node publish-reviews.mjs [options]
 
-Pushes to the gh-pages branch of --remote without asking. Everyone can see the result when that
+Pushes cost-data.json to the gh-pages branch of --remote without asking, and starts the workflow
+"Copilot cost report" there to render the page from it. Everyone can see the result when that
 repository is public. Use --dry-run to look at the report first: that needs no push access.
 
   --dry-run             Write the report to --out and push nothing
@@ -35,11 +37,12 @@ repository is public. Use --dry-run to look at the report first: that needs no p
 
 Before it reads any review it checks your gh login, your push access and the published report.
 Exit code 0: everything was read, and published unless this was a dry run. Exit code 1: nothing was
-published, or only a part could be read. The last message says which.
+published, only a part could be read, or the workflow could not be started. The last message says which.
 `;
 
 const DEFAULT_CONFIG = 'config.local.json';
 const BRANCH = 'gh-pages';
+const WORKFLOW = 'cost-report.yml';
 const PUSH_ATTEMPTS = 4;
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -90,6 +93,16 @@ export function pushChange({ git, change, attempts = PUSH_ATTEMPTS, log = () => 
 			git('fetch', '-q', '--depth', '1', 'origin', 'gh-pages');
 			git('reset', '-q', '--hard', 'FETCH_HEAD');
 		}
+	}
+}
+
+/** Starts the workflow that renders the page from the data on gh-pages. Returns why that failed, or null. */
+async function startRender({ rest, target }) {
+	try {
+		await rest.post(`/repos/${target.full_name}/actions/workflows/${WORKFLOW}/dispatches`, { ref: target.default_branch, inputs: { render_only: 'true' } });
+		return null;
+	} catch (error) {
+		return error.message;
 	}
 }
 
@@ -356,18 +369,20 @@ export async function main(argv, { log: print = message => process.stderr.write(
 		log(`API calls: ${Object.entries(auth.calls).map(([label, n]) => `${n} with the ${label}`).join(', ')}`);
 		if (results.length === 0) throw new Error('No review costs could be read.');
 
-		const write = folder => {
-			fs.writeFileSync(file, JSON.stringify(applyReviews(readPublished(file), results)));
-			render(['--in', file, '--out', folder]);
-		};
+		// Written like report.mjs does, so that only real changes show in the history.
+		const write = () => fs.writeFileSync(file, `${JSON.stringify(applyReviews(readPublished(file), results), null, 1)}\n`);
 		const reviews = results.flatMap(r => r.records).filter(r => r.kind === 'code-review');
 		log(`${reviews.length} code review(s), ${reviews.filter(r => r.aic !== null).length} with cost`);
-		if (dryRun) write(out);
-		else {
+		let notRendered = null;
+		if (dryRun) {
+			write();
+			render(['--in', file, '--out', out]);
+		} else {
 			git('config', 'user.name', user.login);
 			git('config', 'user.email', `${user.id}+${user.login}@users.noreply.github.com`);
-			pushChange({ git, change: () => write(work), log });
+			pushChange({ git, change: write, log });
 			pushed = true;
+			notRendered = await startRender({ rest, target });
 		}
 
 		const done = `${dryRun ? `Dry run: wrote the report to ${out} and pushed nothing. It has` : `Published to the ${BRANCH} branch of ${target.full_name}:`} the review costs of ${results.map(r => r.repo.name).join(', ')}.`;
@@ -375,8 +390,12 @@ export async function main(argv, { log: print = message => process.stderr.write(
 			failed.length && `Not updated, because of the errors above: ${failed.join(', ')}.`,
 			partial.length && `Only partly read, see the warnings above: ${partial.join(', ')}.`,
 		].filter(Boolean);
-		if (missing.length) throw new Error(`${done} ${missing.join(' ')} Run this again to add the rest.`);
-		log(`${done}${skipped ? ` Skipped ${skipped} private repository(s).` : ''}`);
+		if (missing.length) missing.push('Run this again to add the rest.');
+		if (notRendered) {
+			missing.push(`The page does not show the new costs yet, because the workflow "Copilot cost report" could not be started: ${notRendered}. Start it in the Actions tab with "render only", or wait for its next nightly run.`);
+		}
+		if (missing.length) throw new Error(`${done} ${missing.join(' ')}`);
+		log(`${done}${dryRun ? '' : ' The workflow "Copilot cost report" now renders the page, which takes a few minutes.'}${skipped ? ` Skipped ${skipped} private repository(s).` : ''}`);
 	} catch (error) {
 		throw new Error(names.clean(pushed || dryRun ? error.message : `${error.message.replace(/[^.!?)]$/, '$&.')} Nothing was published.`));
 	} finally {
