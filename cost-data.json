@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-29T12:52:24.613Z",
+ "generatedAt": "2026-12-30T07:06:47.028Z",
  "since": "2026-09-30T00:00:00Z",
  "authMode": "app",
  "creditUsd": 0.01,
@@ -17,8 +17,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:45.661Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:40.160Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -30,8 +30,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:45.968Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:40.465Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -43,8 +43,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:49.485Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:43.660Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -56,8 +56,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:50.561Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:44.912Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -69,8 +69,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:50.988Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:45.883Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -82,8 +82,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:51.445Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:46.536Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -95,8 +95,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:51.805Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:47.421Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -108,8 +108,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:53.450Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:49.375Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -121,8 +121,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:53.922Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:49.986Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -134,8 +134,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:54.950Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:51.406Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -147,8 +147,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:55.290Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:51.832Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -160,8 +160,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:58.958Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:55.526Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -173,8 +173,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:59.260Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:56.286Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -186,8 +186,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:59.537Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:56.513Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -199,8 +199,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:29:59.835Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:56.766Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -212,8 +212,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:00.168Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:57.117Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -225,8 +225,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:00.867Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:58.020Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -238,8 +238,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:01.577Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:05:58.346Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [
     {
@@ -257,8 +257,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:03.740Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:06:00.450Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -270,8 +270,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:04.233Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:06:00.772Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -283,8 +283,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:05.213Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:06:02.362Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -296,8 +296,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:06.535Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:06:04.020Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -309,8 +309,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:08.382Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:06:06.574Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -322,8 +322,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:10.150Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:06:07.848Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -335,8 +335,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:11.999Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:06:09.545Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -348,8 +348,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:13.217Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:06:11.009Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -361,8 +361,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:14.030Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:06:11.571Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -374,8 +374,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:14.358Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:06:11.885Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -387,8 +387,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:30:15.354Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:06:13.524Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -400,8 +400,8 @@
    "retentionDays": null,
    "onlyConfigured": false,
    "sessionsRead": {
-    "at": "2026-12-29T10:32:00.524Z",
-    "since": "2026-09-30T00:00:00Z"
+    "at": "2026-12-30T07:06:39.594Z",
+    "since": "2026-10-01T00:00:00Z"
    },
    "blindSpots": [],
    "warnings": []
@@ -409,27 +409,871 @@
  ],
  "records": [
   {
-   "id": "run:52510635649",
+   "id": "session:353d6d74-bc92-46fc-810a-1c5eb8cab8fc",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
+   "workflow": null,
+   "runId": 52632700364,
+   "pr": 3329,
+   "prTitle": "fix(ci): build the JetBrains Intel Mac CLI with the bootstrapped pnpm",
+   "createdAt": "2026-12-29T23:01:09.195842533Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3329"
+  },
+  {
+   "id": "session:abb63476-b824-42ea-a828-18f9cb75612c",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52632048139,
+   "pr": 3329,
+   "prTitle": "fix(ci): build the JetBrains Intel Mac CLI with the bootstrapped pnpm",
+   "createdAt": "2026-12-29T22:56:53.030418188Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3329"
+  },
+  {
+   "id": "session:f5542194-724d-4263-b169-bdcd1b727fa8",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52625811002,
+   "pr": 3328,
+   "prTitle": "chore: bump versions for release (VS Code 0.23.0, Visual Studio 1.6.0, sharing server 0.6.0, desktop 0.5.0)",
+   "createdAt": "2026-12-29T22:17:28.861378493Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3328"
+  },
+  {
+   "id": "session:7c2ec066-f2f4-4347-9165-2380858de317",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52621362890,
+   "pr": 3327,
+   "prTitle": "fix: clear the failing checks on main (tool names, dependency alerts)",
+   "createdAt": "2026-12-29T21:50:40.320803588Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3327"
+  },
+  {
+   "id": "session:0147e203-0180-4e4b-b610-c48ec70e8ac6",
+   "repo": "devops-actions/load-available-actions",
+   "kind": "code-review",
+   "workflow": null,
+   "runId": 52617175122,
+   "pr": 767,
+   "prTitle": "ci: use the shared version check",
+   "createdAt": "2026-12-29T21:25:39.557589791Z",
+   "status": "completed",
+   "aic": 7.1975,
+   "costSource": "agent-task",
+   "reason": null,
+   "models": [
+    {
+     "model": "gpt-5.6-luna",
+     "effort": "high",
+     "aic": 7.1975
+    }
+   ],
+   "review": {
+    "level": "lite",
+    "adaptive": true,
+    "router": "gpt-6-luna",
+    "reviewers": [
+     {
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "count": 4
+     },
+     {
+      "model": "gpt-6-luna",
+      "effort": "xhigh",
+      "count": 1
+     }
+    ],
+    "combinedBy": null
+   },
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-available-actions/pull/767"
+  },
+  {
+   "id": "session:64d4e51a-e569-4b6b-87e2-7f4b603c6750",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52588042212,
+   "pr": 3323,
+   "prTitle": "feat: add 1 friendly tool name(s) from issue #3317",
+   "createdAt": "2026-12-29T18:40:12.079427171Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3323"
+  },
+  {
+   "id": "session:ac16477b-db24-4af6-886d-ad6d31ea503c",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52587297623,
+   "pr": 3326,
+   "prTitle": "feat(vscode): upload this machine's usage to the private repository, opt-in",
+   "createdAt": "2026-12-29T18:36:02.559893387Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3326"
+  },
+  {
+   "id": "session:7d2aa2e6-aa05-4110-882f-07a193063be5",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52585640824,
+   "pr": 3326,
+   "prTitle": "feat(vscode): upload this machine's usage to the private repository, opt-in",
+   "createdAt": "2026-12-29T18:26:55.269191389Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3326"
+  },
+  {
+   "id": "session:0f68b541-2370-4849-8dcd-ef0f742effee",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52585349855,
+   "pr": 3320,
+   "prTitle": "chore: bump versions for release (CLI 0.11.0)",
+   "createdAt": "2026-12-29T18:25:18.587304952Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3320"
+  },
+  {
+   "id": "session:99d42e7c-cdf9-43d9-90be-65530078e102",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52570727405,
+   "pr": 3325,
+   "prTitle": "refactor: make optimization backlog fs access async (#3313)",
+   "createdAt": "2026-12-29T17:05:17.839364947Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3325"
+  },
+  {
+   "id": "session:507787cd-8929-4f1a-b586-f4e9ba27dd0f",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52568348127,
+   "pr": 3324,
+   "prTitle": "test: kill surviving mutants in claudecode, errors, workspaceHelpers (#3311)",
+   "createdAt": "2026-12-29T16:52:22.81993894Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3324"
+  },
+  {
+   "id": "session:6808dd56-306f-49c6-82b6-766968c99115",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52568021604,
+   "pr": 3319,
+   "prTitle": "Diagnostics: drop editor badge borders, widen Source/Editor columns",
+   "createdAt": "2026-12-29T16:50:37.249647596Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3319"
+  },
+  {
+   "id": "session:9c79aa7a-8844-451d-96a6-8ca355269d0a",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52567356927,
+   "pr": 3322,
+   "prTitle": "feat(vscode): set up the private-repository usage sync from Diagnostics",
+   "createdAt": "2026-12-29T16:47:00.035841979Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3322"
+  },
+  {
+   "id": "session:f75021cf-3487-4290-90a8-d4cefb29eadd",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52566886534,
+   "pr": 3320,
+   "prTitle": "chore: bump versions for release (CLI 0.11.0)",
+   "createdAt": "2026-12-29T16:44:30.38472814Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3320"
+  },
+  {
+   "id": "session:1e3801a0-a950-4086-a646-0ac251a3d203",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52564787037,
+   "pr": 3319,
+   "prTitle": "Diagnostics: drop editor badge borders, widen Source/Editor columns",
+   "createdAt": "2026-12-29T16:33:07.449479248Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3319"
+  },
+  {
+   "id": "session:055c922c-5890-47c8-8904-05100b53e705",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52564562385,
+   "pr": 3316,
+   "prTitle": "feat: add 28 friendly tool name(s) from issue #3315",
+   "createdAt": "2026-12-29T16:31:54.723940996Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3316"
+  },
+  {
+   "id": "session:b99a94c6-76f1-4e4c-9097-a858b7ff56b0",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52561017226,
+   "pr": 3312,
+   "prTitle": "refactor: decompose showEfficiency into focused helpers",
+   "createdAt": "2026-12-29T16:13:04.919656334Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3312"
+  },
+  {
+   "id": "session:4c596ce2-0a8f-4028-8f28-257c5a918c34",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52560475049,
+   "pr": 3318,
+   "prTitle": "feat: resolve GitHub Copilot connector tool ids without their GUID",
+   "createdAt": "2026-12-29T16:10:14.249810951Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3318"
+  },
+  {
+   "id": "session:10c47859-f388-471d-86e7-7270af509247",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52560448977,
+   "pr": 3316,
+   "prTitle": "feat: add 28 friendly tool name(s) from issue #3315",
+   "createdAt": "2026-12-29T16:10:06.859791167Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3316"
+  },
+  {
+   "id": "session:5c66b718-fc2f-4fc5-bb84-f44f476c3ccc",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": null,
+   "runId": 52559987278,
+   "pr": 3312,
+   "prTitle": "refactor: decompose showEfficiency into focused helpers",
+   "createdAt": "2026-12-29T16:07:38.929144024Z",
+   "status": "completed",
+   "aic": null,
+   "costSource": "none",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 0,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3312"
+  },
+  {
+   "id": "session:d9f59c8e-d27b-4172-bbb7-80bbe8e7406f",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "workflow": "GitHub Advanced Security",
    "runId": 52510635649,
    "pr": 3304,
    "prTitle": "Label shared Diagnostics session folders per editor; link editor list to Diagnostics",
-   "createdAt": "2026-12-29T11:26:48Z",
-   "status": "success",
+   "createdAt": "2026-12-29T11:26:46.014546022Z",
+   "status": "completed",
    "aic": null,
-   "models": [],
    "costSource": "none",
-   "reason": "no-usage-reported",
-   "workflow": "GitHub Advanced Security",
+   "reason": "not-in-api",
+   "models": [
+    {
+     "model": "claude-opus-5.5",
+     "effort": "high",
+     "aic": 0
+    },
+    {
+     "model": "claude-opus-5.5",
+     "effort": "medium",
+     "aic": 0
+    }
+   ],
+   "scans": [
+    {
+     "scan": "pull-request",
+     "model": "claude-opus-5.5",
+     "effort": "high"
+    },
+    {
+     "scan": "ai-applications",
+     "model": "claude-opus-5.5",
+     "effort": "medium"
+    }
+   ],
+   "actionsMinutes": 3,
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52510635649",
    "event": "dynamic",
    "attempt": 1,
-   "actionsMinutes": 3,
    "minutesByOs": {
     "linux": 3
-   },
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52510635649"
+   }
   },
   {
    "id": "run:52510629162",
@@ -599,7 +1443,7 @@
    "id": "session:a0ad3988-c110-437d-a5a2-7821d20c3d1b",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52455075521,
    "pr": 3312,
    "prTitle": "refactor: decompose showEfficiency into focused helpers",
@@ -633,13 +1477,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52455075521",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3312"
   },
   {
    "id": "run:52438457772",
@@ -865,7 +1707,7 @@
    "id": "session:68772c97-0cff-4434-af05-470c692fafa4",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52322612723,
    "pr": 3310,
    "prTitle": "feat(vscode): show usage and sessions of other synced environments",
@@ -899,13 +1741,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52322612723",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3310"
   },
   {
    "id": "run:52318360948",
@@ -945,7 +1785,7 @@
    "id": "session:53d78755-66bb-4a88-93c8-c27a6a12efc3",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52318369629,
    "pr": 3309,
    "prTitle": "fix(security): keep untrusted text in notifications from becoming a link (CWE-94)",
@@ -979,13 +1819,11 @@
     }
    ],
    "actionsMinutes": 3,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52318369629",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 3
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3309"
   },
   {
    "id": "run:52314253211",
@@ -1246,7 +2084,7 @@
    "id": "session:923817c2-dfa2-4f68-b2fb-76c33e6c0792",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52305758045,
    "pr": 3308,
    "prTitle": "feat(cli): show the usage of all synced environments with sync report",
@@ -1280,13 +2118,11 @@
     }
    ],
    "actionsMinutes": 4,
-   "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52305758045",
-   "event": "dynamic",
-   "attempt": 1,
    "minutesByOs": {
     "linux": 4
-   }
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3308"
   },
   {
    "id": "run:52304474961",
@@ -1472,7 +2308,7 @@
    "id": "session:6a74bc01-1c92-4337-86b5-37e6c17bc082",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52299764309,
    "pr": 3305,
    "prTitle": "chore(jetbrains): 0.8.0 change notes and version bump",
@@ -1510,9 +2346,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52299764309",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3305"
   },
   {
    "id": "run:52299753437",
@@ -1552,7 +2386,7 @@
    "id": "session:c5f598dc-e191-4775-8fa8-6576436e42b5",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52299759575,
    "pr": 3304,
    "prTitle": "Label shared Diagnostics session folders per editor; link editor list to Diagnostics",
@@ -1590,15 +2424,13 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52299759575",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3304"
   },
   {
    "id": "session:d75aa7be-f9c8-49a6-a2bc-76264017fdd6",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52299756685,
    "pr": 3303,
    "prTitle": "docs: correct README data sources, supported tools and hosts",
@@ -1636,9 +2468,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52299756685",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3303"
   },
   {
    "id": "run:52299747673",
@@ -1736,7 +2566,7 @@
    "id": "session:59f00137-14c3-4488-9033-a8197e045bd0",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52281653151,
    "pr": 3302,
    "prTitle": "test: kill surviving mutants from the daily mutation run (#3293)",
@@ -1774,9 +2604,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52281653151",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3302"
   },
   {
    "id": "run:52278022182",
@@ -1998,7 +2826,7 @@
    "id": "session:3636b65b-0d77-4de2-8fa4-ab72276b25b6",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52272097818,
    "pr": 3289,
    "prTitle": "build(vscode-extension): bump @types/vscode and engines.vscode to 1.146.0",
@@ -2036,9 +2864,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52272097818",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3289"
   },
   {
    "id": "run:52272086002",
@@ -2288,7 +3114,7 @@
    "id": "session:8625c269-5115-4cc8-80de-ceee211d3d84",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52270012558,
    "pr": 3297,
    "prTitle": "ci(deps): move CI version pins out of .github so Dependabot can bump them",
@@ -2326,9 +3152,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52270012558",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3297"
   },
   {
    "id": "run:52268708836",
@@ -2382,7 +3206,7 @@
    "id": "session:6fc573ae-1f47-45d1-92c5-1b3a956ac57d",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52246704955,
    "pr": 3296,
    "prTitle": "chore(usage-analysis): replace explicit any types in usageAnalysis.ts",
@@ -2420,9 +3244,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52246704955",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3296"
   },
   {
    "id": "run:52246697062",
@@ -2693,7 +3515,7 @@
    "id": "session:0ba5c953-7109-43fe-bce2-8a035ac413ca",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52141396199,
    "pr": 3288,
    "prTitle": "test: kill surviving mutants in sessionParser and errors",
@@ -2731,9 +3553,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52141396199",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3288"
   },
   {
    "id": "run:52139327144",
@@ -2773,7 +3593,7 @@
    "id": "session:dfbb4baf-1a5b-4354-852e-6f45e4a60af9",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52139331292,
    "pr": 3288,
    "prTitle": "test: kill surviving mutants in sessionParser and errors",
@@ -2811,9 +3631,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52139331292",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3288"
   },
   {
    "id": "run:52138795856",
@@ -2853,7 +3671,7 @@
    "id": "session:41fba4cb-72fa-497d-bbe8-b5f229b94f50",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52138801699,
    "pr": 3287,
    "prTitle": "ci: keep stored secrets behind environments and publish runs uncached (CI-05)",
@@ -2891,9 +3709,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52138801699",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3287"
   },
   {
    "id": "run:52138766433",
@@ -2923,7 +3739,7 @@
    "id": "session:d9f088fd-1e40-493d-8763-49c3a1d07516",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52138771659,
    "pr": 3287,
    "prTitle": "ci: keep stored secrets behind environments and publish runs uncached (CI-05)",
@@ -2961,9 +3777,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52138771659",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3287"
   },
   {
    "id": "session:cb81483e-f9d8-46e2-a893-3cec2bb9df67",
@@ -3111,7 +3925,7 @@
    "id": "session:139b595c-82d5-41b4-bb9a-b833de97494e",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52135278860,
    "pr": 3285,
    "prTitle": "fix(security): show session and account text literally in status bar tooltips (CWE-94)",
@@ -3149,9 +3963,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52135278860",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3285"
   },
   {
    "id": "run:52134213972",
@@ -3191,7 +4003,7 @@
    "id": "session:f79fb368-d79d-4302-9bfe-9bde4abe998c",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52134218212,
    "pr": 3284,
    "prTitle": "chore: bump versions for release (CLI 0.10.0)",
@@ -3229,9 +4041,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52134218212",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3284"
   },
   {
    "id": "run:52133571326",
@@ -3357,7 +4167,7 @@
    "id": "session:e490bfee-26e4-4809-9ea0-1ba68a6cd154",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52132742632,
    "pr": 3283,
    "prTitle": "feat(wrapped): keep last year's review until December, show the button only in December and January",
@@ -3395,9 +4205,7 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52132742632",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3283"
   },
   {
    "id": "run:52132736723",
@@ -3495,7 +4303,7 @@
    "id": "session:7a0ff915-7a0a-4653-bc7c-e7a8867f2981",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52129905513,
    "pr": 3282,
    "prTitle": "fix(sharing-server): check every GitHub token and share concurrent org checks (CWE-863, CWE-770)",
@@ -3533,9 +4341,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52129905513",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3282"
   },
   {
    "id": "run:52128659580",
@@ -3563,7 +4369,7 @@
    "id": "session:edbccb72-7851-47f5-97d1-21565000a102",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52128171092,
    "pr": 3280,
    "prTitle": "fix(jetbrains): show load errors as text and make the retry buttons work (CWE-79)",
@@ -3601,9 +4407,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52128171092",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3280"
   },
   {
    "id": "run:52128163756",
@@ -3785,7 +4589,7 @@
    "id": "session:c83f314a-c8a3-487a-b672-f274d2b2d1c7",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52097896067,
    "pr": 3278,
    "prTitle": "fix(ci): save the mutation report again and fail when it is missing",
@@ -3823,9 +4627,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52097896067",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3278"
   },
   {
    "id": "run:52097891463",
@@ -3889,7 +4691,7 @@
    "id": "session:e7b5a3b9-5852-468a-a445-628c60649171",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52092437336,
    "pr": 3277,
    "prTitle": "chore(skills): update copilot-cost-discovery to v0.1.4",
@@ -3927,9 +4729,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52092437336",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3277"
   },
   {
    "id": "run:52092431532",
@@ -4242,7 +5042,7 @@
    "id": "session:747e4f15-8c2d-4294-a63d-15382e03f6e1",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": "GitHub Advanced Security",
+   "workflow": null,
    "runId": 52073790461,
    "pr": 3275,
    "prTitle": "refactor(cli): use the shared addEditorUsage in analysis.ts",
@@ -4280,9 +5080,7 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52073790461",
-   "event": "dynamic",
-   "attempt": 1
+   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3275"
   },
   {
    "id": "run:52048305643",
