@@ -1,18 +1,18 @@
 {
- "generatedAt": "2026-12-29T12:52:24.613Z",
+ "generatedAt": "2026-12-30T07:06:47.028Z",
  "total": {
   "key": "all",
-  "runs": 5106,
-  "unknown": 3460,
+  "runs": 5126,
+  "unknown": 3479,
   "idle": 987,
-  "reviews": 1213,
-  "aic": 122399.00196600011,
+  "reviews": 1214,
+  "aic": 122406.1994660001,
   "actionsMinutes": 33237,
-  "aicUsd": 1223.9900196600004,
+  "aicUsd": 1224.0619946600004,
   "actionsUsd": 0,
-  "usd": 1223.9900196600004,
+  "usd": 1224.0619946600004,
   "maxAic": 2933.996478,
-  "prs": 1033,
+  "prs": 1046,
   "models": [
    "claude-opus-5 (medium)",
    "claude-opus-5.5 (high)",
@@ -30,23 +30,23 @@
    "sol-6.1 (high)",
    "terra-6.1 (high)"
   ],
-  "known": 659,
-  "avgAic": 185.73444911380898
+  "known": 660,
+  "avgAic": 185.46393858484862
  },
  "months": [
   {
    "key": "2026-12",
-   "runs": 2130,
-   "unknown": 1308,
+   "runs": 2150,
+   "unknown": 1327,
    "idle": 281,
-   "reviews": 368,
-   "aic": 109037.28509000006,
+   "reviews": 369,
+   "aic": 109044.48259000004,
    "actionsMinutes": 11615,
-   "aicUsd": 1090.3728509,
+   "aicUsd": 1090.4448259,
    "actionsUsd": 0,
-   "usd": 1090.3728509,
+   "usd": 1090.4448259,
    "maxAic": 2933.996478,
-   "prs": 438,
+   "prs": 451,
    "models": [
     "claude-opus-5.5 (high)",
     "claude-opus-5.5 (medium)",
@@ -60,8 +60,8 @@
     "sol-6.1 (high)",
     "terra-6.1 (high)"
    ],
-   "known": 541,
-   "avgAic": 201.54766190388182
+   "known": 542,
+   "avgAic": 201.18908226937276
   },
   {
    "key": "2026-11",
@@ -137,17 +137,17 @@
  "weeks": [
   {
    "key": "2026-12-28",
-   "runs": 66,
-   "unknown": 12,
+   "runs": 86,
+   "unknown": 31,
    "idle": 27,
-   "reviews": 9,
-   "aic": 2140.914506,
+   "reviews": 10,
+   "aic": 2148.112006,
    "actionsMinutes": 519,
-   "aicUsd": 21.40914506,
+   "aicUsd": 21.481120060000002,
    "actionsUsd": 0,
-   "usd": 21.40914506,
+   "usd": 21.481120060000002,
    "maxAic": 1105.698526,
-   "prs": 32,
+   "prs": 45,
    "models": [
     "claude-opus-5.5 (high)",
     "claude-opus-5.5 (medium)",
@@ -157,8 +157,8 @@
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
    ],
-   "known": 27,
-   "avgAic": 79.29312985185186
+   "known": 28,
+   "avgAic": 76.71828592857142
   },
   {
    "key": "2026-12-21",
@@ -478,8 +478,8 @@
  "repos": [
   {
    "key": "rajbos/ai-engineering-fluency",
-   "runs": 4599,
-   "unknown": 3396,
+   "runs": 4618,
+   "unknown": 3415,
    "idle": 740,
    "reviews": 1032,
    "aic": 97106.67569700004,
@@ -488,7 +488,7 @@
    "actionsUsd": 0,
    "usd": 971.06675697,
    "maxAic": 2933.996478,
-   "prs": 882,
+   "prs": 894,
    "models": [
     "claude-opus-5 (medium)",
     "claude-opus-5.5 (high)",
@@ -576,25 +576,25 @@
   },
   {
    "key": "devops-actions/load-available-actions",
-   "runs": 101,
+   "runs": 102,
    "unknown": 4,
    "idle": 85,
-   "reviews": 16,
-   "aic": 948.9852410000001,
+   "reviews": 17,
+   "aic": 956.1827410000001,
    "actionsMinutes": 180,
-   "aicUsd": 9.48985241,
+   "aicUsd": 9.56182741,
    "actionsUsd": 0,
-   "usd": 9.48985241,
+   "usd": 9.56182741,
    "maxAic": 311.438391,
-   "prs": 17,
+   "prs": 18,
    "models": [
     "gpt-5.6-luna (high)",
     "gpt-5.6-sol (high)",
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
    ],
-   "known": 12,
-   "avgAic": 79.08210341666667
+   "known": 13,
+   "avgAic": 73.55251853846154
   },
   {
    "key": "devops-actions/load-dependents-count",
@@ -740,17 +740,17 @@
  "kinds": [
   {
    "key": "code-review",
-   "runs": 1213,
+   "runs": 1214,
    "unknown": 791,
    "idle": 0,
-   "reviews": 1213,
-   "aic": 107999.4166030001,
+   "reviews": 1214,
+   "aic": 108006.61410300009,
    "actionsMinutes": 10243,
-   "aicUsd": 1079.99416603,
+   "aicUsd": 1080.0661410300002,
    "actionsUsd": 0,
-   "usd": 1079.99416603,
+   "usd": 1080.0661410300002,
    "maxAic": 2933.996478,
-   "prs": 344,
+   "prs": 345,
    "models": [
     "gpt-5.6-luna (high)",
     "gpt-5.6-sol (high)",
@@ -758,8 +758,8 @@
     "gpt-6.1-sol (high)",
     "gpt-6.1-sol (xhigh)"
    ],
-   "known": 422,
-   "avgAic": 255.92278815876801
+   "known": 423,
+   "avgAic": 255.3347851134754
   },
   {
    "key": "agentic-workflow",
@@ -842,8 +842,8 @@
   },
   {
    "key": "security-agent",
-   "runs": 1109,
-   "unknown": 1109,
+   "runs": 1128,
+   "unknown": 1128,
    "idle": 0,
    "reviews": 0,
    "aic": 0,
@@ -852,7 +852,7 @@
    "actionsUsd": 0,
    "usd": 0,
    "maxAic": 0,
-   "prs": 511,
+   "prs": 523,
    "models": [
     "claude-opus-5 (medium)",
     "claude-opus-5.5 (high)",
@@ -929,9 +929,9 @@
   },
   {
    "key": "gpt-5.6-luna (high)",
-   "runs": 56,
-   "aic": 786.5272149999998,
-   "usd": 7.865272150000002
+   "runs": 57,
+   "aic": 793.7247149999998,
+   "usd": 7.937247150000002
   },
   {
    "key": "sol-6.1 (high)",
@@ -961,25 +961,25 @@
  "reviewLevels": [
   {
    "key": "lite",
-   "runs": 166,
+   "runs": 167,
    "unknown": 110,
    "idle": 0,
-   "reviews": 166,
-   "aic": 786.5272149999998,
+   "reviews": 167,
+   "aic": 793.7247149999998,
    "actionsMinutes": 1201,
-   "aicUsd": 7.865272150000002,
+   "aicUsd": 7.937247150000002,
    "actionsUsd": 0,
-   "usd": 7.865272150000002,
+   "usd": 7.937247150000002,
    "maxAic": 45.226377,
-   "prs": 77,
+   "prs": 78,
    "models": [
     "gpt-5.6-luna (high)"
    ],
-   "known": 56,
-   "avgAic": 14.045128839285711,
+   "known": 57,
+   "avgAic": 13.924994999999997,
    "level": "lite",
-   "reviewShare": 0.13270142180094788,
-   "costShare": 0.007282698738005506
+   "reviewShare": 0.1347517730496454,
+   "costShare": 0.007348852860465261
   },
   {
    "key": "balanced",
@@ -1002,8 +1002,8 @@
    "known": 300,
    "avgAic": 126.0766828599999,
    "level": "balanced",
-   "reviewShare": 0.7109004739336493,
-   "costShare": 0.3502148997437204
+   "reviewShare": 0.7092198581560284,
+   "costShare": 0.35019156161983017
   },
   {
    "key": "max",
@@ -1024,8 +1024,8 @@
    "known": 66,
    "avgAic": 1051.3618868181823,
    "level": "max",
-   "reviewShare": 0.15639810426540285,
-   "costShare": 0.6425024015182731
+   "reviewShare": 0.15602836879432624,
+   "costShare": 0.6424595855197037
   },
   {
    "key": "",
@@ -4700,8 +4700,8 @@
   },
   {
    "key": "rajbos/ai-engineering-fluency#3312",
-   "runs": 2,
-   "unknown": 1,
+   "runs": 4,
+   "unknown": 3,
    "idle": 0,
    "reviews": 0,
    "aic": 8.82694,
@@ -4928,6 +4928,25 @@
    ],
    "known": 1,
    "avgAic": 7.52875
+  },
+  {
+   "key": "devops-actions/load-available-actions#767",
+   "runs": 1,
+   "unknown": 0,
+   "idle": 0,
+   "reviews": 1,
+   "aic": 7.1975,
+   "actionsMinutes": 0,
+   "aicUsd": 0.071975,
+   "actionsUsd": 0,
+   "usd": 0.071975,
+   "maxAic": 7.1975,
+   "prs": 1,
+   "models": [
+    "gpt-5.6-luna (high)"
+   ],
+   "known": 1,
+   "avgAic": 7.1975
   },
   {
    "key": "rajbos/ai-engineering-fluency#3254",
@@ -5224,6 +5243,246 @@
    ],
    "known": 1,
    "avgAic": 0.810255
+  },
+  {
+   "key": "rajbos/ai-engineering-fluency#3329",
+   "runs": 2,
+   "unknown": 2,
+   "idle": 0,
+   "reviews": 0,
+   "aic": 0,
+   "actionsMinutes": 0,
+   "aicUsd": 0,
+   "actionsUsd": 0,
+   "usd": 0,
+   "maxAic": 0,
+   "prs": 1,
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
+   "known": 0,
+   "avgAic": null
+  },
+  {
+   "key": "rajbos/ai-engineering-fluency#3328",
+   "runs": 1,
+   "unknown": 1,
+   "idle": 0,
+   "reviews": 0,
+   "aic": 0,
+   "actionsMinutes": 0,
+   "aicUsd": 0,
+   "actionsUsd": 0,
+   "usd": 0,
+   "maxAic": 0,
+   "prs": 1,
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
+   "known": 0,
+   "avgAic": null
+  },
+  {
+   "key": "rajbos/ai-engineering-fluency#3327",
+   "runs": 1,
+   "unknown": 1,
+   "idle": 0,
+   "reviews": 0,
+   "aic": 0,
+   "actionsMinutes": 0,
+   "aicUsd": 0,
+   "actionsUsd": 0,
+   "usd": 0,
+   "maxAic": 0,
+   "prs": 1,
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
+   "known": 0,
+   "avgAic": null
+  },
+  {
+   "key": "rajbos/ai-engineering-fluency#3323",
+   "runs": 1,
+   "unknown": 1,
+   "idle": 0,
+   "reviews": 0,
+   "aic": 0,
+   "actionsMinutes": 0,
+   "aicUsd": 0,
+   "actionsUsd": 0,
+   "usd": 0,
+   "maxAic": 0,
+   "prs": 1,
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
+   "known": 0,
+   "avgAic": null
+  },
+  {
+   "key": "rajbos/ai-engineering-fluency#3326",
+   "runs": 2,
+   "unknown": 2,
+   "idle": 0,
+   "reviews": 0,
+   "aic": 0,
+   "actionsMinutes": 0,
+   "aicUsd": 0,
+   "actionsUsd": 0,
+   "usd": 0,
+   "maxAic": 0,
+   "prs": 1,
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
+   "known": 0,
+   "avgAic": null
+  },
+  {
+   "key": "rajbos/ai-engineering-fluency#3320",
+   "runs": 2,
+   "unknown": 2,
+   "idle": 0,
+   "reviews": 0,
+   "aic": 0,
+   "actionsMinutes": 0,
+   "aicUsd": 0,
+   "actionsUsd": 0,
+   "usd": 0,
+   "maxAic": 0,
+   "prs": 1,
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
+   "known": 0,
+   "avgAic": null
+  },
+  {
+   "key": "rajbos/ai-engineering-fluency#3325",
+   "runs": 1,
+   "unknown": 1,
+   "idle": 0,
+   "reviews": 0,
+   "aic": 0,
+   "actionsMinutes": 0,
+   "aicUsd": 0,
+   "actionsUsd": 0,
+   "usd": 0,
+   "maxAic": 0,
+   "prs": 1,
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
+   "known": 0,
+   "avgAic": null
+  },
+  {
+   "key": "rajbos/ai-engineering-fluency#3324",
+   "runs": 1,
+   "unknown": 1,
+   "idle": 0,
+   "reviews": 0,
+   "aic": 0,
+   "actionsMinutes": 0,
+   "aicUsd": 0,
+   "actionsUsd": 0,
+   "usd": 0,
+   "maxAic": 0,
+   "prs": 1,
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
+   "known": 0,
+   "avgAic": null
+  },
+  {
+   "key": "rajbos/ai-engineering-fluency#3319",
+   "runs": 2,
+   "unknown": 2,
+   "idle": 0,
+   "reviews": 0,
+   "aic": 0,
+   "actionsMinutes": 0,
+   "aicUsd": 0,
+   "actionsUsd": 0,
+   "usd": 0,
+   "maxAic": 0,
+   "prs": 1,
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
+   "known": 0,
+   "avgAic": null
+  },
+  {
+   "key": "rajbos/ai-engineering-fluency#3322",
+   "runs": 1,
+   "unknown": 1,
+   "idle": 0,
+   "reviews": 0,
+   "aic": 0,
+   "actionsMinutes": 0,
+   "aicUsd": 0,
+   "actionsUsd": 0,
+   "usd": 0,
+   "maxAic": 0,
+   "prs": 1,
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
+   "known": 0,
+   "avgAic": null
+  },
+  {
+   "key": "rajbos/ai-engineering-fluency#3316",
+   "runs": 2,
+   "unknown": 2,
+   "idle": 0,
+   "reviews": 0,
+   "aic": 0,
+   "actionsMinutes": 0,
+   "aicUsd": 0,
+   "actionsUsd": 0,
+   "usd": 0,
+   "maxAic": 0,
+   "prs": 1,
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
+   "known": 0,
+   "avgAic": null
+  },
+  {
+   "key": "rajbos/ai-engineering-fluency#3318",
+   "runs": 1,
+   "unknown": 1,
+   "idle": 0,
+   "reviews": 0,
+   "aic": 0,
+   "actionsMinutes": 0,
+   "aicUsd": 0,
+   "actionsUsd": 0,
+   "usd": 0,
+   "maxAic": 0,
+   "prs": 1,
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
+   "known": 0,
+   "avgAic": null
   },
   {
    "key": "devex-metrics/copilot-hidden-costs#40",
@@ -20463,9 +20722,9 @@
  ],
  "forecast": {
   "month": "2026-12",
-  "weeksLeft": 0.3519434308862434,
-  "spent": 1090.3728509000002,
-  "projected": 1143.1628291149177,
+  "weeksLeft": 0.243374623015873,
+  "spent": 1090.4448259000003,
+  "projected": 1126.8804175121936,
   "lowConfidence": true,
   "repos": [
    {
@@ -20475,8 +20734,8 @@
     "prsPerWeek": 15.625,
     "otherPerWeek": 2.3091631312500005,
     "weeks": 8,
-    "remaining": 42.71508197043553,
-    "projected": 1013.6365722004357,
+    "remaining": 29.538175909318287,
+    "projected": 1000.4596661393184,
     "lowConfidence": false
    },
    {
@@ -20484,43 +20743,43 @@
     "spent": 90.91758871000005,
     "costPerPr": 2.7077116409523807,
     "prsPerWeek": 2.625,
-    "otherPerWeek": 8.414513725,
+    "otherPerWeek": 8.236609225,
     "weeks": 8,
-    "remaining": 5.462956307130312,
-    "projected": 96.38054501713036,
+    "remaining": 3.7344259521761884,
+    "projected": 94.65201466217624,
     "lowConfidence": false
    },
    {
     "repo": "devops-actions/alternative-github-actions-marketplace",
     "spent": 19.72095051,
     "costPerPr": 1.3977615383333335,
-    "prsPerWeek": 3.539127340943782,
+    "prsPerWeek": 3.465157992354633,
     "otherPerWeek": 0,
-    "weeks": 5.08599953207672,
-    "remaining": 1.741013499641044,
-    "projected": 21.461964009641047,
+    "weeks": 5.19456833994709,
+    "remaining": 1.1787763628316574,
+    "projected": 20.89972687283166,
     "lowConfidence": false
    },
    {
     "repo": "devops-actions/load-available-actions",
-    "spent": 6.7285577100000005,
-    "costPerPr": 0.7908210341666666,
-    "prsPerWeek": 1.5,
+    "spent": 6.800532710000001,
+    "costPerPr": 0.7355251853846153,
+    "prsPerWeek": 1.625,
     "otherPerWeek": 0,
     "weeks": 8,
-    "remaining": 0.41748640197243564,
-    "projected": 7.1460441119724365,
+    "remaining": 0.29088826765644893,
+    "projected": 7.091420977656449,
     "lowConfidence": false
    },
    {
     "repo": "devops-actions/load-dependents-count",
     "spent": 2.08426374,
     "costPerPr": 0.6036294271428571,
-    "prsPerWeek": 1.2089095875896947,
+    "prsPerWeek": 1.186659739054594,
     "otherPerWeek": 0,
-    "weeks": 5.790342033730159,
-    "remaining": 0.256824877070325,
-    "projected": 2.3410886170703247,
+    "weeks": 5.898910841600529,
+    "remaining": 0.1743299089474357,
+    "projected": 2.2585936489474356,
     "lowConfidence": false
    },
    {
@@ -20530,8 +20789,8 @@
     "prsPerWeek": 2.25,
     "otherPerWeek": 0,
     "weeks": 8,
-    "remaining": 2.196615158668091,
-    "projected": 2.196615158668091,
+    "remaining": 1.5189952112633534,
+    "projected": 1.5189952112633534,
     "lowConfidence": false
    },
    {
@@ -20551,7 +20810,7 @@
     "costPerPr": 0,
     "prsPerWeek": 0,
     "otherPerWeek": 0,
-    "weeks": 1.2357401008597884,
+    "weeks": 1.3443089087301587,
     "remaining": 0,
     "projected": 0,
     "lowConfidence": true
