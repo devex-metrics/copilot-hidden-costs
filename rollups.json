@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T12:05:04.597Z",
+ "generatedAt": "2026-12-31T09:04:40.000Z",
  "total": {
   "key": "all",
   "runs": 5207,
@@ -5457,7 +5457,10 @@
    "usd": 0,
    "maxAic": 0,
    "prs": 1,
-   "models": [],
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
    "known": 0,
    "avgAic": null
   },
@@ -5474,7 +5477,10 @@
    "usd": 0,
    "maxAic": 0,
    "prs": 1,
-   "models": [],
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
    "known": 0,
    "avgAic": null
   },
@@ -5491,7 +5497,10 @@
    "usd": 0,
    "maxAic": 0,
    "prs": 1,
-   "models": [],
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
    "known": 0,
    "avgAic": null
   },
@@ -5525,7 +5534,10 @@
    "usd": 0,
    "maxAic": 0,
    "prs": 1,
-   "models": [],
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
    "known": 0,
    "avgAic": null
   },
@@ -5542,7 +5554,10 @@
    "usd": 0,
    "maxAic": 0,
    "prs": 1,
-   "models": [],
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
    "known": 0,
    "avgAic": null
   },
@@ -5559,7 +5574,10 @@
    "usd": 0,
    "maxAic": 0,
    "prs": 1,
-   "models": [],
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
    "known": 0,
    "avgAic": null
   },
@@ -5576,7 +5594,10 @@
    "usd": 0,
    "maxAic": 0,
    "prs": 1,
-   "models": [],
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
    "known": 0,
    "avgAic": null
   },
@@ -5593,7 +5614,10 @@
    "usd": 0,
    "maxAic": 0,
    "prs": 1,
-   "models": [],
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
    "known": 0,
    "avgAic": null
   },
@@ -5644,7 +5668,10 @@
    "usd": 0,
    "maxAic": 0,
    "prs": 1,
-   "models": [],
+   "models": [
+    "claude-opus-5.5 (high)",
+    "claude-opus-5.5 (medium)"
+   ],
    "known": 0,
    "avgAic": null
   },
@@ -21048,9 +21075,9 @@
  ],
  "forecast": {
   "month": "2026-12",
-  "weeksLeft": 0.21378208167989418,
+  "weeksLeft": 0.08882275132275132,
   "spent": 1093.2619325000003,
-  "projected": 1125.3358787218308,
+  "projected": 1106.4769043350698,
   "lowConfidence": true,
   "repos": [
    {
@@ -21060,8 +21087,8 @@
     "prsPerWeek": 16.75,
     "otherPerWeek": 2.48169479375,
     "weeks": 8,
-    "remaining": 26.02183460369501,
-    "projected": 999.7604314336951,
+    "remaining": 10.811621468943454,
+    "projected": 984.5502182989436,
     "lowConfidence": false
    },
    {
@@ -21069,21 +21096,21 @@
     "spent": 90.91758871000005,
     "costPerPr": 2.7077116409523807,
     "prsPerWeek": 2.625,
-    "otherPerWeek": 8.236609225,
+    "otherPerWeek": 8.109418962500001,
     "weeks": 8,
-    "remaining": 3.280347572982486,
-    "projected": 94.19793628298254,
+    "remaining": 1.3516301979404761,
+    "projected": 92.26921890794053,
     "lowConfidence": false
    },
    {
     "repo": "devops-actions/alternative-github-actions-marketplace",
     "spent": 19.72095051,
     "costPerPr": 1.3977615383333335,
-    "prsPerWeek": 3.445529417841961,
+    "prsPerWeek": 3.3650393499907203,
     "otherPerWeek": 0,
-    "weeks": 5.224160881283069,
-    "remaining": 1.0295805980433013,
-    "projected": 20.750531108043305,
+    "weeks": 5.349120211640211,
+    "remaining": 0.4177798163217456,
+    "projected": 20.138730326321745,
     "lowConfidence": false
    },
    {
@@ -21093,30 +21120,30 @@
     "prsPerWeek": 1.625,
     "otherPerWeek": 0,
     "weeks": 8,
-    "remaining": 0.25551842104670885,
-    "projected": 7.05605113104671,
+    "remaining": 0.10616347727868715,
+    "projected": 6.906696187278688,
     "lowConfidence": false
    },
    {
     "repo": "devops-actions/load-dependents-count",
     "spent": 2.08426374,
     "costPerPr": 0.6036294271428571,
-    "prsPerWeek": 1.1807364435596825,
+    "prsPerWeek": 1.1563629498580565,
     "otherPerWeek": 0,
-    "weeks": 5.928503382936508,
-    "remaining": 0.15236831796112818,
-    "projected": 2.236632057961128,
+    "weeks": 6.0534627132936505,
+    "remaining": 0.06199958656113186,
+    "projected": 2.1462633265611317,
     "lowConfidence": false
    },
    {
     "repo": "devex-metrics/devex-metrics",
     "spent": 0,
-    "costPerPr": 2.7739497833333333,
+    "costPerPr": 2.3306205327777776,
     "prsPerWeek": 2.25,
     "otherPerWeek": 0,
     "weeks": 8,
-    "remaining": 1.3342967081021058,
-    "projected": 1.3342967081021058,
+    "remaining": 0.4657772880238922,
+    "projected": 0.4657772880238922,
     "lowConfidence": false
    },
    {
@@ -21125,7 +21152,7 @@
     "costPerPr": 0,
     "prsPerWeek": 0,
     "otherPerWeek": 0,
-    "weeks": 1.3739014500661375,
+    "weeks": 1.4988607804232805,
     "remaining": 0,
     "projected": 0,
     "lowConfidence": true
