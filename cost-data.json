@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2027-01-01T07:05:59.343Z",
- "since": "2026-10-02T00:00:00Z",
+ "generatedAt": "2027-01-01T13:01:57.883Z",
+ "since": "2026-10-03T00:00:00Z",
  "authMode": "app",
  "creditUsd": 0.01,
  "actionsMinuteUsd": {
@@ -245,7 +245,7 @@
     {
      "workflow": "PR Analysis Example",
      "path": ".github/workflows/example.yml",
-     "runs": 25
+     "runs": 30
     }
    ],
    "warnings": []
@@ -409,10 +409,336 @@
  ],
  "records": [
   {
+   "id": "run:53140882450",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "ai-security-scan",
+   "runId": 53140882450,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2027-01-01T12:50:16Z",
+   "status": "success",
+   "aic": 486.28542,
+   "models": [
+    {
+     "model": "opus-5.5",
+     "effort": "high",
+     "aic": 356.83186,
+     "input": 8753623,
+     "output": 23283,
+     "cacheRead": 8471923,
+     "cacheWrite": 281474
+    },
+    {
+     "model": "sol-6.1",
+     "effort": "high",
+     "aic": 101.53878,
+     "input": 4022433,
+     "output": 10896,
+     "cacheRead": 3812333,
+     "cacheWrite": 209989
+    },
+    {
+     "model": "terra-6.1",
+     "effort": "high",
+     "aic": 27.82508,
+     "input": 2028092,
+     "output": 6806,
+     "cacheRead": 1909061,
+     "cacheWrite": 118947
+    },
+    {
+     "model": "other scan steps",
+     "effort": null,
+     "aic": 0.0897,
+     "input": 228,
+     "output": 19,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    }
+   ],
+   "costSource": "usage-log",
+   "reason": null,
+   "workflow": "AI security scan",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 5,
+   "minutesByOs": {
+    "linux": 5
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53140882450"
+  },
+  {
+   "id": "run:53106660918",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "runId": 53106660918,
+   "pr": 3360,
+   "prTitle": "refactor(efficiency): move model comparison out of efficiencyAnalysis.ts",
+   "createdAt": "2027-01-01T07:25:25Z",
+   "status": "success",
+   "aic": null,
+   "models": [],
+   "costSource": "none",
+   "reason": "no-usage-reported",
+   "workflow": "GitHub Advanced Security",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 3,
+   "minutesByOs": {
+    "linux": 3
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53106660918"
+  },
+  {
+   "id": "run:53106656559",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "custom-workflow",
+   "runId": 53106656559,
+   "pr": 3360,
+   "prTitle": "refactor(efficiency): move model comparison out of efficiencyAnalysis.ts",
+   "createdAt": "2027-01-01T07:25:22Z",
+   "status": "success",
+   "aic": 10.13996,
+   "models": [
+    {
+     "model": "claude-sonnet-5.5",
+     "effort": "medium",
+     "aic": 10.13996,
+     "input": 132048,
+     "output": 2132,
+     "cacheRead": 104181,
+     "cacheWrite": 27855
+    }
+   ],
+   "costSource": "usage-log",
+   "reason": null,
+   "workflow": "PR Risk Review",
+   "event": "pull_request",
+   "attempt": 1,
+   "actionsMinutes": 2,
+   "minutesByOs": {
+    "linux": 2
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53106656559",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53106236716",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "security-agent",
+   "runId": 53106236716,
+   "pr": 3360,
+   "prTitle": "refactor(efficiency): move model comparison out of efficiencyAnalysis.ts",
+   "createdAt": "2027-01-01T07:21:20Z",
+   "status": "success",
+   "aic": null,
+   "models": [],
+   "costSource": "none",
+   "reason": "no-usage-reported",
+   "workflow": "GitHub Advanced Security",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 4,
+   "minutesByOs": {
+    "linux": 4
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53106236716"
+  },
+  {
+   "id": "run:53106232768",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "custom-workflow",
+   "runId": 53106232768,
+   "pr": 3360,
+   "prTitle": "refactor(efficiency): move model comparison out of efficiencyAnalysis.ts",
+   "createdAt": "2027-01-01T07:21:17Z",
+   "status": "success",
+   "aic": 11.10692,
+   "models": [
+    {
+     "model": "claude-sonnet-5.5",
+     "effort": "medium",
+     "aic": 11.10692,
+     "input": 108218,
+     "output": 2309,
+     "cacheRead": 76067,
+     "cacheWrite": 32141
+    }
+   ],
+   "costSource": "usage-log",
+   "reason": null,
+   "workflow": "PR Risk Review",
+   "event": "pull_request",
+   "attempt": 1,
+   "actionsMinutes": 2,
+   "minutesByOs": {
+    "linux": 2
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53106232768",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53101830727",
+   "repo": "devops-actions/secure-action-inputs",
+   "kind": "code-quality",
+   "runId": 53101830727,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2027-01-01T06:39:20Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/secure-action-inputs/actions/runs/53101830727",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53094885740",
+   "repo": "devex-metrics/copilot-hidden-costs",
+   "kind": "code-quality",
+   "runId": 53094885740,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2027-01-01T05:31:21Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 2,
+   "minutesByOs": {
+    "linux": 2
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devex-metrics/copilot-hidden-costs/actions/runs/53094885740",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53081713299",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "custom-workflow",
+   "runId": 53081713299,
+   "pr": 3355,
+   "prTitle": "chore: refresh monthly LOC & test-scenario stats",
+   "createdAt": "2027-01-01T03:22:55Z",
+   "status": "action_required",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "PR Risk Review",
+   "event": "pull_request",
+   "attempt": 1,
+   "actionsMinutes": 0,
+   "minutesByOs": {},
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53081713299",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53079885698",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "custom-workflow",
+   "runId": 53079885698,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2027-01-01T03:05:42Z",
+   "status": "success",
+   "aic": 15.36866,
+   "models": [
+    {
+     "model": "claude-sonnet-5.5",
+     "effort": "medium",
+     "aic": 15.36866,
+     "input": 199488,
+     "output": 6161,
+     "cacheRead": 169431,
+     "cacheWrite": 30039
+    }
+   ],
+   "costSource": "usage-log",
+   "reason": null,
+   "workflow": "Daily Mutation Test",
+   "event": "schedule",
+   "attempt": 1,
+   "actionsMinutes": 92,
+   "minutesByOs": {
+    "linux": 92
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53079885698",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53070399289",
+   "repo": "devops-actions/issue-comment-tag",
+   "kind": "code-quality",
+   "runId": 53070399289,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2027-01-01T01:38:27Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/issue-comment-tag/actions/runs/53070399289",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53055909524",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "custom-workflow",
+   "runId": 53055909524,
+   "pr": 3352,
+   "prTitle": "feat: count the usage of other environments in the totals",
+   "createdAt": "2026-12-31T23:32:05Z",
+   "status": "success",
+   "aic": null,
+   "models": [],
+   "costSource": "none",
+   "reason": "no-usage-reported",
+   "workflow": "PR Risk Review",
+   "event": "pull_request",
+   "attempt": 1,
+   "actionsMinutes": 2,
+   "minutesByOs": {
+    "linux": 2
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53055909524",
+   "modelCallChecked": 2
+  },
+  {
    "id": "session:2966129c-d309-4b24-939c-ec8e5dcbddc1",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 53055914772,
    "pr": 3352,
    "prTitle": "feat: count the usage of other environments in the totals",
@@ -445,15 +771,44 @@
      "effort": "medium"
     }
    ],
-   "actionsMinutes": 0,
+   "actionsMinutes": 3,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3352"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53055914772",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 3
+   }
+  },
+  {
+   "id": "run:53053817685",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "custom-workflow",
+   "runId": 53053817685,
+   "pr": 3354,
+   "prTitle": "feat: say when an estimated cost leaves out tokens without a known price",
+   "createdAt": "2026-12-31T23:13:37Z",
+   "status": "success",
+   "aic": null,
+   "models": [],
+   "costSource": "none",
+   "reason": "no-usage-reported",
+   "workflow": "PR Risk Review",
+   "event": "pull_request",
+   "attempt": 1,
+   "actionsMinutes": 2,
+   "minutesByOs": {
+    "linux": 2
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53053817685",
+   "modelCallChecked": 2
   },
   {
    "id": "session:f2dae2f9-e4b7-4f21-a4f9-2ab622fb5a79",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 53053818840,
    "pr": 3354,
    "prTitle": "feat: say when an estimated cost leaves out tokens without a known price",
@@ -486,15 +841,20 @@
      "effort": "medium"
     }
    ],
-   "actionsMinutes": 0,
+   "actionsMinutes": 4,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3354"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53053818840",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 4
+   }
   },
   {
    "id": "session:781bba03-7862-4325-80f5-5a3cbd8684b1",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 53053736909,
    "pr": 3352,
    "prTitle": "feat: count the usage of other environments in the totals",
@@ -527,15 +887,308 @@
      "effort": "medium"
     }
    ],
-   "actionsMinutes": 0,
+   "actionsMinutes": 3,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3352"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53053736909",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 3
+   }
+  },
+  {
+   "id": "run:53053729138",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "custom-workflow",
+   "runId": 53053729138,
+   "pr": 3352,
+   "prTitle": "feat: count the usage of other environments in the totals",
+   "createdAt": "2026-12-31T23:12:52Z",
+   "status": "success",
+   "aic": null,
+   "models": [],
+   "costSource": "none",
+   "reason": "no-usage-reported",
+   "workflow": "PR Risk Review",
+   "event": "pull_request",
+   "attempt": 1,
+   "actionsMinutes": 2,
+   "minutesByOs": {
+    "linux": 2
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53053729138",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53053669845",
+   "repo": "devops-actions/load-available-actions",
+   "kind": "code-quality",
+   "runId": 53053669845,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T23:12:23Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 2,
+   "minutesByOs": {
+    "linux": 2
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-available-actions/actions/runs/53053669845",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53053219346",
+   "repo": "devops-actions/secure-action-inputs",
+   "kind": "code-quality",
+   "runId": 53053219346,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T23:08:30Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/secure-action-inputs/actions/runs/53053219346",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53053208262",
+   "repo": "devops-actions/issue-comment-tag",
+   "kind": "code-quality",
+   "runId": 53053208262,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T23:08:24Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/issue-comment-tag/actions/runs/53053208262",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53053200325",
+   "repo": "devops-actions/github-copilot-pr-analysis",
+   "kind": "code-quality",
+   "runId": 53053200325,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T23:08:20Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/github-copilot-pr-analysis/actions/runs/53053200325",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53053198236",
+   "repo": "devops-actions/load-available-actions",
+   "kind": "code-quality",
+   "runId": 53053198236,
+   "pr": 769,
+   "prTitle": "Find reusable workflows in the clones and scan repos in parallel",
+   "createdAt": "2026-12-31T23:08:19Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-available-actions/actions/runs/53053198236",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53052194951",
+   "repo": "devops-actions/load-dependents-count",
+   "kind": "code-quality",
+   "runId": 53052194951,
+   "pr": 80,
+   "prTitle": "feat: report failed repos and changes since the last run",
+   "createdAt": "2026-12-31T23:00:03Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-dependents-count/actions/runs/53052194951",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53052164293",
+   "repo": "devops-actions/load-dependents-count",
+   "kind": "code-quality",
+   "runId": 53052164293,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T22:59:46Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-dependents-count/actions/runs/53052164293",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53051938844",
+   "repo": "devops-actions/secure-action-inputs",
+   "kind": "code-quality",
+   "runId": 53051938844,
+   "pr": 90,
+   "prTitle": "feat: add outputs and an ignore list",
+   "createdAt": "2026-12-31T22:57:37Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/secure-action-inputs/actions/runs/53051938844",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53051695705",
+   "repo": "devops-actions/secure-action-inputs",
+   "kind": "code-quality",
+   "runId": 53051695705,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T22:55:23Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/secure-action-inputs/actions/runs/53051695705",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53050801970",
+   "repo": "devops-actions/issue-comment-tag",
+   "kind": "code-quality",
+   "runId": 53050801970,
+   "pr": 533,
+   "prTitle": "Match full names and support several users or teams",
+   "createdAt": "2026-12-31T22:47:35Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/issue-comment-tag/actions/runs/53050801970",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53050475205",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "custom-workflow",
+   "runId": 53050475205,
+   "pr": 3354,
+   "prTitle": "feat: say when an estimated cost leaves out tokens without a known price",
+   "createdAt": "2026-12-31T22:44:48Z",
+   "status": "success",
+   "aic": null,
+   "models": [],
+   "costSource": "none",
+   "reason": "no-usage-reported",
+   "workflow": "PR Risk Review",
+   "event": "pull_request",
+   "attempt": 1,
+   "actionsMinutes": 2,
+   "minutesByOs": {
+    "linux": 2
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53050475205",
+   "modelCallChecked": 2
   },
   {
    "id": "session:34932cdd-7a6a-4393-985c-84246718fb07",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 53050478807,
    "pr": 3354,
    "prTitle": "feat: say when an estimated cost leaves out tokens without a known price",
@@ -568,15 +1221,164 @@
      "effort": "medium"
     }
    ],
-   "actionsMinutes": 0,
+   "actionsMinutes": 4,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3354"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53050478807",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 4
+   }
+  },
+  {
+   "id": "run:53050098637",
+   "repo": "devops-actions/github-copilot-pr-analysis",
+   "kind": "code-quality",
+   "runId": 53050098637,
+   "pr": 248,
+   "prTitle": "feat: present as AI PR analysis and compare time to merge",
+   "createdAt": "2026-12-31T22:41:32Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/github-copilot-pr-analysis/actions/runs/53050098637",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53050068295",
+   "repo": "devops-actions/load-used-actions",
+   "kind": "code-quality",
+   "runId": 53050068295,
+   "pr": 377,
+   "prTitle": "feat: scan .yaml workflows and composite actions in subfolders",
+   "createdAt": "2026-12-31T22:41:17Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-used-actions/actions/runs/53050068295",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53049695194",
+   "repo": "devops-actions/json-to-file",
+   "kind": "code-quality",
+   "runId": 53049695194,
+   "pr": 567,
+   "prTitle": "feat: validate the JSON, create folders and stop logging the content",
+   "createdAt": "2026-12-31T22:38:05Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/json-to-file/actions/runs/53049695194",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53049528023",
+   "repo": "devops-actions/json-to-file",
+   "kind": "code-quality",
+   "runId": 53049528023,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T22:36:37Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/json-to-file/actions/runs/53049528023",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53049516997",
+   "repo": "devops-actions/issue-comment-tag",
+   "kind": "code-quality",
+   "runId": 53049516997,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T22:36:31Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/issue-comment-tag/actions/runs/53049516997",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53049370073",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "custom-workflow",
+   "runId": 53049370073,
+   "pr": 3353,
+   "prTitle": "fix: remove the weekly digest settings that never sent anything",
+   "createdAt": "2026-12-31T22:35:19Z",
+   "status": "success",
+   "aic": null,
+   "models": [],
+   "costSource": "none",
+   "reason": "no-usage-reported",
+   "workflow": "PR Risk Review",
+   "event": "pull_request",
+   "attempt": 1,
+   "actionsMinutes": 2,
+   "minutesByOs": {
+    "linux": 2
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53049370073",
+   "modelCallChecked": 2
   },
   {
    "id": "session:f3ead418-3b9e-40c3-9f51-9a371358d46f",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 53049376240,
    "pr": 3353,
    "prTitle": "fix: remove the weekly digest settings that never sent anything",
@@ -609,15 +1411,260 @@
      "effort": "medium"
     }
    ],
-   "actionsMinutes": 0,
+   "actionsMinutes": 3,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3353"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53049376240",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 3
+   }
+  },
+  {
+   "id": "run:53048970904",
+   "repo": "devops-actions/load-available-actions",
+   "kind": "code-quality",
+   "runId": 53048970904,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T22:32:04Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-available-actions/actions/runs/53048970904",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53048965921",
+   "repo": "devops-actions/issue-comment-tag",
+   "kind": "code-quality",
+   "runId": 53048965921,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T22:32:02Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/issue-comment-tag/actions/runs/53048965921",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53044334972",
+   "repo": "devops-actions/json-to-file",
+   "kind": "code-quality",
+   "runId": 53044334972,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T21:54:01Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/json-to-file/actions/runs/53044334972",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53044330710",
+   "repo": "devops-actions/load-runner-info",
+   "kind": "code-quality",
+   "runId": 53044330710,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T21:53:59Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-runner-info/actions/runs/53044330710",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53043920272",
+   "repo": "devops-actions/json-to-file",
+   "kind": "code-quality",
+   "runId": 53043920272,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T21:50:35Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/json-to-file/actions/runs/53043920272",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53043920133",
+   "repo": "devops-actions/secure-action-inputs",
+   "kind": "code-quality",
+   "runId": 53043920133,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T21:50:35Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/secure-action-inputs/actions/runs/53043920133",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53043919951",
+   "repo": "devops-actions/load-used-actions",
+   "kind": "code-quality",
+   "runId": 53043919951,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T21:50:34Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-used-actions/actions/runs/53043919951",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53043919782",
+   "repo": "devops-actions/load-runner-info",
+   "kind": "code-quality",
+   "runId": 53043919782,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T21:50:34Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-runner-info/actions/runs/53043919782",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53043919615",
+   "repo": "devops-actions/load-dependents-count",
+   "kind": "code-quality",
+   "runId": 53043919615,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T21:50:34Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-dependents-count/actions/runs/53043919615",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53043849631",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "custom-workflow",
+   "runId": 53043849631,
+   "pr": 3352,
+   "prTitle": "feat: count the usage of other environments in the totals",
+   "createdAt": "2026-12-31T21:50:02Z",
+   "status": "success",
+   "aic": null,
+   "models": [],
+   "costSource": "none",
+   "reason": "no-usage-reported",
+   "workflow": "PR Risk Review",
+   "event": "pull_request",
+   "attempt": 1,
+   "actionsMinutes": 2,
+   "minutesByOs": {
+    "linux": 2
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53043849631",
+   "modelCallChecked": 2
   },
   {
    "id": "session:b7bdf5f5-7e40-48b0-8464-07e5865d90e9",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 53043855223,
    "pr": 3352,
    "prTitle": "feat: count the usage of other environments in the totals",
@@ -650,15 +1697,485 @@
      "effort": "medium"
     }
    ],
-   "actionsMinutes": 0,
+   "actionsMinutes": 4,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3352"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/53043855223",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 4
+   }
+  },
+  {
+   "id": "run:53043776255",
+   "repo": "devops-actions/secure-action-inputs",
+   "kind": "code-quality",
+   "runId": 53043776255,
+   "pr": 88,
+   "prTitle": "ci: add the shared version check and update the release reminder",
+   "createdAt": "2026-12-31T21:49:24Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/secure-action-inputs/actions/runs/53043776255",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53043773423",
+   "repo": "devops-actions/load-runner-info",
+   "kind": "code-quality",
+   "runId": 53043773423,
+   "pr": 801,
+   "prTitle": "ci: replace duplicate workflows with the shared ones",
+   "createdAt": "2026-12-31T21:49:23Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-runner-info/actions/runs/53043773423",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53042067687",
+   "repo": "devops-actions/load-runner-info",
+   "kind": "code-quality",
+   "runId": 53042067687,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T21:35:23Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-runner-info/actions/runs/53042067687",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53042028892",
+   "repo": "devops-actions/load-available-actions",
+   "kind": "code-quality",
+   "runId": 53042028892,
+   "pr": 768,
+   "prTitle": "ci: harden all jobs and align with the shared workflows",
+   "createdAt": "2026-12-31T21:35:06Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-available-actions/actions/runs/53042028892",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53042014238",
+   "repo": "devops-actions/issue-comment-tag",
+   "kind": "code-quality",
+   "runId": 53042014238,
+   "pr": 531,
+   "prTitle": "ci: harden all jobs and align with the shared workflows",
+   "createdAt": "2026-12-31T21:35:01Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/issue-comment-tag/actions/runs/53042014238",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53041803339",
+   "repo": "devops-actions/load-used-actions",
+   "kind": "code-quality",
+   "runId": 53041803339,
+   "pr": 376,
+   "prTitle": "ci: add the shared release reminder",
+   "createdAt": "2026-12-31T21:33:21Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-used-actions/actions/runs/53041803339",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53041804244",
+   "repo": "devops-actions/load-runner-info",
+   "kind": "code-quality",
+   "runId": 53041804244,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T21:33:21Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-runner-info/actions/runs/53041804244",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53041803198",
+   "repo": "devops-actions/json-to-file",
+   "kind": "code-quality",
+   "runId": 53041803198,
+   "pr": 565,
+   "prTitle": "ci: update the shared release reminder to v1.4.0",
+   "createdAt": "2026-12-31T21:33:21Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/json-to-file/actions/runs/53041803198",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53041803780",
+   "repo": "devops-actions/secure-action-inputs",
+   "kind": "code-quality",
+   "runId": 53041803780,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T21:33:21Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/secure-action-inputs/actions/runs/53041803780",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53041803108",
+   "repo": "devops-actions/load-dependents-count",
+   "kind": "code-quality",
+   "runId": 53041803108,
+   "pr": 79,
+   "prTitle": "ci: use the shared release, dependency and scorecard workflows",
+   "createdAt": "2026-12-31T21:33:21Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/load-dependents-count/actions/runs/53041803108",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53036301323",
+   "repo": "rajbos/Jarvis",
+   "kind": "agentic-workflow",
+   "runId": 53036301323,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T20:50:41Z",
+   "status": "failure",
+   "aic": 0,
+   "models": [
+    {
+     "model": "unknown",
+     "effort": null,
+     "aic": 0,
+     "input": 0,
+     "output": 0,
+     "cacheRead": 0,
+     "cacheWrite": 0
+    }
+   ],
+   "costSource": "usage-artifact",
+   "reason": null,
+   "workflow": "Repository Quality Improver",
+   "event": "schedule",
+   "attempt": 1,
+   "actionsMinutes": 9,
+   "minutesByOs": {
+    "linux": 9
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/Jarvis/actions/runs/53036301323"
+  },
+  {
+   "id": "run:53023125953",
+   "repo": "devops-actions/github-copilot-pr-analysis",
+   "kind": "code-quality",
+   "runId": 53023125953,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T19:11:35Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/github-copilot-pr-analysis/actions/runs/53023125953",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53023046675",
+   "repo": "devops-actions/github-copilot-pr-analysis",
+   "kind": "code-quality",
+   "runId": 53023046675,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T19:11:01Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/github-copilot-pr-analysis/actions/runs/53023046675",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53022498523",
+   "repo": "devops-actions/github-copilot-pr-analysis",
+   "kind": "code-quality",
+   "runId": 53022498523,
+   "pr": 247,
+   "prTitle": "fix: mask PR titles, PR URLs and workflow names of private repositories in CI",
+   "createdAt": "2026-12-31T19:07:07Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/github-copilot-pr-analysis/actions/runs/53022498523",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53022485039",
+   "repo": "devops-actions/github-copilot-pr-analysis",
+   "kind": "code-quality",
+   "runId": 53022485039,
+   "pr": 246,
+   "prTitle": "ci: use v1.0.0 in the example workflow",
+   "createdAt": "2026-12-31T19:07:01Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/github-copilot-pr-analysis/actions/runs/53022485039",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53021887808",
+   "repo": "devops-actions/github-copilot-pr-analysis",
+   "kind": "code-quality",
+   "runId": 53021887808,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T19:02:49Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/github-copilot-pr-analysis/actions/runs/53021887808",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53019571156",
+   "repo": "devops-actions/github-copilot-pr-analysis",
+   "kind": "code-quality",
+   "runId": 53019571156,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T18:46:06Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/github-copilot-pr-analysis/actions/runs/53019571156",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53019311211",
+   "repo": "devops-actions/github-copilot-pr-analysis",
+   "kind": "code-quality",
+   "runId": 53019311211,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T18:44:17Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/github-copilot-pr-analysis/actions/runs/53019311211",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:53018679893",
+   "repo": "devops-actions/github-copilot-pr-analysis",
+   "kind": "code-quality",
+   "runId": 53018679893,
+   "pr": 242,
+   "prTitle": "fix: write the report to the workspace and publish to npm with OIDC",
+   "createdAt": "2026-12-31T18:39:47Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/github-copilot-pr-analysis/actions/runs/53018679893",
+   "modelCallChecked": 2
   },
   {
    "id": "session:e7c4b1cc-f9ea-4822-bc9d-4b56f77ea917",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52991107040,
    "pr": 3351,
    "prTitle": "feat: delete old worktrees in bulk, and fix cleanup of worktrees inside their repository",
@@ -691,9 +2208,62 @@
      "effort": "medium"
     }
    ],
-   "actionsMinutes": 0,
+   "actionsMinutes": 4,
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3351"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52991107040",
+   "event": "dynamic",
+   "attempt": 1,
+   "minutesByOs": {
+    "linux": 4
+   }
+  },
+  {
+   "id": "run:52991096691",
+   "repo": "rajbos/ai-engineering-fluency",
+   "kind": "custom-workflow",
+   "runId": 52991096691,
+   "pr": 3351,
+   "prTitle": "feat: delete old worktrees in bulk, and fix cleanup of worktrees inside their repository",
+   "createdAt": "2026-12-31T15:31:00Z",
+   "status": "success",
+   "aic": null,
+   "models": [],
+   "costSource": "none",
+   "reason": "no-usage-reported",
+   "workflow": "PR Risk Review",
+   "event": "pull_request",
+   "attempt": 1,
+   "actionsMinutes": 2,
+   "minutesByOs": {
+    "linux": 2
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52991096691",
+   "modelCallChecked": 2
+  },
+  {
+   "id": "run:52988444542",
+   "repo": "devops-actions/github-copilot-pr-analysis",
+   "kind": "code-quality",
+   "runId": 52988444542,
+   "pr": null,
+   "prTitle": null,
+   "createdAt": "2026-12-31T15:13:16Z",
+   "status": "success",
+   "aic": 0,
+   "models": [],
+   "costSource": "no-model-call",
+   "reason": null,
+   "workflow": "CodeQL - Code Quality",
+   "event": "dynamic",
+   "attempt": 1,
+   "actionsMinutes": 1,
+   "minutesByOs": {
+    "linux": 1
+   },
+   "runnerOs": "linux",
+   "url": "https://github.com/devops-actions/github-copilot-pr-analysis/actions/runs/52988444542",
+   "modelCallChecked": 2
   },
   {
    "id": "run:52962431319",
@@ -1445,7 +3015,7 @@
    "id": "session:d37a01d0-0e0a-4765-94ae-372f8a8ca7c8",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52742053468,
    "pr": 3342,
    "prTitle": "test: kill the last recommended mutants from #3311",
@@ -1483,7 +3053,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3342"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52742053468",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52741320203",
@@ -1513,7 +3085,7 @@
    "id": "session:f2837704-8cab-4638-8538-a09e497cafa4",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52741325092,
    "pr": 3341,
    "prTitle": "fix(vscode): warn in open views that lost their extension after a restart",
@@ -1551,7 +3123,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3341"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52741325092",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52741152470",
@@ -1581,7 +3155,7 @@
    "id": "session:e6a0bd17-1011-4324-9cd2-92fffb2294ab",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52741158546,
    "pr": 3340,
    "prTitle": "feat: show Cursor as Grok Build and recognise ~/.grok paths",
@@ -1619,7 +3193,9 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3340"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52741158546",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52740637387",
@@ -1671,7 +3247,7 @@
    "id": "session:4e595ca3-be8f-418b-a5e0-883767d15000",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52740517065,
    "pr": 3338,
    "prTitle": "fix(vscode): handle a refused usageSync.upload setting, show the chosen repository",
@@ -1709,7 +3285,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3338"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52740517065",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52739773066",
@@ -1739,7 +3317,7 @@
    "id": "session:6dc09bae-1eca-43d8-8164-f58239e0f11f",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52739775185,
    "pr": 3337,
    "prTitle": "fix(pricing): findings 1, 2, 3, 6 from the ecosystem scout",
@@ -1777,13 +3355,15 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3337"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52739775185",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "session:70d854d8-e7fa-4cb2-b25c-c08e7843ee9f",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52739467895,
    "pr": 3336,
    "prTitle": "feat: Copilot app Agent Merge cost as a breakdown (Part of #3330)",
@@ -1821,7 +3401,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3336"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52739467895",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52739460215",
@@ -1875,7 +3457,7 @@
    "id": "session:cf8ccfb0-324d-42b6-983c-cfd3b07e19d4",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52736950652,
    "pr": 3334,
    "prTitle": "fix: base milestone trigger on installs; label Open VSX as downloads",
@@ -1913,7 +3495,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3334"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52736950652",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52734601990",
@@ -1943,7 +3527,7 @@
    "id": "session:e4efb834-64a4-4c7c-a520-b60dabb68aaa",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52734607644,
    "pr": 3333,
    "prTitle": "feat: link insights and fluency tips to current Tech Hub pages",
@@ -1981,13 +3565,15 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3333"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52734607644",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "session:4f41a793-ae7e-42a5-85b2-a8b2fc83f465",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52733338801,
    "pr": 3333,
    "prTitle": "feat: link insights and fluency tips to current Tech Hub pages",
@@ -2025,7 +3611,9 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3333"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52733338801",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52733330304",
@@ -2175,7 +3763,7 @@
    "id": "session:616938b5-cca0-4b19-9d4d-c2869da89a40",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52702740636,
    "pr": 3332,
    "prTitle": "refactor(vscode): split buildBaseLogData into focused helpers",
@@ -2213,7 +3801,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3332"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52702740636",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52701328931",
@@ -2243,7 +3833,7 @@
    "id": "session:9b8980b0-c849-40fc-8d8c-20c439665763",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52701337075,
    "pr": 3332,
    "prTitle": "refactor(vscode): split buildBaseLogData into focused helpers",
@@ -2281,7 +3871,9 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3332"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52701337075",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52668040251",
@@ -2536,7 +4128,7 @@
    "id": "session:353d6d74-bc92-46fc-810a-1c5eb8cab8fc",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52632700364,
    "pr": 3329,
    "prTitle": "fix(ci): build the JetBrains Intel Mac CLI with the bootstrapped pnpm",
@@ -2574,13 +4166,15 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3329"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52632700364",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "session:abb63476-b824-42ea-a828-18f9cb75612c",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52632048139,
    "pr": 3329,
    "prTitle": "fix(ci): build the JetBrains Intel Mac CLI with the bootstrapped pnpm",
@@ -2618,7 +4212,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3329"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52632048139",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52632040290",
@@ -3024,7 +4620,7 @@
    "id": "session:f5542194-724d-4263-b169-bdcd1b727fa8",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52625811002,
    "pr": 3328,
    "prTitle": "chore: bump versions for release (VS Code 0.23.0, Visual Studio 1.6.0, sharing server 0.6.0, desktop 0.5.0)",
@@ -3062,7 +4658,9 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3328"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52625811002",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52622322592",
@@ -3126,7 +4724,7 @@
    "id": "session:7c2ec066-f2f4-4347-9165-2380858de317",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52621362890,
    "pr": 3327,
    "prTitle": "fix: clear the failing checks on main (tool names, dependency alerts)",
@@ -3164,7 +4762,9 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3327"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52621362890",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52619564347",
@@ -3419,7 +5019,7 @@
    "id": "session:64d4e51a-e569-4b6b-87e2-7f4b603c6750",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52588042212,
    "pr": 3323,
    "prTitle": "feat: add 1 friendly tool name(s) from issue #3317",
@@ -3457,7 +5057,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3323"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52588042212",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52587292775",
@@ -3497,7 +5099,7 @@
    "id": "session:ac16477b-db24-4af6-886d-ad6d31ea503c",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52587297623,
    "pr": 3326,
    "prTitle": "feat(vscode): upload this machine's usage to the private repository, opt-in",
@@ -3535,13 +5137,15 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3326"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52587297623",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "session:7d2aa2e6-aa05-4110-882f-07a193063be5",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52585640824,
    "pr": 3326,
    "prTitle": "feat(vscode): upload this machine's usage to the private repository, opt-in",
@@ -3579,7 +5183,9 @@
     "linux": 9
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3326"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52585640824",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52585339780",
@@ -3619,7 +5225,7 @@
    "id": "session:0f68b541-2370-4849-8dcd-ef0f742effee",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52585349855,
    "pr": 3320,
    "prTitle": "chore: bump versions for release (CLI 0.11.0)",
@@ -3657,7 +5263,9 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3320"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52585349855",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52573986131",
@@ -3731,7 +5339,7 @@
    "id": "session:99d42e7c-cdf9-43d9-90be-65530078e102",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52570727405,
    "pr": 3325,
    "prTitle": "refactor: make optimization backlog fs access async (#3313)",
@@ -3769,7 +5377,9 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3325"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52570727405",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52568340958",
@@ -3809,7 +5419,7 @@
    "id": "session:507787cd-8929-4f1a-b586-f4e9ba27dd0f",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52568348127,
    "pr": 3324,
    "prTitle": "test: kill surviving mutants in claudecode, errors, workspaceHelpers (#3311)",
@@ -3847,7 +5457,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3324"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52568348127",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52568018988",
@@ -3887,7 +5499,7 @@
    "id": "session:6808dd56-306f-49c6-82b6-766968c99115",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52568021604,
    "pr": 3319,
    "prTitle": "Diagnostics: drop editor badge borders, widen Source/Editor columns",
@@ -3925,7 +5537,9 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3319"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52568021604",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52567772442",
@@ -3987,7 +5601,7 @@
    "id": "session:9c79aa7a-8844-451d-96a6-8ca355269d0a",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52567356927,
    "pr": 3322,
    "prTitle": "feat(vscode): set up the private-repository usage sync from Diagnostics",
@@ -4025,7 +5639,9 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3322"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52567356927",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52566974338",
@@ -4053,7 +5669,7 @@
    "id": "session:f75021cf-3487-4290-90a8-d4cefb29eadd",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52566886534,
    "pr": 3320,
    "prTitle": "chore: bump versions for release (CLI 0.11.0)",
@@ -4091,7 +5707,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3320"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52566886534",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52566879107",
@@ -4165,7 +5783,7 @@
    "id": "session:1e3801a0-a950-4086-a646-0ac251a3d203",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52564787037,
    "pr": 3319,
    "prTitle": "Diagnostics: drop editor badge borders, widen Source/Editor columns",
@@ -4203,7 +5821,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3319"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52564787037",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52564563667",
@@ -4233,7 +5853,7 @@
    "id": "session:055c922c-5890-47c8-8904-05100b53e705",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52564562385,
    "pr": 3316,
    "prTitle": "feat: add 28 friendly tool name(s) from issue #3315",
@@ -4271,7 +5891,9 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3316"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52564562385",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52564416020",
@@ -4335,7 +5957,7 @@
    "id": "session:b99a94c6-76f1-4e4c-9097-a858b7ff56b0",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52561017226,
    "pr": 3312,
    "prTitle": "refactor: decompose showEfficiency into focused helpers",
@@ -4373,7 +5995,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3312"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52561017226",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52560472651",
@@ -4413,7 +6037,7 @@
    "id": "session:4c596ce2-0a8f-4028-8f28-257c5a918c34",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52560475049,
    "pr": 3318,
    "prTitle": "feat: resolve GitHub Copilot connector tool ids without their GUID",
@@ -4451,7 +6075,9 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3318"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52560475049",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52560451360",
@@ -4481,7 +6107,7 @@
    "id": "session:10c47859-f388-471d-86e7-7270af509247",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52560448977,
    "pr": 3316,
    "prTitle": "feat: add 28 friendly tool name(s) from issue #3315",
@@ -4519,7 +6145,9 @@
     "linux": 4
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3316"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52560448977",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52559978701",
@@ -4559,7 +6187,7 @@
    "id": "session:5c66b718-fc2f-4fc5-bb84-f44f476c3ccc",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52559987278,
    "pr": 3312,
    "prTitle": "refactor: decompose showEfficiency into focused helpers",
@@ -4597,7 +6225,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3312"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52559987278",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52549796421",
@@ -4649,7 +6279,7 @@
    "id": "session:d9f59c8e-d27b-4172-bbb7-80bbe8e7406f",
    "repo": "rajbos/ai-engineering-fluency",
    "kind": "security-agent",
-   "workflow": null,
+   "workflow": "GitHub Advanced Security",
    "runId": 52510635649,
    "pr": 3304,
    "prTitle": "Label shared Diagnostics session folders per editor; link editor list to Diagnostics",
@@ -4687,7 +6317,9 @@
     "linux": 3
    },
    "runnerOs": "linux",
-   "url": "https://github.com/rajbos/ai-engineering-fluency/pull/3304"
+   "url": "https://github.com/rajbos/ai-engineering-fluency/actions/runs/52510635649",
+   "event": "dynamic",
+   "attempt": 1
   },
   {
    "id": "run:52510629162",
